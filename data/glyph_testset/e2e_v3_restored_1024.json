@@ -1,0 +1,257 @@
+{
+  "full_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_full159_best.pt",
+  "tile_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_tiles159_best.pt",
+  "stage1_imgsz": 640,
+  "stage2_imgsz": 1024,
+  "detection": {
+    "orig_100": {
+      "conf": 0.12,
+      "pos": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 114
+      },
+      "val": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 114
+      },
+      "common_recall": 0.0,
+      "rare_szr_recall": 0.0
+    },
+    "exact_30": {
+      "conf": 0.12,
+      "pos": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 114
+      },
+      "val": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 114
+      },
+      "common_recall": 0.0,
+      "rare_szr_recall": 0.0
+    },
+    "exact_iou50": {
+      "conf": 0.12,
+      "pos": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 114
+      },
+      "val": {
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 114
+      },
+      "common_recall": 0.0,
+      "rare_szr_recall": 0.0
+    },
+    "full159": {
+      "n_notes_truth": 0,
+      "cost_per_100_notes_center": 0.0,
+      "cost_per_100_notes_iou50": 0.0,
+      "per_class": {}
+    }
+  },
+  "musicxml_e2e": {
+    "n_pages": 19,
+    "note_f1_mean": 0.7369,
+    "dyn_f1_mean": 0.7361,
+    "n_dyn_pages": 6,
+    "vel_mae_mean": 5.746,
+    "per_page": [
+      {
+        "page": "001-1-BRZ-p1",
+        "note_f1": 0.84,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 12.54,
+        "notes_hyp": 379,
+        "notes_truth": 421
+      },
+      {
+        "page": "001-1-BRZ-p2",
+        "note_f1": 0.6682,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 12.42,
+        "notes_hyp": 370,
+        "notes_truth": 486
+      },
+      {
+        "page": "001-1-Sm-p1",
+        "note_f1": 0.7941,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 20.43,
+        "notes_hyp": 392,
+        "notes_truth": 419
+      },
+      {
+        "page": "001-1-Sm-p2",
+        "note_f1": 0.6603,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 16.56,
+        "notes_hyp": 366,
+        "notes_truth": 476
+      },
+      {
+        "page": "001-1a-HO-p1",
+        "note_f1": 0.8216,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 15.24,
+        "notes_hyp": 389,
+        "notes_truth": 424
+      },
+      {
+        "page": "001-1a-HO-p2",
+        "note_f1": 0.5598,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 29.25,
+        "notes_hyp": 358,
+        "notes_truth": 478
+      },
+      {
+        "page": "artfugue-001-p1",
+        "note_f1": 0.7884,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 0.0,
+        "notes_hyp": 107,
+        "notes_truth": 134
+      },
+      {
+        "page": "artfugue-001-p2",
+        "note_f1": 0.5321,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 0.0,
+        "notes_hyp": 146,
+        "notes_truth": 181
+      },
+      {
+        "page": "artfugue-002-p1",
+        "note_f1": 0.5243,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 0.0,
+        "notes_hyp": 79,
+        "notes_truth": 127
+      },
+      {
+        "page": "artfugue-002-p2",
+        "note_f1": 0.4267,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 0.0,
+        "notes_hyp": 118,
+        "notes_truth": 182
+      },
+      {
+        "page": "artfugue-003-p1",
+        "note_f1": 0.7,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 0.0,
+        "notes_hyp": 109,
+        "notes_truth": 151
+      },
+      {
+        "page": "artfugue-003-p2",
+        "note_f1": 0.4566,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 0.0,
+        "notes_hyp": 143,
+        "notes_truth": 203
+      },
+      {
+        "page": "mazurka-50-p1",
+        "note_f1": 0.6108,
+        "dyn_f1": 0.75,
+        "dyn_truth": 4,
+        "vel_mae": 0.0,
+        "notes_hyp": 297,
+        "notes_truth": 407
+      },
+      {
+        "page": "mazurka-50-p2",
+        "note_f1": 0.8732,
+        "dyn_f1": 1.0,
+        "dyn_truth": 3,
+        "vel_mae": 2.06,
+        "notes_hyp": 397,
+        "notes_truth": 384
+      },
+      {
+        "page": "mazurka-51-p1",
+        "note_f1": 0.9625,
+        "dyn_f1": 0.0,
+        "dyn_truth": 2,
+        "vel_mae": 0.0,
+        "notes_hyp": 328,
+        "notes_truth": 339
+      },
+      {
+        "page": "mazurka-51-p2",
+        "note_f1": 0.9274,
+        "dyn_f1": 0.6667,
+        "dyn_truth": 4,
+        "vel_mae": 0.0,
+        "notes_hyp": 387,
+        "notes_truth": 398
+      },
+      {
+        "page": "mazurka-52-p1",
+        "note_f1": 0.9932,
+        "dyn_f1": 1.0,
+        "dyn_truth": 4,
+        "vel_mae": 0.39,
+        "notes_hyp": 437,
+        "notes_truth": 439
+      },
+      {
+        "page": "mazurka-52-p2",
+        "note_f1": 0.9703,
+        "dyn_f1": 1.0,
+        "dyn_truth": 4,
+        "vel_mae": 0.29,
+        "notes_hyp": 516,
+        "notes_truth": 529
+      },
+      {
+        "page": "prelude28-02-p1",
+        "note_f1": 0.8919,
+        "dyn_f1": 0.0,
+        "dyn_truth": 0,
+        "vel_mae": 0.0,
+        "notes_hyp": 344,
+        "notes_truth": 331
+      }
+    ]
+  }
+}

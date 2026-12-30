@@ -1,0 +1,53 @@
+{
+  "pdf": "C:\\Users\\DYNAMI~1\\AppData\\Local\\Temp\\pdf_rt_613sx0_e\\mazurka-52.pdf",
+  "pages": [
+    {
+      "page": 1,
+      "png_size": "2520x3564",
+      "n_dets": 1129,
+      "diag": {
+        "systems": 5,
+        "parts": 2,
+        "measures": 30,
+        "notes": 436,
+        "dynamics": 4,
+        "hairpins": 0
+      },
+      "manifest_notes": 312,
+      "manifest_measures": 30,
+      "manifest_dynamics": {
+        "f": 2,
+        "p": 2
+      },
+      "manifest_hairpins": 0,
+      "note_f1": 0.9943,
+      "dyn_f1": 1.0,
+      "vel_mae": 0.36,
+      "mxl_bytes": 114483
+    },
+    {
+      "page": 2,
+      "png_size": "2520x3564",
+      "n_dets": 1424,
+      "diag": {
+        "systems": 6,
+        "parts": 2,
+        "measures": 38,
+        "notes": 516,
+        "dynamics": 4,
+        "hairpins": 0
+      },
+      "manifest_notes": 326,
+      "manifest_measures": 38,
+      "manifest_dynamics": {
+        "f": 2,
+        "p": 2
+      },
+      "manifest_hairpins": 0,
+      "note_f1": 0.9665,
+      "dyn_f1": 1.0,
+      "vel_mae": 0.29,
+      "mxl_bytes": 131201
+    }
+  ]
+}

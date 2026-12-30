@@ -1,0 +1,11 @@
+{
+  "page": "mazurka-52-p1 (tilted -1.4° + blur0.7 + noise5 + JPEG78)",
+  "deskew_detected_deg": 1.443,
+  "deskew_residual_deg": 0.0,
+  "n_dets": 1127,
+  "note_f1": 0.9908,
+  "dyn_f1": 1.0,
+  "vel_mae": 0.55,
+  "notes_hyp": 435,
+  "notes_truth": 439
+}

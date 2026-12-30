@@ -1,0 +1,483 @@
+{
+  "summary": {
+    "symbols-zero-shot": {
+      "recall_mean": 0.0394,
+      "pages": 22,
+      "avg_dets_per_page": 12.6
+    },
+    "visuallisten-yolo11s": {
+      "recall_mean": 0.0,
+      "pages": 22,
+      "avg_dets_per_page": 6.2
+    },
+    "visuallisten-yolov8x-ft": {
+      "recall_mean": 0.0167,
+      "pages": 22,
+      "avg_dets_per_page": 8.4
+    }
+  },
+  "rows": [
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p1.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 17
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p1.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 12
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p1.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 13
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p2.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 18
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p2.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 15
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p2.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 14
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p3.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 4,
+      "n_dets": 7
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p3.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 4,
+      "n_dets": 7
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p3.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 4,
+      "n_dets": 6
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p4.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.5,
+      "truth": 2,
+      "n_dets": 6
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p4.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 2,
+      "n_dets": 7
+    },
+    {
+      "page": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p4.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 2,
+      "n_dets": 4
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p1.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 12
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p1.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 6
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p1.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 8
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p2.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 17
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p2.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 0
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p2.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 7
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p3.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 15
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p3.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 6
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p3.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 4
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p4.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 9
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p4.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 9
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p4.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 5
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p5.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 4,
+      "n_dets": 7
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p5.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 4,
+      "n_dets": 4
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p5.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 4,
+      "n_dets": 4
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p6.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 14
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p6.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 9
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p6.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 8
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p7.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 8,
+      "n_dets": 14
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p7.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 8,
+      "n_dets": 6
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p7.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 8,
+      "n_dets": 9
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p8.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 7
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p8.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 5
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p8.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 3
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p9.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 10
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p9.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 7
+    },
+    {
+      "page": "Bartok - Nights Music - Full score - 01 Night's Music-p9.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 5
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p1.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 10
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p1.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 4
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p1.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 9
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p2.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.2,
+      "truth": 5,
+      "n_dets": 29
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p2.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 5,
+      "n_dets": 9
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p2.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.2,
+      "truth": 5,
+      "n_dets": 18
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p3.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 25
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p3.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 4
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p3.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 17
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p4.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 11
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p4.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 4
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p4.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 12
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p5.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 3,
+      "n_dets": 6
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p5.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 3,
+      "n_dets": 1
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p5.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 3,
+      "n_dets": 5
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p6.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 11,
+      "n_dets": 19
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p6.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 11,
+      "n_dets": 12
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p6.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 11,
+      "n_dets": 14
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p7.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.1667,
+      "truth": 6,
+      "n_dets": 10
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p7.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 6,
+      "n_dets": 7
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p7.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.1667,
+      "truth": 6,
+      "n_dets": 8
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p8.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 13
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p8.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 3
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p8.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 7,
+      "n_dets": 11
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p9.png",
+      "model": "symbols-zero-shot",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 2
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p9.png",
+      "model": "visuallisten-yolo11s",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 0
+    },
+    {
+      "page": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p9.png",
+      "model": "visuallisten-yolov8x-ft",
+      "recall": 0.0,
+      "truth": 1,
+      "n_dets": 1
+    }
+  ]
+}

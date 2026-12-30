@@ -1,0 +1,726 @@
+[
+  {
+    "image": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p1.png",
+    "source": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml",
+    "page": 1,
+    "boxes": [
+      {
+        "value": "p",
+        "cx": 431,
+        "cy": 378
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p2.png",
+    "source": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml",
+    "page": 2,
+    "boxes": [
+      {
+        "value": "pp",
+        "cx": 300,
+        "cy": 309
+      },
+      {
+        "value": "pp",
+        "cx": 883,
+        "cy": 309
+      },
+      {
+        "value": "f",
+        "cx": 1795,
+        "cy": 1013
+      },
+      {
+        "value": "pp",
+        "cx": 1342,
+        "cy": 1616
+      },
+      {
+        "value": "p",
+        "cx": 233,
+        "cy": 2294
+      },
+      {
+        "value": "pp",
+        "cx": 2090,
+        "cy": 2225
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p3.png",
+    "source": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml",
+    "page": 3,
+    "boxes": [
+      {
+        "value": "f",
+        "cx": 1919,
+        "cy": 1513
+      },
+      {
+        "value": "p",
+        "cx": 2311,
+        "cy": 2095
+      },
+      {
+        "value": "pp",
+        "cx": 188,
+        "cy": 2595
+      },
+      {
+        "value": "p",
+        "cx": 1984,
+        "cy": 2595
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p4.png",
+    "source": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml",
+    "page": 4,
+    "boxes": [
+      {
+        "value": "f",
+        "cx": 1869,
+        "cy": 921
+      },
+      {
+        "value": "pp",
+        "cx": 162,
+        "cy": 1396
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p1.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 1,
+    "boxes": [
+      {
+        "value": "pp",
+        "cx": 513,
+        "cy": 526
+      },
+      {
+        "value": "pp",
+        "cx": 1983,
+        "cy": 323
+      },
+      {
+        "value": "p",
+        "cx": 1092,
+        "cy": 1065
+      },
+      {
+        "value": "sfz",
+        "cx": 1231,
+        "cy": 1943
+      },
+      {
+        "value": "sfz",
+        "cx": 1898,
+        "cy": 1943
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p2.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 2,
+    "boxes": [
+      {
+        "value": "sfz",
+        "cx": 906,
+        "cy": 395
+      },
+      {
+        "value": "sfz",
+        "cx": 1601,
+        "cy": 395
+      },
+      {
+        "value": "sfz",
+        "cx": 2037,
+        "cy": 395
+      },
+      {
+        "value": "sfz",
+        "cx": 1073,
+        "cy": 1099
+      },
+      {
+        "value": "sfz",
+        "cx": 1649,
+        "cy": 2870
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p3.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 3,
+    "boxes": [
+      {
+        "value": "sfz",
+        "cx": 1106,
+        "cy": 661
+      },
+      {
+        "value": "sfz",
+        "cx": 1672,
+        "cy": 661
+      },
+      {
+        "value": "sfz",
+        "cx": 2081,
+        "cy": 95
+      },
+      {
+        "value": "mf",
+        "cx": 406,
+        "cy": 1671
+      },
+      {
+        "value": "sfz",
+        "cx": 1088,
+        "cy": 1671
+      },
+      {
+        "value": "sfz",
+        "cx": 1806,
+        "cy": 1157
+      },
+      {
+        "value": "mp",
+        "cx": 406,
+        "cy": 1850
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p4.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 4,
+    "boxes": [
+      {
+        "value": "p",
+        "cx": 372,
+        "cy": 560
+      },
+      {
+        "value": "pp",
+        "cx": 304,
+        "cy": 733
+      },
+      {
+        "value": "p",
+        "cx": 1533,
+        "cy": 560
+      },
+      {
+        "value": "p",
+        "cx": 1533,
+        "cy": 966
+      },
+      {
+        "value": "pp",
+        "cx": 266,
+        "cy": 1568
+      },
+      {
+        "value": "p",
+        "cx": 1298,
+        "cy": 2303
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p5.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 5,
+    "boxes": [
+      {
+        "value": "pp",
+        "cx": 240,
+        "cy": 624
+      },
+      {
+        "value": "p",
+        "cx": 1828,
+        "cy": 1396
+      },
+      {
+        "value": "pp",
+        "cx": 394,
+        "cy": 2697
+      },
+      {
+        "value": "pp",
+        "cx": 394,
+        "cy": 2865
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p6.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 6,
+    "boxes": [
+      {
+        "value": "p",
+        "cx": 659,
+        "cy": 1028
+      },
+      {
+        "value": "mf",
+        "cx": 1296,
+        "cy": 1028
+      },
+      {
+        "value": "mp",
+        "cx": 1296,
+        "cy": 1896
+      },
+      {
+        "value": "pp",
+        "cx": 1927,
+        "cy": 1734
+      },
+      {
+        "value": "sfz",
+        "cx": 2196,
+        "cy": 1734
+      },
+      {
+        "value": "pp",
+        "cx": 951,
+        "cy": 2670
+      },
+      {
+        "value": "sfz",
+        "cx": 1214,
+        "cy": 2670
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p7.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 7,
+    "boxes": [
+      {
+        "value": "pp",
+        "cx": 460,
+        "cy": 850
+      },
+      {
+        "value": "sfz",
+        "cx": 704,
+        "cy": 850
+      },
+      {
+        "value": "sfz",
+        "cx": 2271,
+        "cy": 528
+      },
+      {
+        "value": "p",
+        "cx": 506,
+        "cy": 1179
+      },
+      {
+        "value": "mp",
+        "cx": 1241,
+        "cy": 1179
+      },
+      {
+        "value": "pp",
+        "cx": 426,
+        "cy": 1928
+      },
+      {
+        "value": "p",
+        "cx": 1457,
+        "cy": 2195
+      },
+      {
+        "value": "pp",
+        "cx": 2250,
+        "cy": 2838
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p8.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 8,
+    "boxes": [
+      {
+        "value": "p",
+        "cx": 396,
+        "cy": 705
+      },
+      {
+        "value": "p",
+        "cx": 396,
+        "cy": 977
+      },
+      {
+        "value": "pp",
+        "cx": 1317,
+        "cy": 467
+      },
+      {
+        "value": "pp",
+        "cx": 1243,
+        "cy": 664
+      },
+      {
+        "value": "p",
+        "cx": 1895,
+        "cy": 467
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p9.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 9,
+    "boxes": [
+      {
+        "value": "pp",
+        "cx": 319,
+        "cy": 657
+      },
+      {
+        "value": "pp",
+        "cx": 1320,
+        "cy": 484
+      },
+      {
+        "value": "p",
+        "cx": 2122,
+        "cy": 484
+      },
+      {
+        "value": "mp",
+        "cx": 406,
+        "cy": 1477
+      },
+      {
+        "value": "sfz",
+        "cx": 1458,
+        "cy": 1477
+      },
+      {
+        "value": "p",
+        "cx": 2212,
+        "cy": 1477
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p1.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 1,
+    "boxes": [
+      {
+        "value": "pp",
+        "cx": 348,
+        "cy": 560
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p2.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 2,
+    "boxes": [
+      {
+        "value": "p",
+        "cx": 2096,
+        "cy": 484
+      },
+      {
+        "value": "pp",
+        "cx": 1005,
+        "cy": 1007
+      },
+      {
+        "value": "p",
+        "cx": 1577,
+        "cy": 2096
+      },
+      {
+        "value": "mp",
+        "cx": 146,
+        "cy": 2895
+      },
+      {
+        "value": "mp",
+        "cx": 146,
+        "cy": 3181
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p3.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 3,
+    "boxes": [
+      {
+        "value": "p",
+        "cx": 739,
+        "cy": 1110
+      },
+      {
+        "value": "f",
+        "cx": 1296,
+        "cy": 1110
+      },
+      {
+        "value": "ff",
+        "cx": 484,
+        "cy": 2216
+      },
+      {
+        "value": "mf",
+        "cx": 898,
+        "cy": 2216
+      },
+      {
+        "value": "ff",
+        "cx": 1668,
+        "cy": 2216
+      },
+      {
+        "value": "mf",
+        "cx": 2151,
+        "cy": 2216
+      },
+      {
+        "value": "f",
+        "cx": 642,
+        "cy": 2724
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p4.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 4,
+    "boxes": [
+      {
+        "value": "ff",
+        "cx": 949,
+        "cy": 471
+      },
+      {
+        "value": "p",
+        "cx": 1331,
+        "cy": 931
+      },
+      {
+        "value": "f",
+        "cx": 130,
+        "cy": 1594
+      },
+      {
+        "value": "ff",
+        "cx": 401,
+        "cy": 2641
+      },
+      {
+        "value": "f",
+        "cx": 2092,
+        "cy": 2641
+      },
+      {
+        "value": "p",
+        "cx": 441,
+        "cy": 3164
+      },
+      {
+        "value": "pp",
+        "cx": 977,
+        "cy": 3164
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p5.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 5,
+    "boxes": [
+      {
+        "value": "p",
+        "cx": 128,
+        "cy": 2007
+      },
+      {
+        "value": "pp",
+        "cx": 1410,
+        "cy": 2629
+      },
+      {
+        "value": "p",
+        "cx": 1666,
+        "cy": 3163
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p6.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 6,
+    "boxes": [
+      {
+        "value": "mf",
+        "cx": 917,
+        "cy": 496
+      },
+      {
+        "value": "p",
+        "cx": 302,
+        "cy": 1039
+      },
+      {
+        "value": "f",
+        "cx": 126,
+        "cy": 1617
+      },
+      {
+        "value": "p",
+        "cx": 1621,
+        "cy": 1617
+      },
+      {
+        "value": "mf",
+        "cx": 2051,
+        "cy": 1617
+      },
+      {
+        "value": "f",
+        "cx": 2250,
+        "cy": 1617
+      },
+      {
+        "value": "ff",
+        "cx": 127,
+        "cy": 2123
+      },
+      {
+        "value": "p",
+        "cx": 327,
+        "cy": 2123
+      },
+      {
+        "value": "mf",
+        "cx": 2043,
+        "cy": 2123
+      },
+      {
+        "value": "f",
+        "cx": 2243,
+        "cy": 2123
+      },
+      {
+        "value": "p",
+        "cx": 104,
+        "cy": 2743
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p7.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 7,
+    "boxes": [
+      {
+        "value": "f",
+        "cx": 1805,
+        "cy": 581
+      },
+      {
+        "value": "ff",
+        "cx": 1534,
+        "cy": 1680
+      },
+      {
+        "value": "pp",
+        "cx": 2046,
+        "cy": 1680
+      },
+      {
+        "value": "f",
+        "cx": 126,
+        "cy": 3174
+      },
+      {
+        "value": "pp",
+        "cx": 751,
+        "cy": 3174
+      },
+      {
+        "value": "f",
+        "cx": 2014,
+        "cy": 3174
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p8.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 8,
+    "boxes": [
+      {
+        "value": "p",
+        "cx": 2214,
+        "cy": 1086
+      },
+      {
+        "value": "f",
+        "cx": 1189,
+        "cy": 1614
+      },
+      {
+        "value": "p",
+        "cx": 389,
+        "cy": 2644
+      },
+      {
+        "value": "f",
+        "cx": 705,
+        "cy": 2644
+      },
+      {
+        "value": "p",
+        "cx": 2233,
+        "cy": 2644
+      },
+      {
+        "value": "ppp",
+        "cx": 1050,
+        "cy": 3156
+      },
+      {
+        "value": "pp",
+        "cx": 1457,
+        "cy": 3156
+      }
+    ]
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p9.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 9,
+    "boxes": [
+      {
+        "value": "ff",
+        "cx": 453,
+        "cy": 640
+      }
+    ]
+  }
+]

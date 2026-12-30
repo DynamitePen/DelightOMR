@@ -1,0 +1,212 @@
+[
+  {
+    "image": "accidentals - Full score - 01 accidentals-p1.png",
+    "source": "accidentals - Full score - 01 accidentals.xml",
+    "page": 1,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\accidentals - Full score - 01 accidentals-p1.txt",
+    "n_boxes": 1404
+  },
+  {
+    "image": "accidentals - Full score - 01 accidentals-p2.png",
+    "source": "accidentals - Full score - 01 accidentals.xml",
+    "page": 2,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\accidentals - Full score - 01 accidentals-p2.txt",
+    "n_boxes": 1787
+  },
+  {
+    "image": "accidentals - Full score - 01 accidentals-p3.png",
+    "source": "accidentals - Full score - 01 accidentals.xml",
+    "page": 3,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\accidentals - Full score - 01 accidentals-p3.txt",
+    "n_boxes": 1787
+  },
+  {
+    "image": "accidentals - Full score - 01 accidentals-p4.png",
+    "source": "accidentals - Full score - 01 accidentals.xml",
+    "page": 4,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\accidentals - Full score - 01 accidentals-p4.txt",
+    "n_boxes": 1201
+  },
+  {
+    "image": "accidentals grace notes - Full score - 01 accidentals grace notes-p1.png",
+    "source": "accidentals grace notes - Full score - 01 accidentals grace notes.xml",
+    "page": 1,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\accidentals grace notes - Full score - 01 accidentals grace notes-p1.txt",
+    "n_boxes": 1724
+  },
+  {
+    "image": "accidentals grace notes - Full score - 01 accidentals grace notes-p2.png",
+    "source": "accidentals grace notes - Full score - 01 accidentals grace notes.xml",
+    "page": 2,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\accidentals grace notes - Full score - 01 accidentals grace notes-p2.txt",
+    "n_boxes": 210
+  },
+  {
+    "image": "Bach - Goldberg Variation 16 - 01_Harpsichord - 01 Variatio 16. Ouverture. a 1 Clav-p1.png",
+    "source": "Bach - Goldberg Variation 16 - 01_Harpsichord - 01 Variatio 16. Ouverture. a 1 Clav.xml",
+    "page": 1,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bach - Goldberg Variation 16 - 01_Harpsichord - 01 Variatio 16. Ouverture. a 1 Clav-p1.txt",
+    "n_boxes": 1174
+  },
+  {
+    "image": "Bach - Goldberg Variation 16 - 01_Harpsichord - 01 Variatio 16. Ouverture. a 1 Clav-p2.png",
+    "source": "Bach - Goldberg Variation 16 - 01_Harpsichord - 01 Variatio 16. Ouverture. a 1 Clav.xml",
+    "page": 2,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bach - Goldberg Variation 16 - 01_Harpsichord - 01 Variatio 16. Ouverture. a 1 Clav-p2.txt",
+    "n_boxes": 1363
+  },
+  {
+    "image": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p1.png",
+    "source": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml",
+    "page": 1,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p1.txt",
+    "n_boxes": 1138
+  },
+  {
+    "image": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p2.png",
+    "source": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml",
+    "page": 2,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p2.txt",
+    "n_boxes": 1034
+  },
+  {
+    "image": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p3.png",
+    "source": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml",
+    "page": 3,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p3.txt",
+    "n_boxes": 1019
+  },
+  {
+    "image": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p4.png",
+    "source": "Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml",
+    "page": 4,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144-p4.txt",
+    "n_boxes": 345
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p1.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 1,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p1.txt",
+    "n_boxes": 886
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p2.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 2,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p2.txt",
+    "n_boxes": 859
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p3.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 3,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p3.txt",
+    "n_boxes": 953
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p4.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 4,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p4.txt",
+    "n_boxes": 894
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p5.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 5,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p5.txt",
+    "n_boxes": 761
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p6.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 6,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p6.txt",
+    "n_boxes": 915
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p7.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 7,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p7.txt",
+    "n_boxes": 1017
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p8.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 8,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p8.txt",
+    "n_boxes": 819
+  },
+  {
+    "image": "Bartok - Nights Music - Full score - 01 Night's Music-p9.png",
+    "source": "Bartok - Nights Music - Full score - 01 Night's Music.xml",
+    "page": 9,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Nights Music - Full score - 01 Night's Music-p9.txt",
+    "n_boxes": 816
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p1.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 1,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p1.txt",
+    "n_boxes": 1742
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p2.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 2,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p2.txt",
+    "n_boxes": 1265
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p3.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 3,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p3.txt",
+    "n_boxes": 1137
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p4.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 4,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p4.txt",
+    "n_boxes": 1079
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p5.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 5,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p5.txt",
+    "n_boxes": 1470
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p6.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 6,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p6.txt",
+    "n_boxes": 742
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p7.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 7,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p7.txt",
+    "n_boxes": 1067
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p8.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 8,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p8.txt",
+    "n_boxes": 1092
+  },
+  {
+    "image": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p9.png",
+    "source": "Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml",
+    "page": 9,
+    "label": "D:\\OMR-乐谱识别-项目\\data\\glyph_testset\\full159_labels\\Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto-p9.txt",
+    "n_boxes": 65
+  }
+]

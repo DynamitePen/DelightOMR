@@ -1,5 +1,8 @@
-# 数据与产物(不入库)
-data/
+# 数据与产物:默认不入库,但"评测集"入库(体积小、是成绩单的依据)
+data/*
+!data/glyph_testset/
+!data/eval_set/
+!data/eval_sources/
 .venv/
 __pycache__/
 *.pyc

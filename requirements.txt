@@ -1,0 +1,12 @@
+# OMR 项目依赖(Python 3.12)
+# 安装(Windows + NVIDIA):
+#   uv pip install --python .venv\Scripts\python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+torch>=2.7
+torchvision>=0.22
+ultralytics>=8.3
+music21>=9.1
+verovio>=4.1
+numpy>=1.26
+opencv-python>=4.9
+tqdm>=4.66

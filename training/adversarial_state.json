@@ -1,0 +1,32 @@
+{
+  "current_level": 1,
+  "history": [
+    {
+      "timestamp": "2026-12-30T21:06:11",
+      "mode": "eval_pool",
+      "level": 1,
+      "level_name": "L1_bronze",
+      "n_pages": 19,
+      "mean_strict_note_f1": 0.7178,
+      "mean_relaxed_note_f1": 0.792,
+      "mean_dur_exact_rate": 1.0,
+      "mean_beat_conservation": 1.0,
+      "mean_skeleton_score": 0.9333,
+      "mean_dyn_f1": 0.7373,
+      "mean_health_score": 60.789,
+      "mean_cost_per_100_notes": 95.36,
+      "total_t0_errors": 14,
+      "total_t1_errors": 3,
+      "checks": {
+        "strict_note_f1": false,
+        "health_score": false,
+        "dyn_f1": true,
+        "beat_cons": true,
+        "t0_errors": false,
+        "t1_errors": true
+      },
+      "passed": false,
+      "ratcheted_to": 1
+    }
+  ]
+}

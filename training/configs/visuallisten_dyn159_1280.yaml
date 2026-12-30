@@ -1,0 +1,11 @@
+# 高分辨率版:imgsz 1280(力度字形小,高分辨率预期提升召回与精度)
+data_version: doremi_dyn159
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_dyn159_1280
+epochs: 40
+imgsz: 1280
+batch: 4
+patience: 10
+workers: 4
+cache: ram
+device: 0

@@ -1,0 +1,11 @@
+# 真实字母框(Mask连通域)@ 640:隔离"标注改进"单变量,内存安全
+data_version: doremi_dyn159_v2
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_dyn159_v2_640
+epochs: 40
+imgsz: 640
+batch: 8
+patience: 10
+workers: 0
+cache: false
+device: 0

@@ -1,0 +1,37 @@
+# Stage-2 高清重叠单系统条带检测器 (imgsz=1024, rect=true: ~1024x480, 显存比 800x800 更省!)
+# 从 Stage-1 干净非交换权重 best.pt (epoch9, mAP50=0.6159) 热启动
+data_version: domain_tiles_159
+model: D:/OMR-乐谱识别-项目/data/runs/visuallisten_full159_best.pt
+name: visuallisten_tiles159_v1
+epochs: 10
+imgsz: 1024
+rect: true
+batch: 4
+nbs: 16
+patience: 5
+save_period: 1
+freeze: 0
+optimizer: AdamW
+lr0: 0.0001
+lrf: 0.05
+cos_lr: true
+warmup_epochs: 1.0
+weight_decay: 0.01
+fliplr: 0.0
+flipud: 0.0
+mosaic: 0.0
+mixup: 0.0
+copy_paste: 0.0
+erasing: 0.0
+degrees: 0.0
+scale: 0.2
+translate: 0.05
+hsv_h: 0.0
+hsv_s: 0.0
+hsv_v: 0.15
+max_det: 1500
+cache: false
+workers: 0
+amp: true
+seed: 42
+device: 0

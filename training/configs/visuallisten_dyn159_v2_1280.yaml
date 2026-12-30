@@ -1,0 +1,11 @@
+# 真实字母框 + 高分辨率:Mask 连通域抠真实字母框,imgsz 1280
+data_version: doremi_dyn159_v2
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_dyn159_v2_1280
+epochs: 40
+imgsz: 1280
+batch: 4
+patience: 10
+workers: 4
+cache: ram
+device: 0

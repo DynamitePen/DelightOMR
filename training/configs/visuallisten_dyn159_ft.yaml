@@ -1,0 +1,11 @@
+# 保留开源 159 类头的微调(字母级力度 + 完整 hairpin,8 类)
+data_version: doremi_dyn159
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_dyn159_ft
+epochs: 40
+imgsz: 640
+batch: 8
+patience: 10
+workers: 4
+cache: ram
+device: 0

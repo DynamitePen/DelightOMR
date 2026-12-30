@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-30T20:49:36",
+  "files": {
+    "omr/cost_model_v2.py": "1908e37aaf99e680ded0ec446cbc0cc7fe26c7a22c4d1666264ccf534fcc1322",
+    "omr/evaluate_strict.py": "556f8a777a2eef9253a7d87c709e12228c1e8722a18ecee78e987a326491bd3e",
+    "training/adversarial_ladder.json": "bec6f28bc13450b1b293f5229922db4b0c681b1fb7ce79abd963b40e20deb83e"
+  }
+}

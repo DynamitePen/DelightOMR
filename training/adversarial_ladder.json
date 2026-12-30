@@ -1,0 +1,75 @@
+{
+  "description": "VisualListen 5-Level Monotonic Adversarial RSI Ratchet (can ONLY escalate L->L+1, NEVER relax)",
+  "levels": [
+    {
+      "level": 1,
+      "name": "L1_bronze",
+      "onset_tol": 0.25,
+      "dur_tol": 99.0,
+      "voice_exact": false,
+      "allow_shift": true,
+      "min_strict_note_f1": 0.80,
+      "min_health": 82.0,
+      "min_dyn_f1": 0.0,
+      "min_beat_cons": 0.0,
+      "max_t0": 2,
+      "max_t1": 5
+    },
+    {
+      "level": 2,
+      "name": "L2_silver",
+      "onset_tol": 0.10,
+      "dur_tol": 0.05,
+      "voice_exact": false,
+      "allow_shift": true,
+      "min_strict_note_f1": 0.88,
+      "min_health": 88.0,
+      "min_dyn_f1": 0.0,
+      "min_beat_cons": 0.85,
+      "max_t0": 0,
+      "max_t1": 2
+    },
+    {
+      "level": 3,
+      "name": "L3_gold",
+      "onset_tol": 0.05,
+      "dur_tol": 0.02,
+      "voice_exact": false,
+      "allow_shift": true,
+      "min_strict_note_f1": 0.95,
+      "min_health": 94.0,
+      "min_dyn_f1": 0.85,
+      "min_beat_cons": 0.92,
+      "max_t0": 0,
+      "max_t1": 0
+    },
+    {
+      "level": 4,
+      "name": "L4_platinum",
+      "onset_tol": 0.03,
+      "dur_tol": 0.01,
+      "voice_exact": false,
+      "allow_shift": false,
+      "min_strict_note_f1": 0.98,
+      "min_health": 97.5,
+      "min_dyn_f1": 0.92,
+      "min_beat_cons": 0.96,
+      "max_t0": 0,
+      "max_t1": 0
+    },
+    {
+      "level": 5,
+      "name": "L5_diamond",
+      "onset_tol": 0.01,
+      "dur_tol": 0.005,
+      "voice_exact": true,
+      "allow_shift": false,
+      "min_strict_note_f1": 0.995,
+      "min_health": 99.2,
+      "min_dyn_f1": 0.96,
+      "min_beat_cons": 0.98,
+      "max_t0": 0,
+      "max_t1": 0
+    }
+  ]
+}

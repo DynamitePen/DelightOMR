@@ -1,0 +1,18 @@
+# VisualListen 训练配置(数据集与代码分离;改参数只动 yaml,不回改代码)
+
+# 数据版本(见 training/data_registry.json,由 prepare_data.py 注册)
+data_version: doremi_640
+
+# 模型起点(权重文件或 ultralytics 模型名)
+model: yolo11s.pt
+
+# 实验名(run 目录与注册表键名;RSI:每次改进换新名,旧实验全部可回退)
+name: visuallisten_yolo11s
+
+epochs: 60
+imgsz: 640
+batch: 16
+patience: 12
+workers: 4
+cache: ram
+device: 0

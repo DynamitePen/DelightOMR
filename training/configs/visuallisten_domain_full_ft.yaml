@@ -1,0 +1,11 @@
+# 域内全页检测微调(大规模,数千页):修正灾难性遗忘后重试
+data_version: domain_det_full
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_domain_full_ft
+epochs: 25
+imgsz: 640
+batch: 8
+patience: 8
+workers: 0
+cache: false
+device: 0

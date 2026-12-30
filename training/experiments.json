@@ -1,0 +1,323 @@
+{
+  "visuallisten_yolo11s": {
+    "registered": "2026-12-29T16:33:27",
+    "data_version": "doremi_640",
+    "model": "yolo11s.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\runs\\detect\\data\\runs\\doremi_yolo11s_640\\weights\\best.pt",
+    "best_map50": 0.512,
+    "epochs": 60,
+    "imgsz": 640
+  },
+  "visuallisten_yolov8x_ft": {
+    "registered": "2026-12-29T16:33:27",
+    "data_version": "doremi_640",
+    "model": "tools/models/YOLOv8x_Symbols.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\doremi_yolov8x_symbols_ft\\weights\\best.pt",
+    "best_map50": 0.716,
+    "epochs": 40,
+    "imgsz": 640
+  },
+  "visuallisten_dyn159_ft": {
+    "registered": "2026-12-29T17:16:32",
+    "config": "visuallisten_dyn159_ft.yaml",
+    "data_version": "doremi_dyn159",
+    "model": "tools/models/YOLOv8x_Symbols.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_dyn159_ft\\weights\\best.pt",
+    "best_map50": 0.8942,
+    "epochs": 40,
+    "imgsz": 640,
+    "hours": 0.33
+  },
+  "visuallisten_dyn159_v2_640": {
+    "registered": "2026-12-29T18:46:15",
+    "data_version": "doremi_dyn159_v2",
+    "model": "YOLOv8x_Symbols.pt(头替换)",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_dyn159_v2_640\\weights\\best.pt",
+    "best_map50": 0.9033,
+    "epochs": 40,
+    "imgsz": 640,
+    "workers": 0,
+    "domain_recall": 0.851,
+    "domain_precision": 0.433,
+    "domain_f1": 0.574
+  },
+  "dyn_cls_doReMi_cnn": {
+    "registered": "2026-12-29T18:53:28",
+    "type": "值分类器(小CNN)",
+    "data_version": "dyn_cls(DoReMi 1204字形)",
+    "weights": "data\\runs\\dyn_cls\\best.pt",
+    "val_acc": 1.0,
+    "domain_f1": 0.39,
+    "domain_precision": 0.385,
+    "domain_recall": 0.395,
+    "note": "DoReMi域训练,Verovio域F1仅0.39<字母组合0.44 → 域差,需域内字形数据"
+  },
+  "dyn_cls_crossdomain": {
+    "registered": "2026-12-29T19:05:11",
+    "type": "值分类器(跨域混合)",
+    "data_version": "dyn_cls_all(1662字形,含458域内)",
+    "weights": "data\\runs\\dyn_cls_all\\best.pt",
+    "val_acc": 0.862,
+    "domain_f1": 0.381,
+    "domain_precision": 0.376,
+    "domain_recall": 0.386,
+    "note": "域内增强仍未超字母组合0.44 → 瓶颈是字形分割(分组),不是分类"
+  },
+  "grouping_fix": {
+    "registered": "2026-12-29T19:07:30",
+    "type": "字母分组修复(y行聚类+自适应gap)",
+    "data_version": "零样本+后处理",
+    "value_f1": 0.464,
+    "position_P": 0.585,
+    "position_R": 0.632,
+    "position_F1": 0.608,
+    "note": "分组使精度0.40→0.585但召回0.98→0.63;前沿F1≈0.61;需域内全页检测训练才能整体右移"
+  },
+  "visuallisten_domain_det_ft": {
+    "registered": "2026-12-29T19:16:45",
+    "config": "visuallisten_domain_det_ft.yaml",
+    "data_version": "domain_det_v1",
+    "model": "tools/models/YOLOv8x_Symbols.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_domain_det_ft\\weights\\best.pt",
+    "best_map50": 0.0606,
+    "epochs": 20,
+    "imgsz": 640,
+    "hours": 0.05
+  },
+  "domain_det_ft_154p": {
+    "registered": "2026-12-29T19:17:32",
+    "type": "域内全页检测微调(154页)",
+    "data_version": "domain_det_v1",
+    "weights": "data\\runs\\visuallisten_domain_det_ft\\weights\\best.pt",
+    "best_map50": 0.061,
+    "domain_P": 0.281,
+    "domain_R": 0.079,
+    "domain_F1": 0.123,
+    "note": "154页太少→灾难性遗忘(召回0.98→0.08);域内检测训练需数千页数据"
+  },
+  "gap_filter": {
+    "registered": "2026-12-29T19:21:12",
+    "type": "位置先验过滤",
+    "domain_F1": 0.482,
+    "note": "间隙模型不准,漏真值(F1 0.608→0.482);需正确的谱表/间隙模型,暂缓"
+  },
+  "diag_sfz_bottleneck": {
+    "registered": "2026-12-29T19:25:37",
+    "type": "诊断",
+    "note": "值级召回46%由sfz/fz等含s/z/r字母的字形拖累(字母级S=70/Z=2/R=0训练样本极少);常见值p/pp/mf/f基本全对。下一棒:定向增强s/z/r字母训练数据"
+  },
+  "left_expand_cnn": {
+    "registered": "2026-12-29T19:28:06",
+    "type": "左扩裁剪+CNN",
+    "domain_F1": 0.177,
+    "note": "左扩引入邻接符号干扰,更差;力度值识别6法全试,瓶颈=s/z/r字母漏检"
+  },
+  "cost_model_v1": {
+    "registered": "2026-12-29T19:36:49",
+    "type": "代价模型(非训练)",
+    "note": "omr.cost_model.py:符号级联权重表+代价加权评分;示例:同错误数在力度=代价97,在调号+升降号=1012(10.4x)"
+  },
+  "insight_head_rebuild": {
+    "registered": "2026-12-29T20:10:50",
+    "type": "根因洞察",
+    "note": "微调灾难性遗忘的真正根因:ultralytics 在 nc 变化时重建整个检测头(159→6),等于从头训新头,893页也不够。保留头需完整159类词表,但我们只标注了力度6类。"
+  },
+  "cross_class_suppress": {
+    "registered": "2026-12-29T20:12:09",
+    "type": "交叉抑制假阳性",
+    "domain_F1": 0.604,
+    "note": "与音符头/符干等重叠抑制几乎无效果(FP51→50);假阳性是幻影字母,非跨类混淆"
+  },
+  "structure_detection": {
+    "registered": "2026-12-29T20:16:50",
+    "type": "结构/易漏符号检测评测(DoReMi)",
+    "note": "零样本:timesig 0.73-1.0、slur 0.81 强;augmentationDot/tuplet 0%(conf0.25)/~33%(conf0.05)极弱。结论:代价模型里权重最高(3.0)的附点/三连音恰是检测最弱的——代价加权评测的动机实证。"
+  },
+  "domain_893_early": {
+    "registered": "2026-12-29T20:17:27",
+    "type": "893页域内微调(早期)",
+    "best_map50": 0.074,
+    "note": "epoch5/25 mAP仍0.074,确认头重建根因:6x数据也救不回(新头需更多轮/数据)"
+  },
+  "domain_159_breakthrough": {
+    "registered": "2026-12-29T20:29:43",
+    "type": "159保头微调(突破)",
+    "best_conf": 0.05,
+    "domain_P": 0.899,
+    "domain_R": 0.86,
+    "domain_F1": 0.879,
+    "note": "epoch3即达F1 0.879(零样本0.571→0.879);保头=死路破解;精度0.40→0.90,召回0.86"
+  },
+  "visuallisten_domain_159_ft": {
+    "registered": "2026-12-29T21:03:59",
+    "config": "visuallisten_domain_159_ft.yaml",
+    "data_version": "domain_det_159",
+    "model": "tools/models/YOLOv8x_Symbols.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_domain_159_ft\\weights\\best.pt",
+    "best_map50": 0.2672,
+    "epochs": 25,
+    "imgsz": 640,
+    "hours": 0.7
+  },
+  "domain_159_final_overfit": {
+    "registered": "2026-12-29T21:05:24",
+    "type": "159保头微调(训满)",
+    "best_map50": 0.267,
+    "best_conf": 0.05,
+    "domain_P": 0.805,
+    "domain_R": 0.579,
+    "domain_F1": 0.673,
+    "note": "训满25轮过拟合:epoch3时F1达0.879(R0.86),训满后R崩到0.58,F1=0.673。结论:保头有效但需早停(~5轮)才能守住epoch3峰值。"
+  },
+  "visuallisten_domain_159_ft_v2": {
+    "registered": "2026-12-29T22:33:43",
+    "config": "visuallisten_domain_159_ft_v2.yaml",
+    "data_version": "domain_det_159",
+    "model": "tools/models/YOLOv8x_Symbols.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_domain_159_ft_v2\\weights\\best.pt",
+    "best_map50": null,
+    "epochs": 12,
+    "imgsz": 640,
+    "hours": 0.26
+  },
+  "domain_159_gemini_opt": {
+    "registered": "2026-12-29T22:36:12",
+    "type": "159保头+Gemini优化",
+    "weights": "data\\runs\\visuallisten_domain_159_best.pt",
+    "best_conf": 0.03,
+    "domain_P": 0.925,
+    "domain_R": 0.868,
+    "domain_F1": 0.896,
+    "note": "Gemini诊断正确:warmup解释epoch3峰值;freeze10+lr1e-4+fliplr0+mosaic0+save_period1→ 锁住峰值并刷新F1 0.879→0.896(零样本0.571)"
+  },
+  "domain_159_1280_abort": {
+    "registered": "2026-12-29T22:49:10",
+    "type": "1280分辨率实验(砍掉)",
+    "note": "1小时仅1轮(慢3倍),epoch0 F1=0.617弱于640版0.771;8GB+workers=0下1280不划算"
+  },
+  "resvg_builder": {
+    "registered": "2026-12-29T22:57:51",
+    "type": "域内数据构建加速器",
+    "note": "resvg-py 替代浏览器渲染 Verovio SVG,60文件183页/5.4分≈34页/分(浏览器2-3页/分,~10-15x)。透明背景合成白底即可。脚本 scripts/build_domain_det_resvg.py 可用,接手后跑全量962文件即可扩到数千页"
+  },
+  "visuallisten_full159_v1": {
+    "registered": "2026-12-30T00:20:57",
+    "config": "visuallisten_full159_v1.yaml",
+    "data_version": "domain_full_159",
+    "model": "D:/OMR-乐谱识别-项目/tools/models/YOLOv8x_Symbols.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_full159_v1\\weights\\best.pt",
+    "best_map50": 0.6159,
+    "epochs": 10,
+    "imgsz": 640,
+    "hours": 0.69
+  },
+  "visuallisten_full159_stage1": {
+    "registered": "2026-12-30T00:22:28",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_full159_best.pt",
+    "data_version": "domain_full_159",
+    "source_epoch": "epoch1.pt",
+    "best_map50": 0.61586,
+    "orig_pos_f1": 0.6335,
+    "orig_val_f1": 0.5701,
+    "rare_szr_recall": 0.0588,
+    "exact_iou50_pos_f1": 0.905,
+    "cost_per_100_notes_iou50": 245.8
+  },
+  "visuallisten_tiles159_v1": {
+    "registered": "2026-12-30T04:29:38",
+    "config": "visuallisten_tiles159_v1.yaml",
+    "data_version": "domain_tiles_159",
+    "model": "D:/OMR-乐谱识别-项目/data/runs/visuallisten_full159_best.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_tiles159_v1\\weights\\best.pt",
+    "best_map50": 0.8953,
+    "epochs": 10,
+    "imgsz": 1024,
+    "hours": 3.96
+  },
+  "visuallisten_two_stage_v1": {
+    "registered": "2026-12-30T04:33:56",
+    "full_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_full159_best.pt",
+    "tile_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_tiles159_best.pt",
+    "stage2_imgsz": 1024,
+    "note_f1_mean": 0.403,
+    "dyn_f1_mean": 0.2917,
+    "vel_mae_mean": 5.586,
+    "exact_pos_f1": 0.9826,
+    "exact_val_f1": 0.913,
+    "rare_szr_recall": 0.9412,
+    "exact_iou50_pos_f1": 0.9826,
+    "cost_per_100_notes_iou50": 37.41,
+    "composite_score": 0.5351
+  },
+  "visuallisten_two_stage_v2_geom": {
+    "registered": "2026-12-30T13:06:06",
+    "full_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_full159_best.pt",
+    "tile_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_tiles159_best.pt",
+    "stage2_imgsz": 1024,
+    "note_f1_mean": 0.5616,
+    "dyn_f1_mean": 0.625,
+    "vel_mae_mean": 5.302,
+    "exact_pos_f1": 0.9828,
+    "exact_val_f1": 0.9138,
+    "rare_szr_recall": 1.0,
+    "exact_iou50_pos_f1": 0.9741,
+    "cost_per_100_notes_iou50": 38.1,
+    "composite_score": 0.6891,
+    "oracle_note_f1_19p": 0.9006,
+    "oracle_dyn_f1_6p": 0.7361
+  },
+  "visuallisten_two_stage_v2_multipage": {
+    "registered": "2026-12-30T13:15:56",
+    "full_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_full159_best.pt",
+    "tile_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_tiles159_best.pt",
+    "stage2_imgsz": 1024,
+    "note_f1_mean": 0.6163,
+    "dyn_f1_mean": 0.625,
+    "vel_mae_mean": 5.616,
+    "exact_pos_f1": 0.9828,
+    "exact_val_f1": 0.9138,
+    "rare_szr_recall": 1.0,
+    "exact_iou50_pos_f1": 0.9741,
+    "cost_per_100_notes_iou50": 38.1,
+    "composite_score": 0.7138,
+    "oracle_note_f1_19p": 0.9006,
+    "oracle_dyn_f1_6p": 0.7361
+  },
+  "visuallisten_tiles159_v2_large": {
+    "registered": "2026-12-30T18:30:29",
+    "config": "visuallisten_tiles159_v2_large.yaml",
+    "data_version": "domain_tiles_159_v2",
+    "model": "D:/OMR-乐谱识别-项目/data/runs/visuallisten_tiles159_best.pt",
+    "weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_tiles159_v2_large\\weights\\best.pt",
+    "best_map50": 0.8408,
+    "epochs": 5,
+    "imgsz": 1024,
+    "hours": 4.24
+  },
+  "visuallisten_two_stage_v3_large": {
+    "registered": "2026-12-30T18:37:19",
+    "full_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_full159_best.pt",
+    "tile_weights": "D:\\OMR-乐谱识别-项目\\data\\runs\\visuallisten_tiles159_best.pt",
+    "data_version": "domain_tiles_159_v2 (75/25 split, OpenScore+kern+ASAP, flags+scan15%)",
+    "stage2_imgsz": 1024,
+    "note_f1_mean_dev10": 0.7369,
+    "dyn_f1_mean_dev10": 0.7361,
+    "vel_mae_mean_dev10": 5.746,
+    "exact_pos_f1": 0.9785,
+    "exact_pos_recall": 1.0,
+    "exact_val_f1": 0.9185,
+    "rare_szr_recall": 1.0,
+    "exact_iou50_pos_f1": 0.97,
+    "cost_per_100_notes_iou50": 53.19,
+    "composite_score": 0.7963,
+    "oracle_note_f1_19p": 0.92,
+    "broad24_note_f1_mean": 0.6703,
+    "broad24_dyn_f1_mean": 0.4974,
+    "lockbox14_note_f1_mean": 0.6252,
+    "lockbox14_dyn_f1_mean": 0.4179,
+    "pdf_mazurka52_p1_note_f1": 0.9943,
+    "pdf_mazurka52_p2_note_f1": 0.9665,
+    "tilted_scan_mazurka52_p1_note_f1": 0.9908,
+    "audit_lock": "PASS"
+  }
+}

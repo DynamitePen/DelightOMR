@@ -1,0 +1,11 @@
+# 开源 YOLOv8x_Symbols 加倍训练(微调)配置
+data_version: doremi_640
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_yolov8x_ft
+epochs: 40
+imgsz: 640
+batch: 4
+patience: 10
+workers: 4
+cache: ram
+device: 0

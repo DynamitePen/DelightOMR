@@ -1,0 +1,100 @@
+{
+  "charter": {
+    "locked_stage2_imgsz": 1024,
+    "locked_rect": true,
+    "locked_workers": 0,
+    "locked_fliplr": 0.0,
+    "locked_flipud": 0.0,
+    "locked_mosaic": 0.0,
+    "min_clean_exact_pos_f1": 0.96,
+    "require_zero_leakage": true
+  },
+  "code": {
+    "omr/evaluate.py": "5ed316b35125749b38c022a5fc68592e1de30924fffb3fe20bafd4df681da629",
+    "omr/cost_model.py": "de3dee1083f455f41f021517ae95bd2a88183e0f4c0220ada19acdf7af534d53",
+    "scripts/eval_full159.py": "5e7fee3245cf916ab432ce0a9bfbfda17446dde192a821377f251a14049c5338",
+    "scripts/eval_two_stage_e2e.py": "a40e370e02c7a4c47dc879d7c2200e84fe6846e9a7b44c942a92213259cc7061"
+  },
+  "ground_truth": {
+    "data/glyph_testset/boxes_exact.json": "96acce317fbc46192b102414070a5f7ace73ae1f266fbc0b118cf30f40cc7ac6",
+    "data/glyph_testset/full159_index.json": "89834636a58cb997ecddf0c253e95c3a222ef64039ef7de86a19475d0a1786e7"
+  },
+  "eval_sources": {
+    "data/eval_sources/accidental tucking - Full score - accidental tucking - Full score - 01 accidental tucking - Full score - accidental tucking.xml": "d83ad36669aa617acbff446bdc148aed2b6aa533225a32be940161075ba0ab7d",
+    "data/eval_sources/accidentals - Full score - 01 accidentals.xml": "cfd85b97cfccfbcd68ce3be86fd17d02cd27a0b8f83183ca703ca4e231bdc7b9",
+    "data/eval_sources/accidentals 1 - Full score - 01 accidentals 1.xml": "7424da14ef16fbec92bdf391992a2689975024f9569e849d429dd7b04ba381b9",
+    "data/eval_sources/accidentals grace notes - Full score - 01 accidentals grace notes.xml": "4fd3924c9afc8277183b12f97c4b7668eb4d2b562229af2c08f3abe415f8ea1d",
+    "data/eval_sources/accidentals mid-bar key signatures - Full score - 01 accidentals mid-bar key signatures.xml": "d0c116c52af4ff1af9fa160cf21df14da1525747d8c9b74f1772bb3aebd8ceab",
+    "data/eval_sources/Alkan - Posement - Full score - 01 Pose虂ment.xml": "718bdbdb729e6a485590df0080ea3b85edfafec115b44e070f3817c1f123253a",
+    "data/eval_sources/Bach - Goldberg Variation 16 - 01_Harpsichord - 01 Variatio 16. Ouverture. a 1 Clav.xml": "ab900f519aae24a6ec72aec48b50910ce479f28ff2c1929bde33b46e462d526a",
+    "data/eval_sources/Bartok - Mikrokosmos 144 - Full score - 01 Mikrokosmos no. 144.xml": "11d926ec8ae7fbaa91577d4bc15bed9e146e2e0add3d992457726234fc95fec2",
+    "data/eval_sources/Bartok - Nights Music - Full score - 01 Night's Music.xml": "5542075bcbfe83293967cbd03c33e766c6da5a9d2ee4da81862d6344218d1e7c",
+    "data/eval_sources/Bartok - Solo Violin Sonata mvt 4 - Full score - 01 Presto.xml": "04fe8b8f6f6ca2268a4430ade41b2ab9970b07f656db032532bbf987db14f4d6",
+    "data/eval_sources/chor001.krn": "3d52db21808db6b55f9790b5d56e7643e649191b19220e36e8634c8c24dbd73a",
+    "data/eval_sources/chor002.krn": "f2b745a06030ac1be953df6e48ef81abbd8937f5e4d4ba1c0d2572c3ebddde72",
+    "data/eval_sources/chor003.krn": "46679f19ab9a4f21d075dcecb244ac50abdd23ca08a4a61ebbfba723a2c1c20e",
+    "data/eval_sources/chor004.krn": "eb302f8dbb62ece381e064dfd733112356c2170346041e4ba42a562f15721912",
+    "data/eval_sources/chor005.krn": "32f804e53813af5eab79516b798e23d1fe00618746461db1f049d3409beee62b",
+    "data/eval_sources/chor006.krn": "d91d6f2a153f64b7b42a376795bc2249a23fb4ec416b59f69325b4b2fc15bcd5",
+    "data/eval_sources/chor007.krn": "f3d0982dfc9840f198bc139731ca7f6af64cbe363823d70437f802cbb2174d80",
+    "data/eval_sources/chor008.krn": "cff68baa5e513eaf18a69478062d62cf775af5fb8e29df95972150033c99abfd",
+    "data/eval_sources/chor009.krn": "5c5062a7f597deb2d94e5e55f86438101bd8a24dcf50c093382e484e45f4607c",
+    "data/eval_sources/chor010.krn": "8f52942d1fa0f67dee0851d8398c761f957badc9b375980f9dfbc93131db1189"
+  },
+  "eval_pool": {
+    "data/eval_pool/001-1-BRZ.krn": "b7358168b3e112fdae93662e5d38557291ff21bc2e5a89174e3ea91acebdb4d1",
+    "data/eval_pool/001-1-Sm.krn": "3b295f9f2346d73ece5e9d75720cd7fd40e680dce5ce547cc171355fc0c682d1",
+    "data/eval_pool/001-1a-HO.krn": "3e1fc8f01fbb81a6826a7243b7b0a60290112069a588b85b4a6edb83878679a2",
+    "data/eval_pool/artfugue-001.krn": "50e5c8bd1f3907595ddf5dfbb4c5bffd62e6a5d20ad5af26ebd06dc9370dab5a",
+    "data/eval_pool/artfugue-002.krn": "bb4c34e33321ae5dfdbe2bef4c172fdfaef0dd2dc51f43eaed7cc161953d8bab",
+    "data/eval_pool/artfugue-003.krn": "af20f7ccc5d0efe2cb0939dbc4ffca66fcfe13006161342954d18c4f0b31fe7f",
+    "data/eval_pool/mazurka-50.krn": "4c1efc9032812826c9e03e514a64d32a95f90c95a690b736c4096b199ba559ad",
+    "data/eval_pool/mazurka-51.krn": "9109b32dd929f479157277fe7d82e1739fc500b1bc3836ab1eff285c813fbeae",
+    "data/eval_pool/mazurka-52.krn": "b4858e02683dbfbe28d8a2c1cf23ef2d677d95c3700742042689e8520cf95cbd",
+    "data/eval_pool/prelude28-02.krn": "daacef2250d79c7d7e56d26e1358768c5528e2d65f5d25dc71494015a3905a7b",
+    "data/eval_pool/prelude28-03.krn": "ed4f64352bd9712912b1f1f011270d62042f9f2999f091c3bfbc5fa218bdd9a6",
+    "data/eval_pool/prelude28-04.krn": "5ba3baadd5496df84c96dda950c7f14b600cb27bf05dd1acbad697b326c93718",
+    "data/eval_pool/quartet01-1.krn": "8410e18d507d05f493c9f26f0e7e599c74c1a690f856f108b9e98a6d0febce6c",
+    "data/eval_pool/quartet01-2.krn": "d804fdf838803c37f0aa4cfe3e0c9aeebf7036d56ee01829371d89c514653eaa",
+    "data/eval_pool/quartet01-3.krn": "58a37abf0034022eecc5cc788dda16290eeb667012c5c596624cad5bb59728c9",
+    "data/eval_pool/sonata01-1.krn": "3b0b9a193d2d5668bb0fb552014cb19902637065a8f2e4db0b56344828c7f6a2",
+    "data/eval_pool/sonata01-2.krn": "09a4d3af9bab54639e9e74bf802b0908fff7be2fbc71fea100e24f4bde6c6fe5",
+    "data/eval_pool/sonata01-3.krn": "bf006c015dc9cd230eb3d224bb2c125182434381f226bcd25313fce214efa22d",
+    "data/eval_pool/sonata12-1.krn": "dfc4593ac773d331c76b8fee2a94786349f731a0877ebcc5c1d0604761c71874",
+    "data/eval_pool/sonata12-2.krn": "acd8d3622454234658597e1bbc2f7cddd1de7e019c6f27efc8b700c72a8ba3af",
+    "data/eval_pool/sonata12-3.krn": "bce046c1e5d6663e09f38aef85b5c720ac64472cf1d7dd872bd1bc184ba734e6",
+    "data/eval_pool/wtc1f01.krn": "c61637a2d74bf0658eff6a32687a732fdc86c96bf615f2ef5d8ac96f28b8adbe",
+    "data/eval_pool/wtc1f03.krn": "4d783f607b72716c207a60e783e3f08f6c3a2cdc6f6968c0f5798ecb70c7cc18",
+    "data/eval_pool/wtc1f04.krn": "49bd58e5de6c3ede53b737cc99bc24b9c63cb7051f7475bf3ca27ac3c91fbcc1"
+  },
+  "eval_pool_split": {
+    "dev10": [
+      "001-1-BRZ.krn",
+      "001-1-Sm.krn",
+      "001-1a-HO.krn",
+      "artfugue-001.krn",
+      "artfugue-002.krn",
+      "artfugue-003.krn",
+      "mazurka-50.krn",
+      "mazurka-51.krn",
+      "mazurka-52.krn",
+      "prelude28-02.krn"
+    ],
+    "lockbox14": [
+      "prelude28-03.krn",
+      "prelude28-04.krn",
+      "quartet01-1.krn",
+      "quartet01-2.krn",
+      "quartet01-3.krn",
+      "sonata01-1.krn",
+      "sonata01-2.krn",
+      "sonata01-3.krn",
+      "sonata12-1.krn",
+      "sonata12-2.krn",
+      "sonata12-3.krn",
+      "wtc1f01.krn",
+      "wtc1f03.krn",
+      "wtc1f04.krn"
+    ]
+  }
+}

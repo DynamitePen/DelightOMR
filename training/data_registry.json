@@ -1,0 +1,123 @@
+{
+  "doremi_640": {
+    "path": "D:\\omr_data\\doremi_yolo_640",
+    "registered": "2026-12-29T16:33:27",
+    "source": "DoReMi",
+    "n_classes": 67,
+    "n_train": 4733,
+    "expression_only": true,
+    "max_side": 1280,
+    "note": "2026-12-29 夜班转换"
+  },
+  "doremi_dyn159": {
+    "path": "D:\\omr_data\\doremi_dyn159",
+    "registered": "2026-12-29T16:56:34",
+    "source": "DoReMi",
+    "n_classes": 8,
+    "n_train": 471,
+    "taxonomy": "YOLOv8x_Symbols 159 类字母级子集(力度+hairpin)",
+    "max_side": 0,
+    "note": "字母级拆分 + Mask 方向判定"
+  },
+  "doremi_dyn159_v2": {
+    "path": "D:\\omr_data\\doremi_dyn159_v2",
+    "registered": "2026-12-29T17:48:23",
+    "source": "DoReMi",
+    "n_classes": 8,
+    "n_train": null,
+    "taxonomy": "159 类字母级",
+    "note": "真实字母框(Mask 连通域),替代三等分"
+  },
+  "domain_det_v1": {
+    "path": "D:\\omr_data\\domain_det",
+    "registered": "2026-12-29T19:13:22",
+    "source": "OpenScore-Lieder(Verovio渲染)",
+    "n_classes": 6,
+    "n_train": 138,
+    "note": "域内全页检测,力度字母自动标注(154页)"
+  },
+  "domain_det_893": {
+    "path": "D:\\omr_data\\domain_det_893",
+    "registered": "2026-12-29T20:05:34",
+    "source": "OpenScore(Verovio渲染)",
+    "n_classes": 6,
+    "n_train": 803,
+    "note": "v1(154)+probe(739)合并"
+  },
+  "domain_det_159": {
+    "path": "D:\\omr_data\\domain_det_159",
+    "registered": "2026-12-29T20:18:36",
+    "source": "OpenScore(Verovio渲染)",
+    "n_classes": 159,
+    "n_train": 803,
+    "note": "完整159词表保头微调(力度字母映射到118-123,其余153类空)"
+  },
+  "domain_full_159": {
+    "path": "D:\\omr_data\\domain_full_159",
+    "registered": "2026-12-29T23:38:20",
+    "source": "OpenScore-Lieder + kernscores (multi-font Leipzig/Bravura, rare s/z/r enriched)",
+    "n_classes": 159,
+    "n_train": 3105,
+    "n_val": 276,
+    "active_classes": 98,
+    "note": "Exact SVG vector truth (true non-swapped w/h), piece-grouped split, zero eval leakage"
+  },
+  "domain_tiles_159": {
+    "path": "D:\\omr_data\\domain_tiles_159",
+    "registered": "2026-12-29T23:50:06",
+    "source": "domain_full_159 high-res overlapping system strips (2x-3x horizontal tiles)",
+    "n_classes": 159,
+    "n_train": 10550,
+    "n_val": 950,
+    "active_classes": 96,
+    "note": "Exact piece-grouped split preserved from domain_full_159; all rare s/z/r/tuplet/hairpin/pedal tiles kept"
+  },
+  "domain_tiles_159_r2": {
+    "path": "D:\\omr_data\\domain_tiles_159_r2",
+    "registered": "2026-12-30T04:36:27",
+    "source": "domain_tiles_159 + 2x hard-class oversampling",
+    "n_classes": 159,
+    "n_train": 15000,
+    "n_val": 950,
+    "weak_classes": [
+      "dynamicCrescendoHairpin",
+      "dynamicDiminuendoHairpin",
+      "barline"
+    ]
+  },
+  "domain_full_159_v2": {
+    "path": "D:\\omr_data\\domain_full_159_v2",
+    "registered": "2026-12-30T13:53:34",
+    "source": "OpenScore-Lieder + kernscores + ASAP (multi-font Leipzig/Bravura, rare s/z/r enriched, flags fixed)",
+    "n_classes": 159,
+    "n_train": 8316,
+    "n_val": 742,
+    "active_classes": 108,
+    "note": "Exact SVG vector truth (true non-swapped w/h + embedded flags), piece-grouped split, zero eval leakage"
+  },
+  "domain_tiles_159_v2": {
+    "path": "D:\\omr_data\\domain_tiles_159_v2",
+    "registered": "2026-12-30T14:15:22",
+    "source": "domain_full_159_v2 (OpenScore + kern + ASAP, flags fixed, 15% mild scan aug in train only)",
+    "n_classes": 159,
+    "n_train": 15831,
+    "n_val": 4265,
+    "train_pieces": 2186,
+    "val_pieces": 728,
+    "active_classes": 107,
+    "note": "75/25 piece-level split; zero overlap; val contains ONLY clean tiles; R2-unseen pieces prioritized into val"
+  },
+  "dataset_v3": {
+    "path": "D:\\omr_data\\dataset_v3",
+    "registered": "2026-12-30T19:40:41",
+    "source": "ALL 5 paired corpora (OpenScore + ASAP + kernscores + classical-kern + DoReMi) + eval_pinned",
+    "n_classes": 159,
+    "train_pieces": 2597,
+    "test_pieces": 933,
+    "train_tiles": 16865,
+    "test_tiles": 5075,
+    "active_classes": 108,
+    "quarantined": 271,
+    "note": "Physically isolated 75/25 work_group-level split; MusicXML paired for every piece; clean forever_test; cleaning_interface ready"
+  }
+}

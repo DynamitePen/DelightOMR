@@ -1,0 +1,11 @@
+# 域内微调:零样本检测器 → 域内全页力度字母数据(移动精度-召回前沿)
+data_version: domain_det_v1
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_domain_det_ft
+epochs: 20
+imgsz: 640
+batch: 8
+patience: 8
+workers: 0
+cache: false
+device: 0

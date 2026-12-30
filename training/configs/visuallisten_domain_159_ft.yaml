@@ -1,0 +1,11 @@
+# 159 类完整词表保头微调(不重建头,只更新力度字母部分)
+data_version: domain_det_159
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_domain_159_ft
+epochs: 25
+imgsz: 640
+batch: 8
+patience: 8
+workers: 0
+cache: false
+device: 0

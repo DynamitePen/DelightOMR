@@ -1,0 +1,11 @@
+# 域内全页检测微调(893页,6x于154页灾难版)
+data_version: domain_det_893
+model: tools/models/YOLOv8x_Symbols.pt
+name: visuallisten_domain_893_ft
+epochs: 25
+imgsz: 640
+batch: 8
+patience: 8
+workers: 0
+cache: false
+device: 0

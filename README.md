@@ -53,7 +53,7 @@
 核心模型权重**不进 Git**（共约 625 MB），统一通过 **HuggingFace Hub** 分发。
 
 ```bash
-# 下载(设置 OMR_WEIGHTS_REPO 为你的仓库 id;国内可设 HF_ENDPOINT=https://hf-mirror.com)
+# 下载(仓库 DynamitePen/DelightOMR-weights;国内可设 HF_ENDPOINT=https://hf-mirror.com)
 python scripts/download_weights.py
 
 # 上传(作者用:huggingface-cli login 后执行)

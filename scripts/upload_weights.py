@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 from omr.paths import WEIGHT_FILES  # noqa: E402
 
-HF_REPO = os.environ.get("OMR_WEIGHTS_REPO", "YOUR_USERNAME/DelightOMR-weights")
+HF_REPO = os.environ.get("OMR_WEIGHTS_REPO", "DynamitePen/DelightOMR-weights")
 
 
 def main():

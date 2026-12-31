@@ -12,7 +12,6 @@
    每 `--eval-every` 轮双验证 `val_v3_leipzig` + `val_v3_multifont`，按 `avg_joint_f1` 保存最佳权重！
 """
 from __future__ import annotations
-from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 
 import argparse
 import json
@@ -32,6 +31,7 @@ from torch.utils.data import DataLoader, Dataset
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from omr.paths import DATA_ROOT as OMR_DATA_ROOT  # noqa: E402
 from omr.v2_tokenizer import Vocab, decode_measure, quantize_ql  # noqa: E402
 from omr.v3_next2d import (  # noqa: E402
     GrandNext2DNet,
@@ -41,8 +41,8 @@ from omr.v3_next2d import (  # noqa: E402
     v3_interleaved_to_single_staff,
 )
 
-DATA_ROOT = Path(rstr(DATA_ROOT / "delightomr_v3_next2d"))
-DEFAULT_SMT_WEIGHTS = Path(rstr(DATA_ROOT / r"smt_weights\PRAIG__smt-fp-grandstaff\model.safetensors"))
+DATA_ROOT = OMR_DATA_ROOT / "delightomr_v3_next2d"
+DEFAULT_SMT_WEIGHTS = OMR_DATA_ROOT / "smt_weights" / "PRAIG__smt-fp-grandstaff" / "model.safetensors"
 OUT_CKPT = ROOT / "data" / "runs" / "delightomr_v3_next2d_best.pt"
 OUT_REPORT = DATA_ROOT / "v3_eval_report.json"
 
@@ -247,7 +247,7 @@ def evaluate_v3(
     model.eval()
     skip_ctx = V3_PROMPT_LEN - 1  # 4
     loader = DataLoader(
-        val_ds, batch_size=batch_size, shuffle=False, num_workers=2,
+        val_ds, batch_size=batch_size, shuffle=False, num_workers=0,
         collate_fn=_V3Collate(vocab.pad_id, model.horiz_stride),
     )
     tf_ok, tf_tot = 0, 0
@@ -274,7 +274,7 @@ def evaluate_v3(
     idxs = idxs[:n_dec]
     sub = torch.utils.data.Subset(val_ds, idxs)
     dloader = DataLoader(
-        sub, batch_size=batch_size, shuffle=False, num_workers=2,
+        sub, batch_size=batch_size, shuffle=False, num_workers=0,
         collate_fn=_V3Collate(vocab.pad_id, model.horiz_stride),
     )
 

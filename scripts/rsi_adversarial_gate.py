@@ -12,6 +12,7 @@
     python scripts/rsi_adversarial_gate.py --verify-lock --forever-test-sample 15
 """
 from __future__ import annotations
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 
 import argparse
 import hashlib
@@ -38,7 +39,7 @@ LOCKED_FILES = [
 
 DEFAULT_STAGE1_PT = ROOT / "data" / "runs" / "visuallisten_full159_best.pt"
 DEFAULT_STAGE2_PT = ROOT / "data" / "runs" / "visuallisten_tiles159_best.pt"
-MANIFEST_V3 = Path(r"D:\omr_data\dataset_v3\manifest_master.jsonl")
+MANIFEST_V3 = Path(rstr(DATA_ROOT / r"dataset_v3\manifest_master.jsonl"))
 
 
 def _sha256(p: Path) -> str:

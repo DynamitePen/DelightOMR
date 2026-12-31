@@ -1,3 +1,4 @@
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 """分块构建域内检测数据 + 统一生成 dataset 文件。
 
 每次调 build_domain_det_data.py 处理一段(新进程,浏览器崩溃只丢一段);
@@ -18,7 +19,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--total", type=int, default=2000)
     ap.add_argument("--chunk", type=int, default=300)
-    ap.add_argument("--out", default=r"D:\omr_data\domain_det_full")
+    ap.add_argument("--out", default=rstr(DATA_ROOT / "domain_det_full"))
     ap.add_argument("--start", type=int, default=0)
     args = ap.parse_args()
 

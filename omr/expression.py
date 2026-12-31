@@ -12,19 +12,10 @@ from typing import Callable
 
 from music21 import converter
 
-DYNAMIC_LEVELS = {
-    "pppp": 0, "ppp": 1, "pp": 2, "p": 3, "mp": 4, "mf": 5,
-    "f": 6, "ff": 7, "fff": 8, "ffff": 9,
-}
-LEVEL_VELOCITY = [25, 33, 41, 49, 64, 80, 96, 112, 126, 127]
-SPECIAL_VELOCITY = {"sfz": 112, "sffz": 120, "fp": 96, "rfz": 96, "sf": 112}
+from omr.dynamics import ACCENTS, DYNAMIC_LEVELS, LEVEL_VELOCITY
+from omr.italian import TEMPO_WORDS  # noqa: F401 — 单一权威速度词表导出
 
-TEMPO_WORDS = {
-    "grave": 40, "largo": 50, "larghetto": 60, "adagio": 72,
-    "andante": 76, "andantino": 80, "moderato": 108, "allegretto": 112,
-    "allegro": 132, "vivace": 160, "presto": 184, "prestissimo": 200,
-    "agitato": 132, "lento": 52, "sostenuto": 76,
-}
+SPECIAL_VELOCITY = {k: v[0] for k, v in ACCENTS.items()}
 
 
 def velocity_of(dyn_value: str) -> int:
@@ -141,3 +132,41 @@ def render_expressive(
     """兼容入口：默认走 `NeutralExpressionRenderer`（主观 `priors` 开关已停用，保留 kwargs 兼容）。"""
     r = renderer or NeutralExpressionRenderer()
     return r.render(mxl_path, out_midi)
+
+
+# ---------------------------------------------------------------------------
+# 延后实现的演奏表现损失接口（占位桩，合并自原 omr.odf_loss）
+# TODO(future): MusicXML 重建达标且具备独立演奏数据集后，实现具体排序/单调/平滑损失。
+# ---------------------------------------------------------------------------
+
+DEFAULT_ODF_COEFFS: dict[str, float] = {
+    "spearman": 0.35,
+    "direction": 0.30,
+    "monotonic": 0.15,
+    "smoothness": 0.20,
+}
+
+
+def odf_loss(
+    pred,
+    target=None,
+    pair_idx=None,
+    seg_idx=None,
+    window_idx=None,
+    coeffs: dict | None = None,
+):
+    """占位接口：返回与 `pred` 同设备/计算图连接的零标量损失。"""
+    del target, pair_idx, seg_idx, window_idx, coeffs
+    return pred.sum() * 0.0
+
+
+class ODFLoss:
+    """ODF 损失模块接口封装（延迟导入 torch，避免无训练依赖场景额外开销）。"""
+
+    def __init__(self, coeffs: dict | None = None):
+        self.coeffs = dict(DEFAULT_ODF_COEFFS)
+        if coeffs:
+            self.coeffs.update(coeffs)
+
+    def __call__(self, pred, target=None, pair_idx=None, seg_idx=None, window_idx=None):
+        return odf_loss(pred, target, pair_idx, seg_idx, window_idx, self.coeffs)

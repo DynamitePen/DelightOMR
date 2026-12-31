@@ -1,4 +1,4 @@
-"""OMR 项目单一入口 CLI: VisualListen 乐谱 → 标准 MusicXML + manifest.json + 表情 MIDI。
+"""OMR 项目单一入口 CLI: DelightOMR 乐谱 → 标准 MusicXML + manifest.json + 表情 MIDI。
 
 用法:
     python cli.py doctor                             # 环境与便携栈自检（无 Audiveris / 浏览器依赖）
@@ -32,7 +32,7 @@ def check(ok: bool, name: str, detail: str = "") -> bool:
 
 
 def cmd_doctor(_args):
-    print("== VisualListen 环境自检（纯便携栈，零 Audiveris / 零浏览器依赖）==\n")
+    print("== DelightOMR 环境自检（纯便携栈，零 Audiveris / 零浏览器依赖）==\n")
     ok = True
     ok &= check(PYTHON.is_file(), "venv Python", str(PYTHON))
     for mod in ("music21", "verovio", "resvg_py", "pymupdf", "ultralytics"):
@@ -64,7 +64,7 @@ def cmd_doctor(_args):
 def recognize_one(
     image: Path,
     out_dir: Path,
-    backend: str = "visuallisten",
+    backend: str = "delightomr",
     full_weights: str | None = None,
     tile_weights: str | None = None,
     dpi: int = 300,
@@ -90,17 +90,18 @@ def recognize_one(
             diag = recognize_two_stage_to_musicxml(image, mxl_out, fw, tw)
         mxl = mxl_out if mxl_out.is_file() else None
     except Exception as e:
-        return {"input": image.name, "error": f"VisualListen 识别失败: {e}"}
+        return {"input": image.name, "error": f"DelightOMR 识别失败: {e}"}
 
     if mxl is None:
-        return {"input": image.name, "error": "VisualListen 未产出 MusicXML"}
+        return {"input": image.name, "error": "DelightOMR 未产出 MusicXML"}
 
+    from omr.expression import render_expressive
     midi = out_dir / "midi" / f"{image.stem}.mid"
     midi.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [str(PYTHON), str(ROOT / "scripts" / "expressive_midi.py"), "--input", str(mxl), "--out", str(midi)],
-        capture_output=True, timeout=600,
-    )
+    try:
+        render_expressive(mxl, midi)
+    except Exception as e:
+        print(f"  [warn] MIDI 导出异常: {e}", file=sys.stderr)
     stats = {}
     if midi.is_file():
         from music21 import converter
@@ -116,13 +117,11 @@ def recognize_one(
 
     manifest, preview = {}, {}
     try:
-        sys.path.insert(0, str(ROOT / "scripts"))
-        from package_score import inventory, preview as make_preview
-        from parse_header import parse_header
+        from omr.inventory import inventory, preview as make_preview
+        from omr.text import ocr_page, parse_header
         ocr_lines = []
         if image.suffix.lower() != ".pdf":
             try:
-                from ocr_text import ocr_page
                 ocr_lines = [l["text"] for l in ocr_page(image) if l["score"] >= 0.6]
             except Exception as e:
                 print(f"  [warn] OCR 通道失败: {e}", file=sys.stderr)
@@ -214,7 +213,7 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    ap = argparse.ArgumentParser(description="VisualListen OMR CLI: 乐谱图片/PDF → MusicXML + 表情 MIDI")
+    ap = argparse.ArgumentParser(description="DelightOMR CLI: 乐谱图片/PDF → MusicXML + 表情 MIDI")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("doctor", help="环境自检")
@@ -223,7 +222,7 @@ def main():
     p = sub.add_parser("recognize", help="谱面图像/PDF/目录 → MusicXML + manifest.json + 表情 MIDI")
     p.add_argument("input")
     p.add_argument("--out", default="data/results")
-    p.add_argument("--backend", default="visuallisten", choices=["visuallisten"])
+    p.add_argument("--backend", default="delightomr", choices=["delightomr", "visuallisten"])
     p.add_argument("--full-weights", default=None)
     p.add_argument("--tile-weights", default=None)
     p.add_argument("--dpi", type=int, default=300)

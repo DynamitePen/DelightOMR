@@ -1,4 +1,4 @@
-"""omr.recognize — VisualListen 统一识别入口（自动调度图像 / 矢量 PDF 双通道）。"""
+"""omr.recognize — DelightOMR 统一识别入口（自动调度图像 / 矢量 PDF 双通道）。"""
 from __future__ import annotations
 
 from pathlib import Path

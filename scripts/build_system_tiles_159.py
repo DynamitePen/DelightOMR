@@ -7,6 +7,7 @@
     python scripts/build_system_tiles_159.py --src D:/omr_data/domain_full_159 --out D:/omr_data/domain_tiles_159
 """
 from __future__ import annotations
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 
 import argparse
 import json
@@ -119,8 +120,8 @@ def compute_system_tiles(H: int, W: int, staff_boxes: list[tuple[float, float, f
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=r"D:\omr_data\domain_full_159")
-    ap.add_argument("--out", default=r"D:\omr_data\domain_tiles_159")
+    ap.add_argument("--src", default=rstr(DATA_ROOT / "domain_full_159"))
+    ap.add_argument("--out", default=rstr(DATA_ROOT / "domain_tiles_159"))
     ap.add_argument("--dataset-name", default="domain_tiles_159")
     ap.add_argument("--scan-aug-frac", type=float, default=0.0)
     ap.add_argument("--max-tiles", type=int, default=11500)
@@ -234,7 +235,7 @@ def main():
     train_out, val_out = [], []
     cls_counts = Counter()
     dbg_saved = 0
-    dbg_dir = Path(r"D:\omr_data\debug_svg_truth")
+    dbg_dir = Path(rstr(DATA_ROOT / "debug_svg_truth"))
     dbg_dir.mkdir(parents=True, exist_ok=True)
 
     for idx, (img_path, items) in enumerate(by_img.items(), 1):

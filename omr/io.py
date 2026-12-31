@@ -50,20 +50,82 @@ def ascii_resource_dir(data_dir: Path) -> Path:
         str(data_dir.resolve()).encode("ascii")
         return data_dir
     except UnicodeEncodeError:
-        if _CACHE is None or not (_CACHE / "fonts").is_dir():
+        if _CACHE is None:
             _CACHE = Path(tempfile.gettempdir()) / "verovio_data_ascii"
-            shutil.rmtree(_CACHE, ignore_errors=True)
-            shutil.copytree(data_dir, _CACHE)
+        if not (_CACHE / "fonts").is_dir():
+            tmp_dst = _CACHE.with_name(f"verovio_data_ascii_{tempfile.mkdtemp(prefix='v_').split('v_')[-1]}")
+            try:
+                shutil.copytree(data_dir, tmp_dst, dirs_exist_ok=True)
+                if not (_CACHE / "fonts").is_dir():
+                    try:
+                        tmp_dst.rename(_CACHE)
+                    except OSError:
+                        pass
+            finally:
+                if tmp_dst.exists():
+                    shutil.rmtree(tmp_dst, ignore_errors=True)
         return _CACHE
 
 
-def make_toolkit(scale: int = 30):
-    """创建配好字体资源与比例的 Verovio toolkit(所有渲染统一从这里拿)。"""
+BUILTIN_MUSIC_FONTS = ("Leipzig", "Bravura")
+SMUFL_FONTS_DIR = Path(__file__).resolve().parent.parent / "data" / "smufl_fonts"
+_SMUFL_ASCII_CACHE: Path | None = None
+
+
+def _ascii_smufl_font_pair(font_name: str) -> Path | None:
+    """将中文路径下的外部 SMuFL 字体及其 metadata.json 缓存到 ASCII 目录并返回 `.otf` 路径。"""
+    global _SMUFL_ASCII_CACHE
+    src_otf = SMUFL_FONTS_DIR / f"{font_name}.otf"
+    if not src_otf.is_file():
+        return None
+    try:
+        str(src_otf.resolve()).encode("ascii")
+        return src_otf
+    except UnicodeEncodeError:
+        if _SMUFL_ASCII_CACHE is None:
+            _SMUFL_ASCII_CACHE = Path(tempfile.gettempdir()) / "delight_smufl_fonts"
+        _SMUFL_ASCII_CACHE.mkdir(parents=True, exist_ok=True)
+        dst_otf = _SMUFL_ASCII_CACHE / src_otf.name
+        if not dst_otf.is_file() or dst_otf.stat().st_size != src_otf.stat().st_size:
+            shutil.copy2(src_otf, dst_otf)
+        for meta_name in (f"{font_name}_metadata.json", f"{font_name}.json"):
+            src_meta = SMUFL_FONTS_DIR / meta_name
+            if src_meta.is_file():
+                dst_meta = _SMUFL_ASCII_CACHE / src_meta.name
+                if not dst_meta.is_file() or dst_meta.stat().st_size != src_meta.stat().st_size:
+                    shutil.copy2(src_meta, dst_meta)
+        return dst_otf
+
+
+def list_available_music_fonts() -> list[str]:
+    """返回本地所有可用 SMuFL 乐谱字体（Verovio 内置 + `data/smufl_fonts/` 外部字体）。"""
+    fonts = list(BUILTIN_MUSIC_FONTS)
+    if SMUFL_FONTS_DIR.is_dir():
+        for p in sorted(SMUFL_FONTS_DIR.glob("*.otf")):
+            if p.stem not in fonts:
+                fonts.append(p.stem)
+    return fonts
+
+
+def make_toolkit(scale: int = 30, font: str | None = None):
+    """创建配好字体资源与比例的 Verovio toolkit(所有渲染统一从这里拿)。
+
+    可选参数 `font`:
+    - `None` / `"Leipzig"` / `"Bravura"`: 直接使用内置字体；
+    - 外部 SMuFL 字体名（位于 `data/smufl_fonts/<font>.otf`）: 自动通过 `fontAddMusicAs` 注册。
+    """
     tk = verovio.toolkit(False)
     data_dir = Path(verovio.__file__).parent / "data"
     tk.setResourcePath(str(ascii_resource_dir(data_dir)))
     if scale:
         tk.setScale(scale)
+    if font:
+        if font in BUILTIN_MUSIC_FONTS:
+            tk.setOptions({"font": font})
+        else:
+            ascii_otf = _ascii_smufl_font_pair(font)
+            if ascii_otf is not None:
+                tk.setOptions({"fontAddMusicAs": [f"{font}={ascii_otf}"], "font": font})
     return tk
 
 

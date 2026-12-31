@@ -1,3 +1,4 @@
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 """数据集图像压缩:max_side=1280 JPEG + 复制 labels + 绝对路径 train/val。
 
 多进程(8 workers)处理 DoReMi 大 PNG(300DPI A4),解决训练数据装载瓶颈。
@@ -30,8 +31,8 @@ def resize_one(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=r"D:\omr_data\doremi_yolo_exp")
-    ap.add_argument("--dst", default=r"D:\omr_data\doremi_yolo_640")
+    ap.add_argument("--src", default=rstr(DATA_ROOT / "doremi_yolo_exp"))
+    ap.add_argument("--dst", default=rstr(DATA_ROOT / "doremi_yolo_640"))
     ap.add_argument("--max-side", type=int, default=1280)
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()

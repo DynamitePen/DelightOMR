@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 
 from omr.io import imread_gray
-from omr.reconstruct import reconstruct_score
+from omr.reconstruct import reconstruct_score, write_musicxml_safe
 
 STAGE1_KEEP_WHOLE = {"staff", "brace"}
 
@@ -282,12 +282,13 @@ def detect_two_stage(
     for cname, lst in merged_by_cls.items():
         if cname in ("dynamicCrescendoHairpin", "dynamicDiminuendoHairpin"):
             lst = _merge_seam_hairpins(lst, W)
-        nmsed = _nms_boxes(lst, iou_thr=0.45)
-        if cname.startswith("dynamic") and "Hairpin" not in cname:
+        is_dyn_letter = cname.startswith("dynamic") and "Hairpin" not in cname
+        nmsed = _nms_boxes(lst, iou_thr=0.55 if is_dyn_letter else 0.45)
+        if is_dyn_letter:
             dyn_letters.extend(nmsed)
         else:
             out.extend(nmsed)
-    out.extend(_nms_boxes(dyn_letters, iou_thr=0.45))
+    out.extend(_nms_boxes(dyn_letters, iou_thr=0.50))
     return out
 
 
@@ -315,12 +316,7 @@ def recognize_two_stage_to_musicxml(
         conf=conf, dyn_conf=dyn_conf,
     )
     score, diag = reconstruct_score(gray, dets, initial_state=initial_state, vector_hints=vector_hints)
-    out = Path(out_mxl)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        score.write("musicxml", out)
-    except Exception:
-        score.write("musicxml", out, makeNotation=False)
+    out = write_musicxml_safe(score, out_mxl)
     diag["n_dets"] = len(dets)
     diag["musicxml"] = str(out)
     return diag
@@ -358,11 +354,7 @@ def recognize_pages_two_stage(
         )
         score, diag = reconstruct_score(gray, dets, initial_state=prev_state, vector_hints=vh)
         prev_state = diag.get("final_state")
-        out_xml = out_d / f"{ip.stem}.musicxml"
-        try:
-            score.write("musicxml", out_xml)
-        except Exception:
-            score.write("musicxml", out_xml, makeNotation=False)
+        out_xml = write_musicxml_safe(score, out_d / f"{ip.stem}.musicxml")
         diag["n_dets"] = len(dets)
         diag["musicxml"] = str(out_xml)
         results.append(diag)
@@ -393,7 +385,9 @@ def recognize_pdf_to_musicxml(
     tile_model = YOLO(str(tile_weights))
 
     merged_parts: list[m21stream.Part] = []
+    single_page_score = None
     prev_state = None
+    page_beat_offset = 0.0
     per_page_vector = []
     total_notes = 0
     total_dyns = 0
@@ -422,30 +416,40 @@ def recognize_pdf_to_musicxml(
         total_hps += diag.get("hairpins", 0)
         total_measures += diag.get("measures", 0)
 
+        if len(pages) == 1:
+            single_page_score = sc
+            continue
+
         sc_parts = list(sc.parts)
         while len(merged_parts) < len(sc_parts):
             np_part = m21stream.Part(id=f"P{len(merged_parts) + 1}")
             np_part.partName = f"Staff {len(merged_parts) + 1}"
             merged_parts.append(np_part)
-        for pi, part in enumerate(sc_parts):
-            offset_m = len(list(merged_parts[pi].getElementsByClass(m21stream.Measure)))
-            for mi, m in enumerate(part.getElementsByClass(m21stream.Measure)):
+        part_ms = [list(p.getElementsByClass(m21stream.Measure)) for p in sc_parts]
+        n_ms_page = max((len(ms) for ms in part_ms), default=0)
+        meas_starts = [
+            max((float(ms[mi].offset) for ms in part_ms if mi < len(ms)), default=0.0)
+            for mi in range(n_ms_page)
+        ]
+        offset_m = max((len(list(mp.getElementsByClass(m21stream.Measure))) for mp in merged_parts), default=0)
+        for pi, ms in enumerate(part_ms):
+            for mi, m in enumerate(ms):
                 if pi == 0 and pg_idx > 0 and mi == 0:
                     from music21 import layout as m21layout
                     m.insert(0.0, m21layout.PageLayout(isNew=True))
-                m.number = offset_m + (m.number or 1)
-                merged_parts[pi].append(m)
+                m.number = offset_m + (m.number or (mi + 1))
+                merged_parts[pi].insert(page_beat_offset + meas_starts[mi], m)
+        page_span = max((float(p.highestTime) for p in sc_parts), default=0.0)
+        page_beat_offset += page_span
 
-    merged = m21stream.Score()
-    for p in merged_parts:
-        merged.insert(0, p)
+    if single_page_score is not None:
+        merged = single_page_score
+    else:
+        merged = m21stream.Score()
+        for p in merged_parts:
+            merged.insert(0, p)
 
-    out = Path(out_mxl)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        merged.write("musicxml", out)
-    except Exception:
-        merged.write("musicxml", out, makeNotation=False)
+    out = write_musicxml_safe(merged, out_mxl)
 
     return {
         "n_pages": len(pages),

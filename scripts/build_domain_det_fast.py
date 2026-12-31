@@ -1,3 +1,4 @@
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 """快速构建域内检测数据:无浏览器/无栅格化,直接 SVG 锚点 + 定长字母尺寸。
 
 viewBox 21000×29700(A4@120),字母 ~380×420 单位;YOLO 标签按 viewBox 归一化。
@@ -32,7 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default="data/corpus/OpenScore-Lieder/scores")
     ap.add_argument("--n", type=int, default=2000)
-    ap.add_argument("--out", default=r"D:\omr_data\domain_det_fast")
+    ap.add_argument("--out", default=rstr(DATA_ROOT / "domain_det_fast"))
     args = ap.parse_args()
 
     out = Path(args.out)

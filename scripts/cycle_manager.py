@@ -1,4 +1,4 @@
-"""cycle_manager.py — dataset_v3 动态滚动分组（15×5% 训练 / 5×5% 测试）、外部清洗接口生效与隔离校验器。
+﻿"""cycle_manager.py — dataset_v3 动态滚动分组（15×5% 训练 / 5×5% 测试）、外部清洗接口生效与隔离校验器。
 
 规则:
 - 75% `train_pool` 按 stratum 分层无放回切成 15 个 5% 分片 (`train_cycle_XX/shard_00..14.txt`)。
@@ -15,6 +15,7 @@
     python scripts/cycle_manager.py --status
 """
 from __future__ import annotations
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 
 import argparse
 import hashlib
@@ -26,7 +27,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DS_ROOT = Path(r"D:\omr_data\dataset_v3")
+DS_ROOT = Path(rstr(DATA_ROOT / "dataset_v3"))
 CYCLES_DIR = DS_ROOT / "cycles"
 STATE_PATH = CYCLES_DIR / "state.json"
 MANIFEST_PATH = DS_ROOT / "manifest_master.jsonl"
@@ -108,6 +109,30 @@ def _stratified_partition(pieces: list[dict], k: int, seed: int) -> list[list[di
     return buckets
 
 
+def _base_stem(t: str) -> str:
+    st = Path(t).stem
+    for suf in ("_scan", "_szr"):
+        if st.endswith(suf):
+            st = st[: -len(suf)]
+    return st
+
+
+def _load_tile_exclusions() -> set[str]:
+    """cleaning_interface/tile_exclusions.jsonl: 逐 tile 剔除(仅作用于训练 shard; 变体 _scan/_szr 随基础 tile 一并剔除)。"""
+    fp = DS_ROOT / "cleaning_interface" / "tile_exclusions.jsonl"
+    out: set[str] = set()
+    if fp.is_file():
+        for ln in fp.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                try:
+                    out.add(json.loads(ln)["stem"])
+                except (json.JSONDecodeError, KeyError):
+                    pass
+    return out
+
+
+_TILE_EXCL: set[str] = _load_tile_exclusions()
+
 def _write_cycle(prefix: str, cycle_idx: int, buckets: list[list[dict]], seed: int, file_prefix: str, clean_only: bool = False) -> dict:
     cdir = CYCLES_DIR / f"{prefix}_{cycle_idx:02d}"
     cdir.mkdir(parents=True, exist_ok=True)
@@ -128,6 +153,8 @@ def _write_cycle(prefix: str, cycle_idx: int, buckets: list[list[dict]], seed: i
         st_cnt = Counter()
         for p in grp:
             ptiles = [t for t in p["tiles"] if not (clean_only and Path(t).stem.endswith("_scan"))]
+            if _TILE_EXCL:
+                ptiles = [t for t in ptiles if _base_stem(t) not in _TILE_EXCL]
             tiles.extend(ptiles)
             st_cnt[p["stratum"]] += 1
         if file_prefix == "shard":
@@ -151,7 +178,7 @@ def _write_cycle(prefix: str, cycle_idx: int, buckets: list[list[dict]], seed: i
 def _write_forever_test_all(test_pieces: list[dict]) -> Path:
     all_tiles = []
     for p in sorted(test_pieces, key=lambda x: x["piece_id"]):
-        all_tiles.extend(sorted(p["tiles"]))
+        all_tiles.extend(sorted(t for t in p["tiles"] if _base_stem(t) not in _TILE_EXCL))
     fp = CYCLES_DIR / "forever_test_all.txt"
     fp.write_text("\n".join(all_tiles), encoding="utf-8")
     return fp
@@ -316,6 +343,24 @@ def verify_isolation() -> tuple[bool, list[str]]:
     if eval_leaks:
         errors.append(f"eval_pinned pieces leaked into train_pool: {eval_leaks[:10]}")
 
+    # 5b. 跨 split 同作品孪生版本(旋律指纹包含度>=0.75; 由 scripts/audit_twins.py 生成)必须为 0
+    tp_path = DS_ROOT / "cleaning_interface" / "twin_pairs.jsonl"
+    if tp_path.is_file():
+        ov_now = load_overrides()
+        dead = {pid for pid, r in ov_now.items() if r.get("action") in ("drop", "quarantine")}
+        split_of = {m["piece_id"]: m["split"] for m in metas}
+        leaks = []
+        for ln in tp_path.read_text(encoding="utf-8").splitlines():
+            if not ln.strip():
+                continue
+            p = json.loads(ln)
+            if p["containment"] < 0.75 or p["a"] in dead or p["b"] in dead:
+                continue
+            if split_of.get(p["a"]) != split_of.get(p["b"]):
+                leaks.append((p["a"], p["b"]))
+        if leaks:
+            errors.append(f"cross-split twin works still active: {len(leaks)} pairs (e.g. {leaks[:3]})")
+
     # 6. Verify current cycle shard/fold balance and zero overlap
     if STATE_PATH.is_file():
         st = _load_state()
@@ -388,3 +433,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+

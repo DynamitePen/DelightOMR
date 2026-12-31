@@ -1,11 +1,11 @@
-"""omr — VisualListen 乐谱识别核心包（两级 1024px 视觉检测 + 矢量 PDF 双通道 + 几何 MusicXML 重建）。
+"""omr — DelightOMR 乐谱识别核心包（两级 1024px 视觉检测 + 矢量 PDF 双通道 + v2/v2.5 端到端 + 几何重建）。
 
 公共接口(按作用分组):
     输入/渲染:  omr.io.imread_gray / load_verovio_data / svg_to_png
     双通道识别: omr.recognize.recognize / omr.two_stage / omr.vector_pdf.extract_pdf_pages_with_vectors
-    重建/分组:  omr.reconstruct / omr.dynamics_grouping.group_letter_dynamics
-    表情渲染:   omr.expression.render_expressive(MusicXML → 带表情 MIDI)
-    文字层:     omr.text.ocr_page / parse_header(BPM/调号/标题)
+    重建/力度:  omr.reconstruct / omr.dynamics.group_letter_dynamics
+    表情/损失:  omr.expression.render_expressive / velocity_of / velocity_profile / ODFLoss
+    文字/词表:  omr.text.ocr_page / parse_header / omr.italian
     信息清单:   omr.inventory.inventory / preview
     评测协议:   omr.evaluate.evaluate_page / compute_metrics
 """
@@ -14,7 +14,7 @@ from omr.io import (  # noqa: F401
     load_verovio_data, svg_to_png, svg_size,
 )
 from omr.recognize import recognize, recognize_to_dir  # noqa: F401
-from omr.dynamics_grouping import group_letter_dynamics, _group_letter_dynamics  # noqa: F401
+from omr.dynamics import group_letter_dynamics, _group_letter_dynamics  # noqa: F401
 from omr.vector_pdf import extract_pdf_pages_with_vectors  # noqa: F401
 from omr.expression import (  # noqa: F401
     velocity_of, velocity_profile, render_expressive, TEMPO_WORDS,

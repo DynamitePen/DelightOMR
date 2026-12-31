@@ -20,6 +20,7 @@
     python scripts/rsi_evolve.py             # 正式后台自进化运行
 """
 from __future__ import annotations
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 
 import argparse
 import csv
@@ -335,8 +336,8 @@ def stage_r4_hard_mine_and_polish(prev_report: dict, stage2_imgsz: int = 1024):
     log_md(f"Stage R4 mined weakest/highest-cost classes: {weak_names[:10]}")
 
     # 2. 基于 domain_tiles_159 构建过采样集 domain_tiles_159_r2 (硬链接/路径引用，零磁盘浪费!)
-    src = Path(r"D:\omr_data\domain_tiles_159")
-    out = Path(r"D:\omr_data\domain_tiles_159_r2")
+    src = Path(rstr(DATA_ROOT / "domain_tiles_159"))
+    out = Path(rstr(DATA_ROOT / "domain_tiles_159_r2"))
     out.mkdir(parents=True, exist_ok=True)
     classes = load_classes159(src / "classes.txt")
     cid_map = {c: i for i, c in enumerate(classes)}
@@ -458,8 +459,8 @@ def dry_run():
         ("OLD_BEST", OLD_BEST.is_file()),
         ("S1_RUN", S1_RUN.is_dir()),
         ("S2_CFG", S2_CFG.is_file()),
-        ("domain_full_159", Path(r"D:\omr_data\domain_full_159\dataset.yaml").is_file()),
-        ("domain_tiles_159", Path(r"D:\omr_data\domain_tiles_159\dataset.yaml").is_file()),
+        ("domain_full_159", Path(rstr(DATA_ROOT / r"domain_full_159\dataset.yaml")).is_file()),
+        ("domain_tiles_159", Path(rstr(DATA_ROOT / r"domain_tiles_159\dataset.yaml")).is_file()),
         ("boxes.json", (ROOT / "data" / "glyph_testset" / "boxes.json").is_file()),
         ("boxes_exact.json", (ROOT / "data" / "glyph_testset" / "boxes_exact.json").is_file()),
         ("full159_index.json", (ROOT / "data" / "glyph_testset" / "full159_index.json").is_file()),

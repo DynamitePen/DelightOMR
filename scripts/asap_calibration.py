@@ -1,3 +1,4 @@
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 """真人演奏 velocity 校准:用 ASAP 的 1067 个真实钢琴演奏,检验我们的渲染参数。
 
 对每个力度记号/hairpin/句尾,统计真人实际弹出的 velocity 分布,与
@@ -102,7 +103,7 @@ def perf_velocity_at(align_rows, beat):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--asap", default=r"D:\omr_data\asap-dataset-master")
+    ap.add_argument("--asap", default=rstr(DATA_ROOT / "asap-dataset-master"))
     ap.add_argument("--composers", default="Chopin,Bach")
     ap.add_argument("--out", default="data/asap_calibration")
     ap.add_argument("--max-pieces", type=int, default=0)

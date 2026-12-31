@@ -18,6 +18,7 @@
     python scripts/build_dataset_v3.py --out D:/omr_data/dataset_v3 --workers 12
 """
 from __future__ import annotations
+from omr.paths import DATA_ROOT, PROJECT_ROOT  # noqa: E402
 
 import argparse
 import hashlib
@@ -595,7 +596,7 @@ def _collect_all_sources() -> tuple[list[dict], list[dict]]:
             })
 
     # 2. ASAP Classical Piano (.musicxml)
-    asap_root = Path(r"D:\omr_data\asap-dataset-main")
+    asap_root = Path(rstr(DATA_ROOT / "asap-dataset-main"))
     if asap_root.is_dir():
         for p in sorted(asap_root.rglob("*.musicxml")):
             comp = p.relative_to(asap_root).parts[0]
@@ -753,8 +754,8 @@ def _sha256_obj(obj) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=r"D:\omr_data\dataset_v3")
-    ap.add_argument("--classes-file", default=r"D:\omr_data\classes159.txt")
+    ap.add_argument("--out", default=rstr(DATA_ROOT / "dataset_v3"))
+    ap.add_argument("--classes-file", default=rstr(DATA_ROOT / "classes159.txt"))
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--max-pages", type=int, default=3)
     ap.add_argument("--max-clean-tiles", type=int, default=6)

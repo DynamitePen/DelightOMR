@@ -1,22 +1,22 @@
 {
   "summary": {
-    "timestamp": "2026-12-30T21:32:50",
+    "timestamp": "2026-12-31T03:01:51",
     "mode": "eval_pool",
     "level": 1,
     "level_name": "L1_bronze",
     "n_pages": 19,
-    "mean_strict_note_f1": 0.7355,
-    "mean_relaxed_note_f1": 0.8078,
+    "mean_strict_note_f1": 0.8804,
+    "mean_relaxed_note_f1": 0.924,
     "mean_dur_exact_rate": 1.0,
     "mean_beat_conservation": 1.0,
     "mean_skeleton_score": 0.9602,
     "mean_dyn_f1": 0.6082,
-    "mean_health_score": 63.384,
-    "mean_cost_per_100_notes": 88.75,
+    "mean_health_score": 80.463,
+    "mean_cost_per_100_notes": 46.0,
     "total_t0_errors": 6,
     "total_t1_errors": 1,
     "checks": {
-      "strict_note_f1": false,
+      "strict_note_f1": true,
       "health_score": false,
       "dyn_f1": true,
       "beat_cons": true,
@@ -30,12 +30,12 @@
     {
       "shift_beats": 0.0,
       "notes_truth": 420,
-      "notes_hyp": 386,
-      "strict_note_p": 0.8472,
-      "strict_note_r": 0.7786,
-      "strict_note_f1": 0.8114,
-      "pitch_only_f1": 0.8114,
-      "relaxed_note_f1": 0.8412,
+      "notes_hyp": 414,
+      "strict_note_p": 0.9372,
+      "strict_note_r": 0.9238,
+      "strict_note_f1": 0.9305,
+      "pitch_only_f1": 0.9305,
+      "relaxed_note_f1": 0.9496,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -46,20 +46,20 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.5385,
+      "rest_f1": 0.6506,
       "rest_truth": 35,
       "dyn_f1": 0.0,
       "dyn_truth": 0,
       "hairpin_f1": 0.0,
       "hairpin_truth": 0,
-      "artic_f1": 0.0,
+      "artic_f1": 0.7368,
       "artic_truth": 36,
       "tie_f1": 1.0,
       "tie_truth": 0,
-      "expression_score": 0.0,
-      "health_score": 67.626,
-      "cost_per_100_notes": 74.19,
-      "total_cost": 311.6,
+      "expression_score": 0.7368,
+      "health_score": 85.766,
+      "cost_per_100_notes": 32.62,
+      "total_cost": 137.0,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -93,36 +93,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 100,
-          "fp": 100,
+          "fn": 40,
+          "fp": 47,
           "val": 0,
-          "cost": 270.0,
+          "cost": 116.4,
           "classes": {
             "noteheadBlack": {
-              "fn": 93,
-              "fp": 59,
+              "fn": 32,
+              "fp": 26,
               "val": 0,
-              "cost": 210.3
+              "cost": 79.2
             },
             "restQuarter": {
-              "fn": 7,
-              "fp": 41,
+              "fn": 8,
+              "fp": 21,
               "val": 0,
-              "cost": 59.7
+              "cost": 37.2
             }
           }
         },
         "T5": {
-          "fn": 36,
+          "fn": 15,
           "fp": 7,
           "val": 0,
-          "cost": 41.6,
+          "cost": 20.6,
           "classes": {
             "articStaccato": {
-              "fn": 36,
+              "fn": 15,
               "fp": 0,
               "val": 0,
-              "cost": 36.0
+              "cost": 15.0
             },
             "dynamicP": {
               "fn": 0,
@@ -146,526 +146,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.7071,
+      "strict_composite": 0.9044,
       "page": "001-1-BRZ-p1"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 493,
-      "notes_hyp": 382,
-      "strict_note_p": 0.7382,
-      "strict_note_r": 0.572,
-      "strict_note_f1": 0.6446,
-      "pitch_only_f1": 0.6446,
-      "relaxed_note_f1": 0.6834,
-      "dur_exact_rate": 1.0,
-      "dur_mismatch_count": 0,
-      "clef_exact": false,
-      "key_exact": true,
-      "time_sig_exact": true,
-      "measures_truth": 31,
-      "measures_hyp": 31,
-      "measure_count_acc": 1.0,
-      "beat_conservation_rate": 1.0,
-      "skeleton_score": 0.75,
-      "rest_f1": 0.2857,
-      "rest_truth": 28,
-      "dyn_f1": 1.0,
-      "dyn_truth": 0,
-      "hairpin_f1": 0.0,
-      "hairpin_truth": 0,
-      "artic_f1": 0.0,
-      "artic_truth": 1,
-      "tie_f1": 0.0,
-      "tie_truth": 3,
-      "expression_score": 0.0,
-      "health_score": 48.953,
-      "cost_per_100_notes": 105.35,
-      "total_cost": 519.4,
-      "t0_errors": 2,
-      "t1_errors": 0,
-      "t0_t1_catastrophic": 2,
-      "tier_errors": {
-        "T0": {
-          "fn": 0,
-          "fp": 0,
-          "val": 2,
-          "cost": 16.0,
-          "classes": {
-            "clef": {
-              "fn": 0,
-              "fp": 0,
-              "val": 2,
-              "cost": 16.0
-            }
-          }
-        },
-        "T1": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T2": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T3": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T4": {
-          "fn": 230,
-          "fp": 126,
-          "val": 0,
-          "cost": 496.2,
-          "classes": {
-            "noteheadBlack": {
-              "fn": 211,
-              "fp": 100,
-              "val": 0,
-              "cost": 436.5
-            },
-            "restQuarter": {
-              "fn": 19,
-              "fp": 26,
-              "val": 0,
-              "cost": 59.7
-            }
-          }
-        },
-        "T5": {
-          "fn": 4,
-          "fp": 4,
-          "val": 0,
-          "cost": 7.2,
-          "classes": {
-            "articStaccato": {
-              "fn": 1,
-              "fp": 0,
-              "val": 0,
-              "cost": 1.0
-            },
-            "hairpin": {
-              "fn": 0,
-              "fp": 4,
-              "val": 0,
-              "cost": 3.2
-            },
-            "tie": {
-              "fn": 3,
-              "fp": 0,
-              "val": 0,
-              "cost": 3.0
-            }
-          }
-        },
-        "T6": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        }
-      },
-      "strict_composite": 0.5457,
-      "page": "001-1-BRZ-p2"
-    },
-    {
-      "shift_beats": 0.0,
-      "notes_truth": 418,
-      "notes_hyp": 398,
-      "strict_note_p": 0.799,
-      "strict_note_r": 0.7608,
-      "strict_note_f1": 0.7794,
-      "pitch_only_f1": 0.7794,
-      "relaxed_note_f1": 0.7966,
-      "dur_exact_rate": 1.0,
-      "dur_mismatch_count": 0,
-      "clef_exact": true,
-      "key_exact": true,
-      "time_sig_exact": true,
-      "measures_truth": 33,
-      "measures_hyp": 33,
-      "measure_count_acc": 1.0,
-      "beat_conservation_rate": 1.0,
-      "skeleton_score": 1.0,
-      "rest_f1": 0.6667,
-      "rest_truth": 38,
-      "dyn_f1": 0.0,
-      "dyn_truth": 0,
-      "hairpin_f1": 0.0,
-      "hairpin_truth": 0,
-      "artic_f1": 0.0,
-      "artic_truth": 36,
-      "tie_f1": 1.0,
-      "tie_truth": 0,
-      "expression_score": 0.0,
-      "health_score": 65.902,
-      "cost_per_100_notes": 78.64,
-      "total_cost": 328.7,
-      "t0_errors": 0,
-      "t1_errors": 0,
-      "t0_t1_catastrophic": 0,
-      "tier_errors": {
-        "T0": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T1": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T2": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T3": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T4": {
-          "fn": 105,
-          "fp": 108,
-          "val": 0,
-          "cost": 287.1,
-          "classes": {
-            "noteheadBlack": {
-              "fn": 100,
-              "fp": 80,
-              "val": 0,
-              "cost": 246.0
-            },
-            "restQuarter": {
-              "fn": 5,
-              "fp": 28,
-              "val": 0,
-              "cost": 41.1
-            }
-          }
-        },
-        "T5": {
-          "fn": 36,
-          "fp": 7,
-          "val": 0,
-          "cost": 41.6,
-          "classes": {
-            "articStaccato": {
-              "fn": 36,
-              "fp": 0,
-              "val": 0,
-              "cost": 36.0
-            },
-            "dynamicP": {
-              "fn": 0,
-              "fp": 4,
-              "val": 0,
-              "cost": 3.2
-            },
-            "hairpin": {
-              "fn": 0,
-              "fp": 3,
-              "val": 0,
-              "cost": 2.4
-            }
-          }
-        },
-        "T6": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        }
-      },
-      "strict_composite": 0.6886,
-      "page": "001-1-Sm-p1"
-    },
-    {
-      "shift_beats": 0.0,
-      "notes_truth": 483,
-      "notes_hyp": 382,
-      "strict_note_p": 0.7356,
-      "strict_note_r": 0.5818,
-      "strict_note_f1": 0.6497,
-      "pitch_only_f1": 0.6497,
-      "relaxed_note_f1": 0.689,
-      "dur_exact_rate": 1.0,
-      "dur_mismatch_count": 0,
-      "clef_exact": false,
-      "key_exact": true,
-      "time_sig_exact": true,
-      "measures_truth": 31,
-      "measures_hyp": 31,
-      "measure_count_acc": 1.0,
-      "beat_conservation_rate": 1.0,
-      "skeleton_score": 0.75,
-      "rest_f1": 0.3385,
-      "rest_truth": 29,
-      "dyn_f1": 0.0,
-      "dyn_truth": 0,
-      "hairpin_f1": 0.0,
-      "hairpin_truth": 0,
-      "artic_f1": 0.0,
-      "artic_truth": 1,
-      "tie_f1": 0.0,
-      "tie_truth": 3,
-      "expression_score": 0.0,
-      "health_score": 49.681,
-      "cost_per_100_notes": 104.6,
-      "total_cost": 505.2,
-      "t0_errors": 2,
-      "t1_errors": 0,
-      "t0_t1_catastrophic": 2,
-      "tier_errors": {
-        "T0": {
-          "fn": 0,
-          "fp": 0,
-          "val": 2,
-          "cost": 16.0,
-          "classes": {
-            "clef": {
-              "fn": 0,
-              "fp": 0,
-              "val": 2,
-              "cost": 16.0
-            }
-          }
-        },
-        "T1": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T2": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T3": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T4": {
-          "fn": 220,
-          "fp": 126,
-          "val": 0,
-          "cost": 481.2,
-          "classes": {
-            "noteheadBlack": {
-              "fn": 202,
-              "fp": 101,
-              "val": 0,
-              "cost": 424.2
-            },
-            "restQuarter": {
-              "fn": 18,
-              "fp": 25,
-              "val": 0,
-              "cost": 57.0
-            }
-          }
-        },
-        "T5": {
-          "fn": 4,
-          "fp": 5,
-          "val": 0,
-          "cost": 8.0,
-          "classes": {
-            "articStaccato": {
-              "fn": 1,
-              "fp": 0,
-              "val": 0,
-              "cost": 1.0
-            },
-            "dynamicP": {
-              "fn": 0,
-              "fp": 1,
-              "val": 0,
-              "cost": 0.8
-            },
-            "hairpin": {
-              "fn": 0,
-              "fp": 4,
-              "val": 0,
-              "cost": 3.2
-            },
-            "tie": {
-              "fn": 3,
-              "fp": 0,
-              "val": 0,
-              "cost": 3.0
-            }
-          }
-        },
-        "T6": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        }
-      },
-      "strict_composite": 0.5494,
-      "page": "001-1-Sm-p2"
-    },
-    {
-      "shift_beats": 0.0,
-      "notes_truth": 423,
-      "notes_hyp": 398,
-      "strict_note_p": 0.8492,
-      "strict_note_r": 0.7991,
-      "strict_note_f1": 0.8234,
-      "pitch_only_f1": 0.8234,
-      "relaxed_note_f1": 0.8526,
-      "dur_exact_rate": 1.0,
-      "dur_mismatch_count": 0,
-      "clef_exact": true,
-      "key_exact": true,
-      "time_sig_exact": true,
-      "measures_truth": 33,
-      "measures_hyp": 33,
-      "measure_count_acc": 1.0,
-      "beat_conservation_rate": 1.0,
-      "skeleton_score": 1.0,
-      "rest_f1": 0.5185,
-      "rest_truth": 35,
-      "dyn_f1": 0.0,
-      "dyn_truth": 0,
-      "hairpin_f1": 0.0,
-      "hairpin_truth": 0,
-      "artic_f1": 0.0,
-      "artic_truth": 37,
-      "tie_f1": 1.0,
-      "tie_truth": 0,
-      "expression_score": 0.0,
-      "health_score": 68.244,
-      "cost_per_100_notes": 72.67,
-      "total_cost": 307.4,
-      "t0_errors": 0,
-      "t1_errors": 0,
-      "t0_t1_catastrophic": 0,
-      "tier_errors": {
-        "T0": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T1": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T2": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T3": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        },
-        "T4": {
-          "fn": 92,
-          "fp": 105,
-          "val": 0,
-          "cost": 264.0,
-          "classes": {
-            "noteheadBlack": {
-              "fn": 85,
-              "fp": 60,
-              "val": 0,
-              "cost": 199.5
-            },
-            "restQuarter": {
-              "fn": 7,
-              "fp": 45,
-              "val": 0,
-              "cost": 64.5
-            }
-          }
-        },
-        "T5": {
-          "fn": 37,
-          "fp": 8,
-          "val": 0,
-          "cost": 43.4,
-          "classes": {
-            "articStaccato": {
-              "fn": 37,
-              "fp": 0,
-              "val": 0,
-              "cost": 37.0
-            },
-            "dynamicP": {
-              "fn": 0,
-              "fp": 6,
-              "val": 0,
-              "cost": 4.8
-            },
-            "hairpin": {
-              "fn": 0,
-              "fp": 2,
-              "val": 0,
-              "cost": 1.6
-            }
-          }
-        },
-        "T6": {
-          "fn": 0,
-          "fp": 0,
-          "val": 0,
-          "cost": 0.0,
-          "classes": {}
-        }
-      },
-      "strict_composite": 0.7141,
-      "page": "001-1a-HO-p1"
-    },
-    {
-      "shift_beats": 0.0,
-      "notes_truth": 486,
-      "notes_hyp": 386,
-      "strict_note_p": 0.728,
-      "strict_note_r": 0.5782,
-      "strict_note_f1": 0.6445,
-      "pitch_only_f1": 0.6445,
-      "relaxed_note_f1": 0.7018,
+      "notes_hyp": 417,
+      "strict_note_p": 0.8369,
+      "strict_note_r": 0.7079,
+      "strict_note_f1": 0.767,
+      "pitch_only_f1": 0.767,
+      "relaxed_note_f1": 0.8,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": false,
@@ -677,19 +169,19 @@
       "beat_conservation_rate": 1.0,
       "skeleton_score": 0.75,
       "rest_f1": 0.25,
-      "rest_truth": 35,
-      "dyn_f1": 0.0,
+      "rest_truth": 28,
+      "dyn_f1": 1.0,
       "dyn_truth": 0,
       "hairpin_f1": 0.0,
       "hairpin_truth": 0,
       "artic_f1": 0.0,
-      "artic_truth": 3,
-      "tie_f1": 0.0,
+      "artic_truth": 1,
+      "tie_f1": 1.0,
       "tie_truth": 3,
-      "expression_score": 0.0,
-      "health_score": 48.406,
-      "cost_per_100_notes": 108.23,
-      "total_cost": 526.0,
+      "expression_score": 0.5,
+      "health_score": 61.838,
+      "cost_per_100_notes": 78.76,
+      "total_cost": 388.3,
       "t0_errors": 2,
       "t1_errors": 0,
       "t0_t1_catastrophic": 2,
@@ -730,36 +222,538 @@
           "classes": {}
         },
         "T4": {
-          "fn": 232,
-          "fp": 126,
+          "fn": 163,
+          "fp": 103,
           "val": 0,
-          "cost": 499.2,
+          "cost": 368.1,
           "classes": {
             "noteheadBlack": {
-              "fn": 205,
-              "fp": 105,
+              "fn": 144,
+              "fp": 68,
               "val": 0,
-              "cost": 433.5
+              "cost": 297.6
             },
             "restQuarter": {
-              "fn": 27,
-              "fp": 21,
+              "fn": 19,
+              "fp": 35,
               "val": 0,
-              "cost": 65.7
+              "cost": 70.5
             }
           }
         },
         "T5": {
-          "fn": 6,
+          "fn": 1,
+          "fp": 4,
+          "val": 0,
+          "cost": 4.2,
+          "classes": {
+            "articStaccato": {
+              "fn": 1,
+              "fp": 0,
+              "val": 0,
+              "cost": 1.0
+            },
+            "hairpin": {
+              "fn": 0,
+              "fp": 4,
+              "val": 0,
+              "cost": 3.2
+            }
+          }
+        },
+        "T6": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        }
+      },
+      "strict_composite": 0.7013,
+      "page": "001-1-BRZ-p2"
+    },
+    {
+      "shift_beats": 0.0,
+      "notes_truth": 418,
+      "notes_hyp": 412,
+      "strict_note_p": 0.8519,
+      "strict_note_r": 0.8397,
+      "strict_note_f1": 0.8458,
+      "pitch_only_f1": 0.8458,
+      "relaxed_note_f1": 0.8747,
+      "dur_exact_rate": 1.0,
+      "dur_mismatch_count": 0,
+      "clef_exact": true,
+      "key_exact": true,
+      "time_sig_exact": true,
+      "measures_truth": 33,
+      "measures_hyp": 33,
+      "measure_count_acc": 1.0,
+      "beat_conservation_rate": 1.0,
+      "skeleton_score": 1.0,
+      "rest_f1": 0.8235,
+      "rest_truth": 38,
+      "dyn_f1": 0.0,
+      "dyn_truth": 0,
+      "hairpin_f1": 0.0,
+      "hairpin_truth": 0,
+      "artic_f1": 0.875,
+      "artic_truth": 36,
+      "tie_f1": 1.0,
+      "tie_truth": 0,
+      "expression_score": 0.875,
+      "health_score": 78.693,
+      "cost_per_100_notes": 49.14,
+      "total_cost": 205.4,
+      "t0_errors": 0,
+      "t1_errors": 0,
+      "t0_t1_catastrophic": 0,
+      "tier_errors": {
+        "T0": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T1": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T2": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T3": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T4": {
+          "fn": 70,
+          "fp": 73,
+          "val": 0,
+          "cost": 192.6,
+          "classes": {
+            "noteheadBlack": {
+              "fn": 67,
+              "fp": 61,
+              "val": 0,
+              "cost": 173.7
+            },
+            "restQuarter": {
+              "fn": 3,
+              "fp": 12,
+              "val": 0,
+              "cost": 18.9
+            }
+          }
+        },
+        "T5": {
+          "fn": 8,
           "fp": 6,
           "val": 0,
-          "cost": 10.8,
+          "cost": 12.8,
+          "classes": {
+            "articStaccato": {
+              "fn": 8,
+              "fp": 0,
+              "val": 0,
+              "cost": 8.0
+            },
+            "dynamicP": {
+              "fn": 0,
+              "fp": 4,
+              "val": 0,
+              "cost": 3.2
+            },
+            "hairpin": {
+              "fn": 0,
+              "fp": 2,
+              "val": 0,
+              "cost": 1.6
+            }
+          }
+        },
+        "T6": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        }
+      },
+      "strict_composite": 0.8722,
+      "page": "001-1-Sm-p1"
+    },
+    {
+      "shift_beats": 0.0,
+      "notes_truth": 483,
+      "notes_hyp": 414,
+      "strict_note_p": 0.7923,
+      "strict_note_r": 0.6791,
+      "strict_note_f1": 0.7313,
+      "pitch_only_f1": 0.7313,
+      "relaxed_note_f1": 0.8049,
+      "dur_exact_rate": 1.0,
+      "dur_mismatch_count": 0,
+      "clef_exact": false,
+      "key_exact": true,
+      "time_sig_exact": true,
+      "measures_truth": 31,
+      "measures_hyp": 31,
+      "measure_count_acc": 1.0,
+      "beat_conservation_rate": 1.0,
+      "skeleton_score": 0.75,
+      "rest_f1": 0.2338,
+      "rest_truth": 29,
+      "dyn_f1": 0.0,
+      "dyn_truth": 0,
+      "hairpin_f1": 0.0,
+      "hairpin_truth": 0,
+      "artic_f1": 0.0,
+      "artic_truth": 1,
+      "tie_f1": 0.6667,
+      "tie_truth": 3,
+      "expression_score": 0.3333,
+      "health_score": 55.926,
+      "cost_per_100_notes": 91.61,
+      "total_cost": 442.5,
+      "t0_errors": 2,
+      "t1_errors": 0,
+      "t0_t1_catastrophic": 2,
+      "tier_errors": {
+        "T0": {
+          "fn": 0,
+          "fp": 0,
+          "val": 2,
+          "cost": 16.0,
+          "classes": {
+            "clef": {
+              "fn": 0,
+              "fp": 0,
+              "val": 2,
+              "cost": 16.0
+            }
+          }
+        },
+        "T1": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T2": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T3": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T4": {
+          "fn": 175,
+          "fp": 125,
+          "val": 0,
+          "cost": 412.5,
+          "classes": {
+            "noteheadBlack": {
+              "fn": 155,
+              "fp": 86,
+              "val": 0,
+              "cost": 335.7
+            },
+            "restQuarter": {
+              "fn": 20,
+              "fp": 39,
+              "val": 0,
+              "cost": 76.8
+            }
+          }
+        },
+        "T5": {
+          "fn": 2,
+          "fp": 15,
+          "val": 0,
+          "cost": 14.0,
+          "classes": {
+            "articStaccato": {
+              "fn": 1,
+              "fp": 9,
+              "val": 0,
+              "cost": 8.2
+            },
+            "dynamicP": {
+              "fn": 0,
+              "fp": 1,
+              "val": 0,
+              "cost": 0.8
+            },
+            "hairpin": {
+              "fn": 0,
+              "fp": 4,
+              "val": 0,
+              "cost": 3.2
+            },
+            "tie": {
+              "fn": 1,
+              "fp": 1,
+              "val": 0,
+              "cost": 1.8
+            }
+          }
+        },
+        "T6": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        }
+      },
+      "strict_composite": 0.6495,
+      "page": "001-1-Sm-p2"
+    },
+    {
+      "shift_beats": 0.0,
+      "notes_truth": 423,
+      "notes_hyp": 415,
+      "strict_note_p": 0.9542,
+      "strict_note_r": 0.9362,
+      "strict_note_f1": 0.9451,
+      "pitch_only_f1": 0.9451,
+      "relaxed_note_f1": 0.9594,
+      "dur_exact_rate": 1.0,
+      "dur_mismatch_count": 0,
+      "clef_exact": true,
+      "key_exact": true,
+      "time_sig_exact": true,
+      "measures_truth": 33,
+      "measures_hyp": 33,
+      "measure_count_acc": 1.0,
+      "beat_conservation_rate": 1.0,
+      "skeleton_score": 1.0,
+      "rest_f1": 0.7805,
+      "rest_truth": 35,
+      "dyn_f1": 0.0,
+      "dyn_truth": 0,
+      "hairpin_f1": 0.0,
+      "hairpin_truth": 0,
+      "artic_f1": 0.9315,
+      "artic_truth": 37,
+      "tie_f1": 1.0,
+      "tie_truth": 0,
+      "expression_score": 0.9315,
+      "health_score": 89.917,
+      "cost_per_100_notes": 23.07,
+      "total_cost": 97.6,
+      "t0_errors": 0,
+      "t1_errors": 0,
+      "t0_t1_catastrophic": 0,
+      "tier_errors": {
+        "T0": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T1": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T2": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T3": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T4": {
+          "fn": 30,
+          "fp": 34,
+          "val": 0,
+          "cost": 85.8,
+          "classes": {
+            "noteheadBlack": {
+              "fn": 27,
+              "fp": 19,
+              "val": 0,
+              "cost": 63.3
+            },
+            "restQuarter": {
+              "fn": 3,
+              "fp": 15,
+              "val": 0,
+              "cost": 22.5
+            }
+          }
+        },
+        "T5": {
+          "fn": 3,
+          "fp": 11,
+          "val": 0,
+          "cost": 11.8,
           "classes": {
             "articStaccato": {
               "fn": 3,
-              "fp": 0,
+              "fp": 2,
               "val": 0,
-              "cost": 3.0
+              "cost": 4.6
+            },
+            "dynamicP": {
+              "fn": 0,
+              "fp": 6,
+              "val": 0,
+              "cost": 4.8
+            },
+            "hairpin": {
+              "fn": 0,
+              "fp": 3,
+              "val": 0,
+              "cost": 2.4
+            }
+          }
+        },
+        "T6": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        }
+      },
+      "strict_composite": 0.9472,
+      "page": "001-1a-HO-p1"
+    },
+    {
+      "shift_beats": 0.0,
+      "notes_truth": 486,
+      "notes_hyp": 413,
+      "strict_note_p": 0.845,
+      "strict_note_r": 0.7181,
+      "strict_note_f1": 0.7764,
+      "pitch_only_f1": 0.7764,
+      "relaxed_note_f1": 0.8254,
+      "dur_exact_rate": 1.0,
+      "dur_mismatch_count": 0,
+      "clef_exact": false,
+      "key_exact": true,
+      "time_sig_exact": true,
+      "measures_truth": 31,
+      "measures_hyp": 31,
+      "measure_count_acc": 1.0,
+      "beat_conservation_rate": 1.0,
+      "skeleton_score": 0.75,
+      "rest_f1": 0.2192,
+      "rest_truth": 35,
+      "dyn_f1": 0.0,
+      "dyn_truth": 0,
+      "hairpin_f1": 0.0,
+      "hairpin_truth": 0,
+      "artic_f1": 0.2857,
+      "artic_truth": 3,
+      "tie_f1": 0.6667,
+      "tie_truth": 3,
+      "expression_score": 0.4762,
+      "health_score": 61.707,
+      "cost_per_100_notes": 80.33,
+      "total_cost": 390.4,
+      "t0_errors": 2,
+      "t1_errors": 0,
+      "t0_t1_catastrophic": 2,
+      "tier_errors": {
+        "T0": {
+          "fn": 0,
+          "fp": 0,
+          "val": 2,
+          "cost": 16.0,
+          "classes": {
+            "clef": {
+              "fn": 0,
+              "fp": 0,
+              "val": 2,
+              "cost": 16.0
+            }
+          }
+        },
+        "T1": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T2": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T3": {
+          "fn": 0,
+          "fp": 0,
+          "val": 0,
+          "cost": 0.0,
+          "classes": {}
+        },
+        "T4": {
+          "fn": 164,
+          "fp": 94,
+          "val": 0,
+          "cost": 358.8,
+          "classes": {
+            "noteheadBlack": {
+              "fn": 137,
+              "fp": 64,
+              "val": 0,
+              "cost": 282.3
+            },
+            "restQuarter": {
+              "fn": 27,
+              "fp": 30,
+              "val": 0,
+              "cost": 76.5
+            }
+          }
+        },
+        "T5": {
+          "fn": 2,
+          "fp": 17,
+          "val": 0,
+          "cost": 15.6,
+          "classes": {
+            "articStaccato": {
+              "fn": 1,
+              "fp": 9,
+              "val": 0,
+              "cost": 8.2
             },
             "dynamicP": {
               "fn": 0,
@@ -769,15 +763,15 @@
             },
             "hairpin": {
               "fn": 0,
-              "fp": 4,
+              "fp": 5,
               "val": 0,
-              "cost": 3.2
+              "cost": 4.0
             },
             "tie": {
-              "fn": 3,
-              "fp": 0,
+              "fn": 1,
+              "fp": 1,
               "val": 0,
-              "cost": 3.0
+              "cost": 1.8
             }
           }
         },
@@ -789,18 +783,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.5449,
+      "strict_composite": 0.7022,
       "page": "001-1a-HO-p2"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 134,
-      "notes_hyp": 133,
-      "strict_note_p": 0.812,
-      "strict_note_r": 0.806,
-      "strict_note_f1": 0.809,
-      "pitch_only_f1": 0.809,
-      "relaxed_note_f1": 0.8914,
+      "notes_hyp": 136,
+      "strict_note_p": 0.9265,
+      "strict_note_r": 0.9403,
+      "strict_note_f1": 0.9333,
+      "pitch_only_f1": 0.9333,
+      "relaxed_note_f1": 0.9704,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -811,7 +805,7 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.8136,
+      "rest_f1": 0.8475,
       "rest_truth": 27,
       "dyn_f1": 1.0,
       "dyn_truth": 0,
@@ -819,12 +813,12 @@
       "hairpin_truth": 0,
       "artic_f1": 1.0,
       "artic_truth": 0,
-      "tie_f1": 0.0,
+      "tie_f1": 0.8889,
       "tie_truth": 14,
-      "expression_score": 0.0,
-      "health_score": 77.497,
-      "cost_per_100_notes": 72.46,
-      "total_cost": 97.1,
+      "expression_score": 0.8889,
+      "health_score": 91.147,
+      "cost_per_100_notes": 28.51,
+      "total_cost": 38.2,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -858,36 +852,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 29,
-          "fp": 33,
+          "fn": 10,
+          "fp": 17,
           "val": 0,
-          "cost": 83.1,
+          "cost": 35.4,
           "classes": {
             "noteheadBlack": {
-              "fn": 26,
-              "fp": 25,
+              "fn": 8,
+              "fp": 10,
               "val": 0,
-              "cost": 69.0
+              "cost": 24.0
             },
             "restQuarter": {
-              "fn": 3,
-              "fp": 8,
+              "fn": 2,
+              "fp": 7,
               "val": 0,
-              "cost": 14.1
+              "cost": 11.4
             }
           }
         },
         "T5": {
-          "fn": 14,
-          "fp": 0,
+          "fn": 2,
+          "fp": 1,
           "val": 0,
-          "cost": 14.0,
+          "cost": 2.8,
           "classes": {
             "tie": {
-              "fn": 14,
-              "fp": 0,
+              "fn": 2,
+              "fp": 1,
               "val": 0,
-              "cost": 14.0
+              "cost": 2.8
             }
           }
         },
@@ -899,18 +893,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.7207,
+      "strict_composite": 0.9367,
       "page": "artfugue-001-p1"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 181,
-      "notes_hyp": 185,
-      "strict_note_p": 0.6378,
-      "strict_note_r": 0.6519,
-      "strict_note_f1": 0.6448,
-      "pitch_only_f1": 0.6448,
-      "relaxed_note_f1": 0.7268,
+      "notes_hyp": 178,
+      "strict_note_p": 0.809,
+      "strict_note_r": 0.7956,
+      "strict_note_f1": 0.8022,
+      "pitch_only_f1": 0.8022,
+      "relaxed_note_f1": 0.8802,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -921,7 +915,7 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.5854,
+      "rest_f1": 0.619,
       "rest_truth": 13,
       "dyn_f1": 1.0,
       "dyn_truth": 0,
@@ -929,12 +923,12 @@
       "hairpin_truth": 0,
       "artic_f1": 1.0,
       "artic_truth": 0,
-      "tie_f1": 0.0,
+      "tie_f1": 0.6939,
       "tie_truth": 26,
-      "expression_score": 0.0,
-      "health_score": 53.763,
-      "cost_per_100_notes": 122.87,
-      "total_cost": 222.4,
+      "expression_score": 0.6939,
+      "health_score": 73.119,
+      "cost_per_100_notes": 71.44,
+      "total_cost": 129.3,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -968,36 +962,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 64,
-          "fp": 83,
+          "fn": 37,
+          "fp": 50,
           "val": 0,
-          "cost": 195.6,
+          "cost": 115.5,
           "classes": {
             "noteheadBlack": {
-              "fn": 63,
-              "fp": 67,
+              "fn": 37,
+              "fp": 34,
               "val": 0,
-              "cost": 174.9
+              "cost": 96.3
             },
             "restQuarter": {
-              "fn": 1,
+              "fn": 0,
               "fp": 16,
               "val": 0,
-              "cost": 20.7
+              "cost": 19.2
             }
           }
         },
         "T5": {
-          "fn": 26,
-          "fp": 1,
+          "fn": 9,
+          "fp": 6,
           "val": 0,
-          "cost": 26.8,
+          "cost": 13.8,
           "classes": {
             "tie": {
-              "fn": 26,
-              "fp": 1,
+              "fn": 9,
+              "fp": 6,
               "val": 0,
-              "cost": 26.8
+              "cost": 13.8
             }
           }
         },
@@ -1009,18 +1003,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.603,
+      "strict_composite": 0.8149,
       "page": "artfugue-001-p2"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 127,
-      "notes_hyp": 120,
-      "strict_note_p": 0.6,
-      "strict_note_r": 0.5669,
-      "strict_note_f1": 0.583,
-      "pitch_only_f1": 0.583,
-      "relaxed_note_f1": 0.6478,
+      "notes_hyp": 127,
+      "strict_note_p": 0.8504,
+      "strict_note_r": 0.8504,
+      "strict_note_f1": 0.8504,
+      "pitch_only_f1": 0.8504,
+      "relaxed_note_f1": 0.8976,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1031,7 +1025,7 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.8852,
+      "rest_f1": 0.9,
       "rest_truth": 27,
       "dyn_f1": 1.0,
       "dyn_truth": 0,
@@ -1039,12 +1033,12 @@
       "hairpin_truth": 0,
       "artic_f1": 1.0,
       "artic_truth": 0,
-      "tie_f1": 0.0,
+      "tie_f1": 0.75,
       "tie_truth": 9,
-      "expression_score": 0.0,
-      "health_score": 61.015,
-      "cost_per_100_notes": 124.02,
-      "total_cost": 157.5,
+      "expression_score": 0.75,
+      "health_score": 84.579,
+      "cost_per_100_notes": 49.06,
+      "total_cost": 62.3,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -1078,36 +1072,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 55,
-          "fp": 55,
+          "fn": 19,
+          "fp": 25,
           "val": 0,
-          "cost": 148.5,
+          "cost": 58.5,
           "classes": {
             "noteheadBlack": {
-              "fn": 55,
-              "fp": 48,
+              "fn": 19,
+              "fp": 19,
               "val": 0,
-              "cost": 140.1
+              "cost": 51.3
             },
             "restQuarter": {
               "fn": 0,
-              "fp": 7,
+              "fp": 6,
               "val": 0,
-              "cost": 8.4
+              "cost": 7.2
             }
           }
         },
         "T5": {
-          "fn": 9,
-          "fp": 0,
+          "fn": 3,
+          "fp": 1,
           "val": 0,
-          "cost": 9.0,
+          "cost": 3.8,
           "classes": {
             "tie": {
-              "fn": 9,
-              "fp": 0,
+              "fn": 3,
+              "fp": 1,
               "val": 0,
-              "cost": 9.0
+              "cost": 3.8
             }
           }
         },
@@ -1119,18 +1113,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.583,
+      "strict_composite": 0.8646,
       "page": "artfugue-002-p1"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 182,
-      "notes_hyp": 184,
-      "strict_note_p": 0.6413,
-      "strict_note_r": 0.6484,
-      "strict_note_f1": 0.6448,
-      "pitch_only_f1": 0.6448,
-      "relaxed_note_f1": 0.6776,
+      "notes_hyp": 180,
+      "strict_note_p": 0.8556,
+      "strict_note_r": 0.8462,
+      "strict_note_f1": 0.8508,
+      "pitch_only_f1": 0.8508,
+      "relaxed_note_f1": 0.9392,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1141,7 +1135,7 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.449,
+      "rest_f1": 0.7917,
       "rest_truth": 19,
       "dyn_f1": 1.0,
       "dyn_truth": 0,
@@ -1149,12 +1143,12 @@
       "hairpin_truth": 0,
       "artic_f1": 1.0,
       "artic_truth": 0,
-      "tie_f1": 0.0,
+      "tie_f1": 0.8293,
       "tie_truth": 22,
-      "expression_score": 0.0,
-      "health_score": 51.651,
-      "cost_per_100_notes": 127.91,
-      "total_cost": 232.8,
+      "expression_score": 0.8293,
+      "health_score": 80.935,
+      "cost_per_100_notes": 50.44,
+      "total_cost": 91.8,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -1188,36 +1182,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 72,
-          "fp": 85,
+          "fn": 28,
+          "fp": 36,
           "val": 0,
-          "cost": 210.0,
+          "cost": 85.2,
           "classes": {
             "noteheadBlack": {
-              "fn": 64,
-              "fp": 66,
+              "fn": 28,
+              "fp": 26,
               "val": 0,
-              "cost": 175.2
+              "cost": 73.2
             },
             "restQuarter": {
-              "fn": 8,
-              "fp": 19,
+              "fn": 0,
+              "fp": 10,
               "val": 0,
-              "cost": 34.8
+              "cost": 12.0
             }
           }
         },
         "T5": {
-          "fn": 22,
-          "fp": 1,
+          "fn": 5,
+          "fp": 2,
           "val": 0,
-          "cost": 22.8,
+          "cost": 6.6,
           "classes": {
             "tie": {
-              "fn": 22,
-              "fp": 1,
+              "fn": 5,
+              "fp": 2,
               "val": 0,
-              "cost": 22.8
+              "cost": 6.6
             }
           }
         },
@@ -1229,18 +1223,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.5999,
+      "strict_composite": 0.8712,
       "page": "artfugue-002-p2"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 151,
-      "notes_hyp": 147,
-      "strict_note_p": 0.4694,
-      "strict_note_r": 0.457,
-      "strict_note_f1": 0.4631,
-      "pitch_only_f1": 0.4631,
-      "relaxed_note_f1": 0.557,
+      "notes_hyp": 152,
+      "strict_note_p": 0.875,
+      "strict_note_r": 0.8808,
+      "strict_note_f1": 0.8779,
+      "pitch_only_f1": 0.8779,
+      "relaxed_note_f1": 0.9571,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1251,7 +1245,7 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.9123,
+      "rest_f1": 0.8966,
       "rest_truth": 26,
       "dyn_f1": 1.0,
       "dyn_truth": 0,
@@ -1259,12 +1253,12 @@
       "hairpin_truth": 0,
       "artic_f1": 1.0,
       "artic_truth": 0,
-      "tie_f1": 0.0,
+      "tie_f1": 0.6087,
       "tie_truth": 14,
-      "expression_score": 0.0,
-      "health_score": 48.057,
-      "cost_per_100_notes": 156.69,
-      "total_cost": 236.6,
+      "expression_score": 0.6087,
+      "health_score": 85.598,
+      "cost_per_100_notes": 43.44,
+      "total_cost": 65.6,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -1298,36 +1292,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 82,
-          "fp": 83,
+          "fn": 18,
+          "fp": 25,
           "val": 0,
-          "cost": 222.6,
+          "cost": 57.0,
           "classes": {
             "noteheadBlack": {
-              "fn": 82,
-              "fp": 78,
+              "fn": 18,
+              "fp": 19,
               "val": 0,
-              "cost": 216.6
+              "cost": 49.8
             },
             "restQuarter": {
               "fn": 0,
-              "fp": 5,
+              "fp": 6,
               "val": 0,
-              "cost": 6.0
+              "cost": 7.2
             }
           }
         },
         "T5": {
-          "fn": 14,
-          "fp": 0,
+          "fn": 7,
+          "fp": 2,
           "val": 0,
-          "cost": 14.0,
+          "cost": 8.6,
           "classes": {
             "tie": {
-              "fn": 14,
-              "fp": 0,
+              "fn": 7,
+              "fp": 2,
               "val": 0,
-              "cost": 14.0
+              "cost": 8.6
             }
           }
         },
@@ -1339,18 +1333,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.5036,
+      "strict_composite": 0.8587,
       "page": "artfugue-003-p1"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 203,
-      "notes_hyp": 200,
-      "strict_note_p": 0.755,
-      "strict_note_r": 0.7438,
-      "strict_note_f1": 0.7494,
-      "pitch_only_f1": 0.7494,
-      "relaxed_note_f1": 0.8089,
+      "notes_hyp": 197,
+      "strict_note_p": 0.7563,
+      "strict_note_r": 0.734,
+      "strict_note_f1": 0.745,
+      "pitch_only_f1": 0.745,
+      "relaxed_note_f1": 0.865,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1361,20 +1355,20 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.4194,
+      "rest_f1": 0.4848,
       "rest_truth": 20,
-      "dyn_f1": 0.0,
+      "dyn_f1": 1.0,
       "dyn_truth": 0,
       "hairpin_f1": 1.0,
       "hairpin_truth": 0,
       "artic_f1": 1.0,
       "artic_truth": 0,
-      "tie_f1": 0.0,
+      "tie_f1": 0.6111,
       "tie_truth": 20,
-      "expression_score": 0.0,
-      "health_score": 60.41,
-      "cost_per_100_notes": 99.95,
-      "total_cost": 202.9,
+      "expression_score": 0.6111,
+      "health_score": 62.224,
+      "cost_per_100_notes": 95.37,
+      "total_cost": 193.6,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -1408,42 +1402,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 59,
+          "fn": 58,
           "fp": 78,
           "val": 0,
-          "cost": 182.1,
+          "cost": 180.6,
           "classes": {
             "noteheadBlack": {
-              "fn": 52,
-              "fp": 49,
+              "fn": 54,
+              "fp": 48,
               "val": 0,
-              "cost": 136.8
+              "cost": 138.6
             },
             "restQuarter": {
-              "fn": 7,
-              "fp": 29,
+              "fn": 4,
+              "fp": 30,
               "val": 0,
-              "cost": 45.3
+              "cost": 42.0
             }
           }
         },
         "T5": {
-          "fn": 20,
-          "fp": 1,
+          "fn": 9,
+          "fp": 5,
           "val": 0,
-          "cost": 20.8,
+          "cost": 13.0,
           "classes": {
-            "dynamicP": {
-              "fn": 0,
-              "fp": 1,
-              "val": 0,
-              "cost": 0.8
-            },
             "tie": {
-              "fn": 20,
-              "fp": 0,
+              "fn": 9,
+              "fp": 5,
               "val": 0,
-              "cost": 20.0
+              "cost": 13.0
             }
           }
         },
@@ -1455,18 +1443,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.6653,
+      "strict_composite": 0.7575,
       "page": "artfugue-003-p2"
     },
     {
       "shift_beats": -2.0,
       "notes_truth": 396,
-      "notes_hyp": 389,
-      "strict_note_p": 0.8766,
-      "strict_note_r": 0.8611,
-      "strict_note_f1": 0.8688,
-      "pitch_only_f1": 0.8688,
-      "relaxed_note_f1": 0.9223,
+      "notes_hyp": 398,
+      "strict_note_p": 0.9598,
+      "strict_note_r": 0.9646,
+      "strict_note_f1": 0.9622,
+      "pitch_only_f1": 0.9622,
+      "relaxed_note_f1": 0.9874,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1477,7 +1465,7 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.1481,
+      "rest_f1": 0.186,
       "rest_truth": 8,
       "dyn_f1": 0.3158,
       "dyn_truth": 15,
@@ -1485,12 +1473,12 @@
       "hairpin_truth": 0,
       "artic_f1": 0.0,
       "artic_truth": 1,
-      "tie_f1": 0.0,
+      "tie_f1": 0.5,
       "tie_truth": 21,
-      "expression_score": 0.1053,
-      "health_score": 72.923,
-      "cost_per_100_notes": 59.42,
-      "total_cost": 235.3,
+      "expression_score": 0.2719,
+      "health_score": 86.099,
+      "cost_per_100_notes": 30.51,
+      "total_cost": 120.8,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -1524,30 +1512,30 @@
           "classes": {}
         },
         "T4": {
-          "fn": 59,
-          "fp": 90,
+          "fn": 18,
+          "fp": 47,
           "val": 0,
-          "cost": 196.5,
+          "cost": 83.4,
           "classes": {
             "noteheadBlack": {
-              "fn": 55,
-              "fp": 48,
+              "fn": 14,
+              "fp": 16,
               "val": 0,
-              "cost": 140.1
+              "cost": 40.2
             },
             "restQuarter": {
               "fn": 4,
-              "fp": 42,
+              "fp": 31,
               "val": 0,
-              "cost": 56.4
+              "cost": 43.2
             }
           }
         },
         "T5": {
-          "fn": 34,
-          "fp": 6,
+          "fn": 23,
+          "fp": 18,
           "val": 0,
-          "cost": 38.8,
+          "cost": 37.4,
           "classes": {
             "articStaccato": {
               "fn": 1,
@@ -1568,10 +1556,10 @@
               "cost": 4.0
             },
             "tie": {
-              "fn": 21,
-              "fp": 0,
+              "fn": 10,
+              "fp": 12,
               "val": 0,
-              "cost": 21.0
+              "cost": 19.6
             }
           }
         },
@@ -1583,18 +1571,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.7596,
+      "strict_composite": 0.851,
       "page": "mazurka-50-p1"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 384,
-      "notes_hyp": 394,
-      "strict_note_p": 0.5685,
-      "strict_note_r": 0.5833,
-      "strict_note_f1": 0.5758,
-      "pitch_only_f1": 0.5758,
-      "relaxed_note_f1": 0.8715,
+      "notes_hyp": 384,
+      "strict_note_p": 0.9557,
+      "strict_note_r": 0.9557,
+      "strict_note_f1": 0.9557,
+      "pitch_only_f1": 0.9557,
+      "relaxed_note_f1": 0.9818,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1605,20 +1593,20 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.4407,
+      "rest_f1": 0.9515,
       "rest_truth": 49,
       "dyn_f1": 0.6667,
       "dyn_truth": 6,
-      "hairpin_f1": 0.0,
+      "hairpin_f1": 1.0,
       "hairpin_truth": 0,
       "artic_f1": 1.0,
       "artic_truth": 0,
-      "tie_f1": 0.0,
+      "tie_f1": 0.8571,
       "tie_truth": 7,
-      "expression_score": 0.3333,
-      "health_score": 41.111,
-      "cost_per_100_notes": 140.86,
-      "total_cost": 540.9,
+      "expression_score": 0.7619,
+      "health_score": 93.827,
+      "cost_per_100_notes": 14.77,
+      "total_cost": 56.7,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -1652,30 +1640,30 @@
           "classes": {}
         },
         "T4": {
-          "fn": 183,
-          "fp": 213,
+          "fn": 17,
+          "fp": 22,
           "val": 0,
-          "cost": 530.1,
+          "cost": 51.9,
           "classes": {
             "noteheadBlack": {
-              "fn": 160,
-              "fp": 170,
+              "fn": 17,
+              "fp": 17,
               "val": 0,
-              "cost": 444.0
+              "cost": 45.9
             },
             "restQuarter": {
-              "fn": 23,
-              "fp": 43,
+              "fn": 0,
+              "fp": 5,
               "val": 0,
-              "cost": 86.1
+              "cost": 6.0
             }
           }
         },
         "T5": {
-          "fn": 10,
+          "fn": 4,
           "fp": 1,
           "val": 0,
-          "cost": 10.8,
+          "cost": 4.8,
           "classes": {
             "dynamicP": {
               "fn": 3,
@@ -1683,17 +1671,11 @@
               "val": 0,
               "cost": 3.0
             },
-            "hairpin": {
-              "fn": 0,
+            "tie": {
+              "fn": 1,
               "fp": 1,
               "val": 0,
-              "cost": 0.8
-            },
-            "tie": {
-              "fn": 7,
-              "fp": 0,
-              "val": 0,
-              "cost": 7.0
+              "cost": 1.8
             }
           }
         },
@@ -1705,18 +1687,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.5996,
+      "strict_composite": 0.9329,
       "page": "mazurka-50-p2"
     },
     {
       "shift_beats": -2.0,
       "notes_truth": 340,
-      "notes_hyp": 329,
-      "strict_note_p": 0.9058,
-      "strict_note_r": 0.8765,
-      "strict_note_f1": 0.8909,
-      "pitch_only_f1": 0.8909,
-      "relaxed_note_f1": 0.9716,
+      "notes_hyp": 337,
+      "strict_note_p": 0.9525,
+      "strict_note_r": 0.9441,
+      "strict_note_f1": 0.9483,
+      "pitch_only_f1": 0.9483,
+      "relaxed_note_f1": 0.966,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1735,12 +1717,12 @@
       "hairpin_truth": 0,
       "artic_f1": 0.0,
       "artic_truth": 1,
-      "tie_f1": 0.0,
+      "tie_f1": 0.7059,
       "tie_truth": 9,
-      "expression_score": 0.0,
-      "health_score": 83.41,
-      "cost_per_100_notes": 39.06,
-      "total_cost": 132.8,
+      "expression_score": 0.2353,
+      "health_score": 88.42,
+      "cost_per_100_notes": 27.26,
+      "total_cost": 92.7,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -1774,16 +1756,16 @@
           "classes": {}
         },
         "T4": {
-          "fn": 44,
-          "fp": 45,
+          "fn": 21,
+          "fp": 30,
           "val": 0,
-          "cost": 120.0,
+          "cost": 67.5,
           "classes": {
             "noteheadBlack": {
-              "fn": 42,
-              "fp": 31,
+              "fn": 19,
+              "fp": 16,
               "val": 0,
-              "cost": 100.2
+              "cost": 47.7
             },
             "restQuarter": {
               "fn": 2,
@@ -1794,16 +1776,16 @@
           }
         },
         "T5": {
-          "fn": 12,
-          "fp": 1,
+          "fn": 6,
+          "fp": 24,
           "val": 0,
-          "cost": 12.8,
+          "cost": 25.2,
           "classes": {
             "articStaccato": {
               "fn": 1,
-              "fp": 0,
+              "fp": 21,
               "val": 0,
-              "cost": 1.0
+              "cost": 17.8
             },
             "dynamicP": {
               "fn": 2,
@@ -1812,10 +1794,10 @@
               "cost": 2.8
             },
             "tie": {
-              "fn": 9,
-              "fp": 0,
+              "fn": 3,
+              "fp": 2,
               "val": 0,
-              "cost": 9.0
+              "cost": 4.6
             }
           }
         },
@@ -1827,18 +1809,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.7706,
+      "strict_composite": 0.8421,
       "page": "mazurka-51-p1"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 398,
-      "notes_hyp": 391,
-      "strict_note_p": 0.9233,
-      "strict_note_r": 0.907,
-      "strict_note_f1": 0.9151,
-      "pitch_only_f1": 0.9151,
-      "relaxed_note_f1": 0.9278,
+      "notes_hyp": 397,
+      "strict_note_p": 0.9798,
+      "strict_note_r": 0.9774,
+      "strict_note_f1": 0.9786,
+      "pitch_only_f1": 0.9786,
+      "relaxed_note_f1": 0.9887,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1849,20 +1831,20 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.7742,
+      "rest_f1": 0.8276,
       "rest_truth": 12,
       "dyn_f1": 0.6667,
       "dyn_truth": 4,
       "hairpin_f1": 1.0,
       "hairpin_truth": 0,
-      "artic_f1": 0.0,
+      "artic_f1": 0.2222,
       "artic_truth": 2,
-      "tie_f1": 0.0,
+      "tie_f1": 0.5,
       "tie_truth": 6,
-      "expression_score": 0.2222,
-      "health_score": 87.206,
-      "cost_per_100_notes": 27.61,
-      "total_cost": 109.9,
+      "expression_score": 0.463,
+      "health_score": 94.447,
+      "cost_per_100_notes": 11.98,
+      "total_cost": 47.7,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -1896,36 +1878,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 37,
-          "fp": 37,
+          "fn": 9,
+          "fp": 13,
           "val": 0,
-          "cost": 99.9,
+          "cost": 29.1,
           "classes": {
             "noteheadBlack": {
-              "fn": 37,
-              "fp": 30,
+              "fn": 9,
+              "fp": 8,
               "val": 0,
-              "cost": 91.5
+              "cost": 23.1
             },
             "restQuarter": {
               "fn": 0,
-              "fp": 7,
+              "fp": 5,
               "val": 0,
-              "cost": 8.4
+              "cost": 6.0
             }
           }
         },
         "T5": {
-          "fn": 10,
-          "fp": 0,
+          "fn": 5,
+          "fp": 17,
           "val": 0,
-          "cost": 10.0,
+          "cost": 18.6,
           "classes": {
             "articStaccato": {
-              "fn": 2,
-              "fp": 0,
+              "fn": 0,
+              "fp": 14,
               "val": 0,
-              "cost": 2.0
+              "cost": 11.2
             },
             "dynamicP": {
               "fn": 2,
@@ -1934,10 +1916,10 @@
               "cost": 2.0
             },
             "tie": {
-              "fn": 6,
-              "fp": 0,
+              "fn": 3,
+              "fp": 3,
               "val": 0,
-              "cost": 6.0
+              "cost": 5.4
             }
           }
         },
@@ -1949,18 +1931,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.8217,
+      "strict_composite": 0.9004,
       "page": "mazurka-51-p2"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 439,
-      "notes_hyp": 441,
-      "strict_note_p": 0.8662,
-      "strict_note_r": 0.8702,
-      "strict_note_f1": 0.8682,
-      "pitch_only_f1": 0.8682,
-      "relaxed_note_f1": 0.9841,
+      "notes_hyp": 439,
+      "strict_note_p": 0.9886,
+      "strict_note_r": 0.9886,
+      "strict_note_f1": 0.9886,
+      "pitch_only_f1": 0.9886,
+      "relaxed_note_f1": 0.9909,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -1971,20 +1953,20 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.4444,
+      "rest_f1": 0.8571,
       "rest_truth": 6,
       "dyn_f1": 1.0,
       "dyn_truth": 4,
       "hairpin_f1": 1.0,
       "hairpin_truth": 0,
-      "artic_f1": 0.0,
+      "artic_f1": 0.0762,
       "artic_truth": 4,
       "tie_f1": 0.0,
       "tie_truth": 4,
-      "expression_score": 0.3333,
-      "health_score": 79.867,
-      "cost_per_100_notes": 41.53,
-      "total_cost": 182.3,
+      "expression_score": 0.3587,
+      "health_score": 89.232,
+      "cost_per_100_notes": 22.21,
+      "total_cost": 97.5,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -2018,36 +2000,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 57,
-          "fp": 74,
+          "fn": 5,
+          "fp": 7,
           "val": 0,
-          "cost": 174.3,
+          "cost": 15.9,
           "classes": {
             "noteheadBlack": {
-              "fn": 57,
-              "fp": 59,
+              "fn": 5,
+              "fp": 5,
               "val": 0,
-              "cost": 156.3
+              "cost": 13.5
             },
             "restQuarter": {
               "fn": 0,
-              "fp": 15,
+              "fp": 2,
               "val": 0,
-              "cost": 18.0
+              "cost": 2.4
             }
           }
         },
         "T5": {
-          "fn": 8,
-          "fp": 0,
+          "fn": 4,
+          "fp": 97,
           "val": 0,
-          "cost": 8.0,
+          "cost": 81.6,
           "classes": {
             "articStaccato": {
-              "fn": 4,
-              "fp": 0,
+              "fn": 0,
+              "fp": 97,
               "val": 0,
-              "cost": 4.0
+              "cost": 77.6
             },
             "tie": {
               "fn": 4,
@@ -2065,18 +2047,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.8039,
+      "strict_composite": 0.882,
       "page": "mazurka-52-p1"
     },
     {
       "shift_beats": 0.0,
       "notes_truth": 529,
-      "notes_hyp": 516,
-      "strict_note_p": 0.876,
-      "strict_note_r": 0.8544,
-      "strict_note_f1": 0.8651,
-      "pitch_only_f1": 0.8651,
-      "relaxed_note_f1": 0.9703,
+      "notes_hyp": 528,
+      "strict_note_p": 0.9943,
+      "strict_note_r": 0.9924,
+      "strict_note_f1": 0.9934,
+      "pitch_only_f1": 0.9934,
+      "relaxed_note_f1": 0.9934,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -2087,20 +2069,20 @@
       "measure_count_acc": 1.0,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 1.0,
-      "rest_f1": 0.5909,
+      "rest_f1": 0.9375,
       "rest_truth": 15,
       "dyn_f1": 1.0,
       "dyn_truth": 4,
       "hairpin_f1": 1.0,
       "hairpin_truth": 0,
-      "artic_f1": 0.0,
+      "artic_f1": 0.3333,
       "artic_truth": 31,
       "tie_f1": 1.0,
       "tie_truth": 0,
-      "expression_score": 0.5,
-      "health_score": 78.178,
-      "cost_per_100_notes": 46.41,
-      "total_cost": 245.5,
+      "expression_score": 0.6666,
+      "health_score": 90.116,
+      "cost_per_100_notes": 21.02,
+      "total_cost": 111.2,
       "t0_errors": 0,
       "t1_errors": 0,
       "t0_t1_catastrophic": 0,
@@ -2134,36 +2116,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 79,
-          "fp": 80,
+          "fn": 4,
+          "fp": 5,
           "val": 0,
-          "cost": 214.5,
+          "cost": 12.0,
           "classes": {
             "noteheadBlack": {
-              "fn": 77,
-              "fp": 64,
+              "fn": 4,
+              "fp": 3,
               "val": 0,
-              "cost": 192.3
+              "cost": 9.6
             },
             "restQuarter": {
-              "fn": 2,
-              "fp": 16,
+              "fn": 0,
+              "fp": 2,
               "val": 0,
-              "cost": 22.2
+              "cost": 2.4
             }
           }
         },
         "T5": {
-          "fn": 31,
-          "fp": 0,
+          "fn": 0,
+          "fp": 124,
           "val": 0,
-          "cost": 31.0,
+          "cost": 99.2,
           "classes": {
             "articStaccato": {
-              "fn": 31,
-              "fp": 0,
+              "fn": 0,
+              "fp": 124,
               "val": 0,
-              "cost": 31.0
+              "cost": 99.2
             }
           }
         },
@@ -2175,18 +2157,18 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.8248,
+      "strict_composite": 0.9319,
       "page": "mazurka-52-p2"
     },
     {
       "shift_beats": -4.0,
       "notes_truth": 327,
-      "notes_hyp": 348,
-      "strict_note_p": 0.7213,
-      "strict_note_r": 0.7676,
-      "strict_note_f1": 0.7437,
-      "pitch_only_f1": 0.7437,
-      "relaxed_note_f1": 0.8267,
+      "notes_hyp": 341,
+      "strict_note_p": 0.827,
+      "strict_note_r": 0.8624,
+      "strict_note_f1": 0.8443,
+      "pitch_only_f1": 0.8443,
+      "relaxed_note_f1": 0.9251,
       "dur_exact_rate": 1.0,
       "dur_mismatch_count": 0,
       "clef_exact": true,
@@ -2197,7 +2179,7 @@
       "measure_count_acc": 0.9545,
       "beat_conservation_rate": 1.0,
       "skeleton_score": 0.9932,
-      "rest_f1": 0.4706,
+      "rest_f1": 0.5333,
       "rest_truth": 12,
       "dyn_f1": 1.0,
       "dyn_truth": 0,
@@ -2205,12 +2187,12 @@
       "hairpin_truth": 0,
       "artic_f1": 1.0,
       "artic_truth": 0,
-      "tie_f1": 0.0,
+      "tie_f1": 0.75,
       "tie_truth": 5,
-      "expression_score": 0.0,
-      "health_score": 60.405,
-      "cost_per_100_notes": 83.73,
-      "total_cost": 273.8,
+      "expression_score": 0.75,
+      "health_score": 75.199,
+      "cost_per_100_notes": 52.45,
+      "total_cost": 171.5,
       "t0_errors": 0,
       "t1_errors": 1,
       "t0_t1_catastrophic": 1,
@@ -2251,36 +2233,36 @@
           "classes": {}
         },
         "T4": {
-          "fn": 76,
-          "fp": 124,
+          "fn": 45,
+          "fp": 80,
           "val": 0,
-          "cost": 262.8,
+          "cost": 163.5,
           "classes": {
             "noteheadBlack": {
-              "fn": 76,
-              "fp": 97,
+              "fn": 45,
+              "fp": 59,
               "val": 0,
-              "cost": 230.4
+              "cost": 138.3
             },
             "restQuarter": {
               "fn": 0,
-              "fp": 27,
+              "fp": 21,
               "val": 0,
-              "cost": 32.4
+              "cost": 25.2
             }
           }
         },
         "T5": {
-          "fn": 5,
+          "fn": 2,
           "fp": 0,
           "val": 0,
-          "cost": 5.0,
+          "cost": 2.0,
           "classes": {
             "tie": {
-              "fn": 5,
+              "fn": 2,
               "fp": 0,
               "val": 0,
-              "cost": 5.0
+              "cost": 2.0
             }
           }
         },
@@ -2292,7 +2274,7 @@
           "classes": {}
         }
       },
-      "strict_composite": 0.6611,
+      "strict_composite": 0.8461,
       "page": "prelude28-02-p1"
     }
   ]

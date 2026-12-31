@@ -10,3 +10,15 @@ verovio>=4.1
 numpy>=1.26
 opencv-python>=4.9
 tqdm>=4.66
+# Web 工作台(Studio)
+fastapi
+uvicorn
+python-multipart
+# PDF 矢量化 / SVG 渲染
+pymupdf
+resvg-py
+# 评测 / 训练辅助
+scipy
+transformers
+safetensors
+huggingface-hub

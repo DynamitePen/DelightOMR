@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DelightOMR Studio — 乐谱数字化工作台</title>
+<style>
+  :root {
+    --bg: #0f121a;
+    --panel: #161b26;
+    --panel-2: #1d2332;
+    --border: #2a3247;
+    --text: #e8ecf5;
+    --muted: #919cb5;
+    --accent: #5b7cfa;
+    --accent-hover: #708dff;
+    --ok: #2ecc8f;
+    --warn: #f5b942;
+    --paper: #fffdf8;
+    --paper-shadow: 0 10px 30px rgba(0, 0, 0, .38);
+    --c-note: #2563eb;
+    --c-clef: #d97706;
+    --c-acc: #059669;
+    --c-rest: #7c3aed;
+    --c-dyn: #e11d48;
+    --c-staff: #64748b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 13px; overflow: hidden;
+  }
+  body { display: flex; flex-direction: column; }
+
+  /* Top Toolbar */
+  .topbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+    min-height: 52px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-right: 4px; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: linear-gradient(135deg, #5b7cfa, #7c5cfa);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; color: #fff;
+  }
+  .brand-title { font-weight: 600; font-size: 14px; letter-spacing: .2px; }
+  .status-pill {
+    font-size: 11px; color: var(--muted); background: var(--panel-2);
+    border: 1px solid var(--border); padding: 3px 8px; border-radius: 999px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .status-pill.warm { color: var(--ok); border-color: rgba(46, 204, 143, .35); }
+  .sep { width: 1px; height: 24px; background: var(--border); flex-shrink: 0; }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .ctrl-group label { color: var(--muted); font-size: 11px; }
+  select, button, .btn {
+    background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 10px; font-size: 12px; cursor: pointer;
+    transition: background .15s, border-color .15s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap;
+  }
+  select:hover, button:hover:not(:disabled), .btn:hover { background: #262e42; border-color: #3b4664; }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-active { background: rgba(91, 124, 250, .2); border-color: var(--accent); color: #b9c9ff; }
+  .spacer { flex: 1; min-width: 8px; }
+  .hidden { display: none !important; }
+
+  /* Progress / Metrics Strip */
+  .progress-bar-banner {
+    background: #1a2440; border-bottom: 1px solid #2e4170;
+    padding: 7px 14px; display: flex; align-items: center; gap: 10px; color: #c7d5ff;
+  }
+  .spinner {
+    width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.25);
+    border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error-banner {
+    background: #3a1820; border-bottom: 1px solid #75283a;
+    padding: 7px 14px; color: #ffb5c2; display: flex; justify-content: space-between; align-items: center;
+  }
+  .metrics-strip {
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    padding: 6px 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .metric { display: flex; align-items: center; gap: 5px; color: var(--muted); }
+  .metric b { color: var(--text); font-weight: 600; }
+  .badge {
+    font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 500;
+    background: rgba(91, 124, 250, .18); color: #adc0ff; border: 1px solid rgba(91, 124, 250, .35);
+  }
+  .badge.vec { background: rgba(46, 204, 143, .14); color: #7ae5b9; border-color: rgba(46, 204, 143, .35); }
+
+  /* Main Area */
+  .main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden; }
+
+  /* Empty Drop Zone */
+  .empty-state {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px; overflow-y: auto;
+  }
+  .drop-card {
+    width: 100%; max-width: 680px; padding: 44px 32px;
+    background: var(--panel); border: 2px dashed #36415e; border-radius: 16px;
+    text-align: center; transition: border-color .15s, background .15s;
+  }
+  .drop-card.dragover { border-color: var(--accent); background: rgba(91, 124, 250, .08); }
+  .drop-icon { font-size: 40px; margin-bottom: 10px; }
+  .drop-card h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+  .drop-card p { margin: 0 0 18px; color: var(--muted); line-height: 1.6; }
+  .demo-grid {
+    width: 100%; max-width: 680px; margin-top: 20px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
+  }
+  .demo-item {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; text-align: left; cursor: pointer;
+    transition: border-color .15s, transform .12s;
+  }
+  .demo-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .demo-item .d-title { font-weight: 600; font-size: 12.5px; margin-bottom: 4px; color: var(--text); }
+  .demo-item .d-sub { font-size: 11px; color: var(--muted); }
+
+  /* Split Workspace */
+  .workspace { flex: 1; display: flex; min-height: 0; min-width: 0; }
+  .pane {
+    flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+    background: #0c0f16;
+  }
+  .pane + .pane { border-left: 1px solid var(--border); }
+  .pane-header {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--border);
+    min-height: 38px;
+  }
+  .pane-title { font-weight: 600; font-size: 12px; color: #cfd7ea; margin-right: 4px; }
+  .pane-subbar {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    padding: 5px 10px; background: #131722; border-bottom: 1px solid var(--border);
+    font-size: 11px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
+    font-size: 11px; user-select: none;
+  }
+  .chip.on { color: #fff; border-color: rgba(255,255,255,.28); background: #262e42; }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+  .pane-body {
+    flex: 1; overflow: auto; padding: 18px; display: flex;
+    justify-content: center; align-items: flex-start;
+  }
+  .paper-frame {
+    position: relative; background: var(--paper); box-shadow: var(--paper-shadow);
+    border-radius: 4px; transform-origin: top center; flex-shrink: 0;
+    overflow: hidden;
+  }
+  .paper-frame img { display: block; width: 100%; height: auto; user-select: none; }
+  .det-overlay {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto;
+  }
+  .det-rect { fill-opacity: .06; stroke-width: 1.5; cursor: crosshair; vector-effect: non-scaling-stroke; }
+  .det-rect:hover { fill-opacity: .24; stroke-width: 2.5; }
+  .svg-paper {
+    background: var(--paper); color: #111; box-shadow: var(--paper-shadow);
+    border-radius: 4px; padding: 12px; flex-shrink: 0;
+    min-width: 320px; transform-origin: top center;
+  }
+  .svg-paper svg { display: block; width: 100%; height: auto; }
+  .code-view {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    background: #10141e; padding: 10px;
+  }
+  .code-view pre {
+    flex: 1; margin: 8px 0 0; overflow: auto; padding: 12px;
+    background: #0b0e15; border: 1px solid var(--border); border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px; color: #c8d3eb; line-height: 1.5; white-space: pre;
+  }
+  .table-wrap { width: 100%; padding: 8px 12px; overflow: auto; }
+  table.notes-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.notes-tbl th, table.notes-tbl td {
+    border-bottom: 1px solid var(--border); padding: 5px 8px; text-align: left;
+  }
+  table.notes-tbl th { color: var(--muted); position: sticky; top: 0; background: #0c0f16; }
+
+  /* Full-window Drop Overlay */
+  .drop-overlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(15, 18, 26, .84); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .drop-overlay-inner {
+    border: 3px dashed var(--accent); border-radius: 18px;
+    padding: 46px 72px; text-align: center; background: rgba(91, 124, 250, .12);
+  }
+  .drop-overlay-inner h2 { margin: 8px 0 4px; font-size: 22px; }
+  .drop-overlay-inner p { margin: 0; color: #b9c9ff; }
+
+  /* Hover Tooltip */
+  .tooltip {
+    position: fixed; z-index: 500; pointer-events: none;
+    background: rgba(12, 16, 26, .94); color: #fff;
+    border: 1px solid #3c4866; border-radius: 6px;
+    padding: 4px 8px; font-size: 11px; white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,.45);
+  }
+
+  /* Bottom Audio Player */
+  .player {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 14px; background: var(--panel); border-top: 1px solid var(--border);
+    min-height: 44px;
+  }
+  .progress-track {
+    flex: 1; height: 6px; background: var(--panel-2); border-radius: 999px;
+    overflow: hidden; min-width: 100px;
+  }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .08s linear; }
+  .mono { font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--muted); }
+  input[type="range"] { accent-color: var(--accent); width: 96px; cursor: pointer; }
+  .resizer {
+    width: 5px; cursor: col-resize; background: transparent; flex-shrink: 0;
+    transition: background .15s;
+  }
+  .resizer:hover { background: var(--accent); }
+
+  /* Interactive Box-Annotation Feedback */
+  .btn-annot {
+    background: rgba(249, 115, 22, .16);
+    border-color: rgba(249, 115, 22, .65);
+    color: #fed7aa;
+    font-weight: 600;
+  }
+  .btn-annot:hover:not(:disabled) {
+    background: rgba(249, 115, 22, .28);
+    border-color: #f97316;
+    color: #fff;
+  }
+  .btn-annot-active {
+    background: rgba(245, 108, 66, .34) !important;
+    border-color: #fb923c !important;
+    color: #fff !important;
+  }
+  .svg-paper { position: relative; }
+  .annot-layer {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 20;
+  }
+  .annot-layer.drawing { pointer-events: auto; cursor: crosshair; }
+  .annot-draft {
+    position: absolute; border: 2px dashed #ef4444;
+    background: rgba(239, 68, 68, .14); pointer-events: none; border-radius: 3px;
+  }
+  .annot-draft.orig {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, .14);
+  }
+  .annot-draft.score {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, .14);
+  }
+  .annot-box {
+    position: absolute; border: 2px solid #ef4444;
+    background: rgba(239, 68, 68, .11); border-radius: 3px;
+    pointer-events: auto; box-sizing: border-box;
+    transition: box-shadow .12s, background .12s;
+  }
+  .annot-box.orig {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, .11);
+  }
+  .annot-box.score {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, .11);
+  }
+  .annot-box.hl, .annot-box:hover {
+    z-index: 30;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, .75);
+    background: rgba(250, 204, 21, .18);
+  }
+  .annot-badge {
+    position: absolute; top: -18px; left: -2px;
+    background: #dc2626; color: #fff; font-size: 10px; font-weight: 700;
+    padding: 1px 5px; border-radius: 4px 4px 4px 0; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.4);
+  }
+  .annot-box.orig .annot-badge { background: #059669; }
+  .annot-box.score .annot-badge { background: #dc2626; }
+  .annot-badge .x-btn { cursor: pointer; opacity: .85; padding-left: 2px; }
+  .annot-badge .x-btn:hover { opacity: 1; }
+  .annot-popover {
+    position: fixed; z-index: 650; width: 350px;
+    background: #171c28; border: 1px solid #3f4b6a; border-radius: 10px;
+    padding: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.55);
+  }
+  .annot-preview-row {
+    display: flex; gap: 6px; margin-bottom: 8px;
+  }
+  .annot-preview-cell {
+    flex: 1; min-width: 0; border-radius: 6px; overflow: hidden;
+    background: #fff; border: 1.5px solid var(--border);
+  }
+  .annot-preview-cell.orig { border-color: #10b981; }
+  .annot-preview-cell.score { border-color: #ef4444; }
+  .annot-preview-hdr {
+    font-size: 10px; font-weight: 600; color: #fff; padding: 2px 6px;
+  }
+  .annot-preview-cell.orig .annot-preview-hdr { background: #059669; }
+  .annot-preview-cell.score .annot-preview-hdr { background: #dc2626; }
+  .annot-preview-body {
+    height: 76px; display: flex; align-items: center; justify-content: center;
+    background: #fffdf8; overflow: hidden; font-size: 10px; color: #475569; padding: 2px;
+  }
+  .annot-preview-body canvas, .annot-preview-body img {
+    max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+  }
+  .fb-mode-btn {
+    padding: 2px 8px; font-size: 11px; border-radius: 999px;
+  }
+  .fb-mode-btn.on {
+    background: rgba(249, 115, 22, .24); border-color: #f97316; color: #ffd7ba;
+  }
+  .fb-compare-gallery {
+    display: flex; flex-direction: column; gap: 8px;
+    max-height: 240px; overflow-y: auto; margin-top: 8px;
+  }
+  .fb-compare-card {
+    background: #0b0e15; border: 1px solid var(--border); border-radius: 8px; padding: 6px;
+  }
+  .fb-compare-card .lbl { font-size: 11px; color: #cbd5e1; margin-bottom: 4px; }
+  .fb-compare-card img { width: 100%; height: auto; border-radius: 4px; display: block; }
+  .annot-popover h4 { margin: 0 0 8px; font-size: 12.5px; color: #fff; display: flex; justify-content: space-between; }
+  .annot-cats { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .annot-cat-chip {
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
+  }
+  .annot-cat-chip.on { background: rgba(249, 115, 22, .25); border-color: #f97316; color: #ffd7ba; }
+  .annot-popover textarea {
+    width: 100%; height: 64px; resize: vertical; padding: 7px 8px;
+    background: #0d111a; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; font-family: inherit; font-size: 12px; margin-bottom: 8px;
+  }
+  .annot-popover .row { display: flex; justify-content: flex-end; gap: 6px; }
+  .feedback-dock {
+    background: #141926; border-top: 1px solid #3a4563;
+    padding: 6px 14px; display: flex; align-items: center; gap: 10px;
+    max-height: 92px; overflow: hidden;
+  }
+  .feedback-chips {
+    flex: 1; display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 0;
+  }
+  .fb-item-chip {
+    display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+    background: #231b19; border: 1px solid rgba(249, 115, 22, .45);
+    color: #ffe0cc; border-radius: 999px; padding: 3px 9px; font-size: 11px; cursor: pointer;
+    max-width: 280px;
+  }
+  .fb-item-chip span.txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fb-item-chip .rm { color: #fb923c; font-weight: 700; cursor: pointer; }
+  .fb-item-chip .rm:hover { color: #fff; }
+  .fb-modal {
+    position: fixed; inset: 0; z-index: 800; background: rgba(0,0,0,.6);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fb-modal-card {
+    width: min(560px, 92vw); background: var(--panel); border: 1px solid #3c4868;
+    border-radius: 12px; padding: 16px; box-shadow: 0 18px 46px rgba(0,0,0,.65);
+  }
+  .fb-modal-card textarea {
+    width: 100%; height: 150px; background: #0b0e15; color: #dbeafe;
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; margin: 10px 0;
+  }
+  .toast {
+    position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%);
+    z-index: 900; background: #1e293b; border: 1px solid #4ade80; color: #dcfce7;
+    padding: 8px 16px; border-radius: 999px; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.45);
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">D</div>
+    <span class="brand-title">DelightOMR Studio</span>
+  </div>
+  <span id="statusPill" class="status-pill">检查模型中…</span>
+  <div class="sep"></div>
+
+  <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff" class="hidden">
+  <button class="btn-primary" id="btnUpload">拖入 / 选择 PDF 或图片</button>
+  <button id="btnAnnotate" class="btn-annot" title="成对框选「渲染错误」与「原谱样式」并生成左右对照图导出给 AI">✏️ 框选对照报错</button>
+  <button id="btnOpenFeedback" class="hidden btn-annot" title="导出并复制框选反馈包">📋 反馈 (0)</button>
+
+  <div class="ctrl-group">
+    <label for="selDpi">DPI</label>
+    <select id="selDpi">
+      <option value="200">200</option>
+      <option value="300" selected>300</option>
+    </select>
+    <label for="selMaxPages">页数</label>
+    <select id="selMaxPages">
+      <option value="3" selected>前 3 页</option>
+      <option value="5">前 5 页</option>
+      <option value="10">前 10 页</option>
+      <option value="0">全部</option>
+    </select>
+    <label for="selImgsz">分辨率</label>
+    <select id="selImgsz">
+      <option value="1024" selected>1024px 标准</option>
+      <option value="768">768px 快速</option>
+    </select>
+    <label for="selEngine">引擎</label>
+    <select id="selEngine" title="识别重建引擎">
+      <option value="hybrid" selected>Hybrid 混合 (推荐)</option>
+      <option value="v2">v2 序列端到端</option>
+      <option value="v1">v1 几何检测</option>
+    </select>
+  </div>
+
+  <div class="sep"></div>
+  <select id="selQuickDemo" title="切换随机测试谱">
+    <option value="">随机测试谱…</option>
+  </select>
+  <button id="btnShuffleTop" title="换一批未见过测试谱">换一批</button>
+  <select id="selHistory" title="历史记录">
+    <option value="">历史记录…</option>
+  </select>
+
+  <div class="spacer"></div>
+  <div class="ctrl-group">
+    <button id="btnViewSplit" class="btn-active">左右对照</button>
+    <button id="btnViewOrig">仅原谱</button>
+    <button id="btnViewScore">仅数字化谱</button>
+  </div>
+  <div class="sep"></div>
+  <div class="ctrl-group">
+    <a id="dlMxl" class="btn hidden" download>MusicXML</a>
+    <a id="dlSvg" class="btn hidden" download>当前页 SVG</a>
+    <a id="dlMidi" class="btn hidden" download>MIDI</a>
+    <a id="dlManifest" class="btn hidden" download>Manifest</a>
+  </div>
+</div>
+
+<div id="progressBanner" class="progress-bar-banner hidden">
+  <div class="spinner"></div>
+  <span id="progressText">正在识别…</span>
+  <span id="progressTimer" class="mono">0.0s</span>
+</div>
+<div id="errorBanner" class="error-banner hidden">
+  <span id="errorText"></span>
+  <button id="btnCloseErr">关闭</button>
+</div>
+
+<div id="metricsStrip" class="metrics-strip hidden"></div>
+
+<div class="main">
+  <!-- Empty State -->
+  <div id="emptyState" class="empty-state">
+    <div class="drop-card" id="dropCard">
+      <div class="drop-icon">🎼</div>
+      <h2>拖入五线谱 PDF 或高清图片到这里</h2>
+      <p>自动走 <b>PyMuPDF 矢量双通道</b>（PDF）或 <b>两级 1024px 检测</b>（图片），<br>
+         实时输出左侧原谱检测框透视 + 右侧 Verovio 矢量数字化五线谱，支持试听与导出 MusicXML。</p>
+      <button class="btn-primary" id="btnEmptyPick" style="padding:9px 20px;font-size:13px;">选择本地乐谱文件</button>
+    </div>
+    <div style="width:100%;max-width:680px;display:flex;align-items:center;justify-content:space-between;margin-top:18px;margin-bottom:-10px;">
+      <span style="font-size:12px;color:var(--muted);">随机抽检池（含永久隔离测试集未见曲目，编号可直接复制反馈）</span>
+      <button id="btnShuffleEmpty">🎲 换一批测试谱</button>
+    </div>
+    <div class="demo-grid" id="demoGrid"></div>
+  </div>
+
+  <!-- Split Workspace -->
+  <div id="workspace" class="workspace hidden">
+    <!-- Left Pane -->
+    <section class="pane" id="paneOrig">
+      <div class="pane-header">
+        <span class="pane-title">原始乐谱</span>
+        <button id="origPrev">‹</button>
+        <span class="mono" id="origPageInfo">0 / 0</span>
+        <button id="origNext">›</button>
+        <div class="spacer"></div>
+        <button id="zoomOut">-</button>
+        <span class="mono" id="zoomInfo">100%</span>
+        <button id="zoomIn">+</button>
+        <button id="zoomFit">适应</button>
+      </div>
+      <div class="pane-subbar">
+        <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:#cfd7ea;margin-right:6px;">
+          <input type="checkbox" id="chkShowBoxes" checked> 显示检测框
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:var(--muted);margin-right:6px;">
+          <input type="checkbox" id="chkSyncPage" checked> 同步翻页
+        </label>
+        <span class="chip on" data-cat="note"><span class="dot" style="background:var(--c-note)"></span>音符头</span>
+        <span class="chip on" data-cat="clef"><span class="dot" style="background:var(--c-clef)"></span>谱号/调/拍</span>
+        <span class="chip on" data-cat="acc"><span class="dot" style="background:var(--c-acc)"></span>升降/附点</span>
+        <span class="chip on" data-cat="rest"><span class="dot" style="background:var(--c-rest)"></span>休止符</span>
+        <span class="chip on" data-cat="dyn"><span class="dot" style="background:var(--c-dyn)"></span>力度/连线</span>
+        <span class="chip on" data-cat="beam"><span class="dot" style="background:#10b981"></span>符杠 OBB</span>
+        <span class="chip" data-cat="staff"><span class="dot" style="background:var(--c-staff)"></span>谱线/小节线</span>
+      </div>
+      <div class="pane-body" id="origScroll">
+        <div class="paper-frame" id="origFrame">
+          <img id="origImg" alt="原始乐谱页">
+          <svg id="detSvg" class="det-overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="origAnnotLayer" class="annot-layer"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="resizer" id="resizer"></div>
+
+    <!-- Right Pane -->
+    <section class="pane" id="paneScore">
+      <div class="pane-header">
+        <span class="pane-title">数字化乐谱</span>
+        <button id="tabSvg" class="btn-active">五线谱</button>
+        <button id="tabXml">MusicXML</button>
+        <button id="tabNotes">音符清单</button>
+        <button id="btnAnnotateScore" class="btn-annot" style="margin-left:6px;padding:4px 9px;font-size:11.5px;" title="成对框选「渲染错误(红)」与「原谱样式(绿)」并生成左右对照图导出给 AI">✏️ 框选对照报错</button>
+        <div class="spacer"></div>
+        <button id="scorePrev">‹</button>
+        <span class="mono" id="scorePageInfo">0 / 0</span>
+        <button id="scoreNext">›</button>
+      </div>
+      <div class="pane-body" id="scoreScroll">
+        <div id="viewSvg" class="svg-paper">
+          <div id="svgInner"></div>
+          <div id="scoreAnnotLayer" class="annot-layer"></div>
+        </div>
+        <div id="viewXml" class="code-view hidden">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mono" id="xmlMeta">MusicXML 源码</span>
+            <button id="btnCopyXml">复制源码</button>
+          </div>
+          <pre id="xmlPre">加载中…</pre>
+        </div>
+        <div id="viewNotes" class="table-wrap hidden">
+          <table class="notes-tbl">
+            <thead><tr><th>#</th><th>声部</th><th>小节</th><th>音名</th><th>MIDI</th><th>起始拍</th><th>时值拍</th></tr></thead>
+            <tbody id="notesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Feedback Dock -->
+<div id="feedbackDock" class="feedback-dock hidden">
+  <div class="ctrl-group" style="gap:4px;">
+    <button id="btnModePaired" class="fb-mode-btn on" title="先框渲染错误(红)，再框原谱样式(绿)，自动拼左右对照图">🔗 成对对照</button>
+    <button id="btnModeSingle" class="fb-mode-btn" title="仅框选单侧区域快速报错">📦 单框</button>
+  </div>
+  <span style="font-size:11.5px;color:#fdba74;font-weight:600;white-space:nowrap;" id="fbDockTitle">第 1 步：在【右侧渲染谱】拖框圈出错误（或先框左侧原谱也行）</span>
+  <button id="btnSaveSingleHalf" class="hidden" style="padding:2px 8px;font-size:11px;border-color:#f97316;color:#ffd7ba;">仅保存单框</button>
+  <div class="feedback-chips" id="fbChips"></div>
+  <button id="btnExportFb" class="btn-primary" style="background:#ea580c;border-color:#ea580c;" disabled>💾 生成对照反馈包并复制</button>
+  <button id="btnClearFb" disabled>清空</button>
+</div>
+
+<!-- Bottom Audio Player Bar -->
+<div class="player">
+  <button id="btnPlay" disabled>▶ 试听</button>
+  <button id="btnStop" disabled>■ 停止</button>
+  <div class="ctrl-group">
+    <label for="rngBpm">BPM</label>
+    <input type="range" id="rngBpm" min="40" max="180" value="96">
+    <span class="mono" id="bpmVal">96</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="playFill"></div></div>
+  <span class="mono" id="playInfo">未加载音符</span>
+</div>
+
+<div id="dropOverlay" class="drop-overlay hidden">
+  <div class="drop-overlay-inner">
+    <div style="font-size:44px">📄</div>
+    <h2>松开鼠标开始识别</h2>
+    <p>支持清晰 PDF、PNG、JPG、TIFF 乐谱</p>
+  </div>
+</div>
+<div id="tooltip" class="tooltip hidden"></div>
+<div id="annotPopover" class="annot-popover hidden">
+  <h4><span id="annotPopTitle">对照标注</span><span class="mono" id="annotPopMeta"></span></h4>
+  <div class="annot-preview-row hidden" id="annotPreviewRow"></div>
+  <div class="annot-cats" id="annotCats"></div>
+  <textarea id="annotNoteInput" placeholder="简述问题（例如：这里原本是 7 个连杠的 32 分音符，但渲染断掉了），Enter 保存"></textarea>
+  <div class="row">
+    <button id="btnAnnotCancel">取消</button>
+    <button id="btnAnnotSave" class="btn-primary" style="background:#ea580c;border-color:#ea580c;">保存标注</button>
+  </div>
+</div>
+<div id="fbModal" class="fb-modal hidden">
+  <div class="fb-modal-card" style="width:min(680px,94vw);">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:14px;">对照反馈包已生成 ✓（直接粘贴到聊天框发给我）</b>
+      <button id="btnCloseFbModal">关闭</button>
+    </div>
+    <div id="fbCompareGallery" class="fb-compare-gallery hidden"></div>
+    <textarea id="fbModalText" readonly></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <span class="mono" id="fbModalPath"></span>
+      <button id="btnCopyFbModal" class="btn-primary">复制全部</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const CAT_COLORS = {
+  note: '#2563eb',
+  clef: '#d97706',
+  acc: '#059669',
+  rest: '#7c3aed',
+  dyn: '#e11d48',
+  staff: '#64748b',
+};
+
+const state = {
+  result: null,
+  origPage: 1,
+  scorePage: 1,
+  zoom: 1.0,
+  showBoxes: true,
+  syncPage: true,
+  cats: new Set(['note', 'clef', 'acc', 'rest', 'dyn', 'beam']),
+  detsCache: {},
+  xmlText: null,
+  timerHandle: null,
+  // audio
+  audioCtx: null,
+  playing: false,
+  playStartCtx: 0,
+  playTotalSec: 0,
+  playRaf: null,
+  playNodes: [],
+  // interactive feedback annotations
+  annotMode: false,
+  annotSubMode: 'paired', // 'paired' | 'single'
+  annotations: [],        // [{ orig_box: {page,bbox_norm}|null, score_box: {page,bbox_norm,svg_measures,svg_ids}|null, category, note }]
+  pendingPair: { orig_box: null, score_box: null },
+  pendingAnnot: null,     // { orig_box, score_box } when popover open
+  annotCat: '符杠/时值',
+};
+
+const ANNOT_CATS = ['漏音/错音', '符杠/时值', '力度/表情', '谱号/调号/拍号', '连线/小节线', '其他'];
+
+function showToast(msg, ms = 2600) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.add('hidden'), ms);
+}
+
+function classifyBox(cls) {
+  if (!cls) return 'staff';
+  if (cls.startsWith('notehead')) return 'note';
+  if (cls.startsWith('clef') || cls.startsWith('key') || cls.startsWith('timeSig')) return 'clef';
+  if (cls.startsWith('accidental') || cls === 'augmentationDot' || cls.startsWith('tuplet')) return 'acc';
+  if (cls.startsWith('rest')) return 'rest';
+  if (cls.startsWith('dynamic') || cls === 'slur' || cls === 'tie' || cls.startsWith('artic') || cls.startsWith('fermata')) return 'dyn';
+  return 'staff';
+}
+
+function showError(msg) {
+  $('errorText').textContent = msg;
+  $('errorBanner').classList.remove('hidden');
+}
+$('btnCloseErr').onclick = () => $('errorBanner').classList.add('hidden');
+
+function setBusy(busy, text) {
+  if (busy) {
+    $('progressText').textContent = text || '正在识别乐谱…';
+    $('progressBanner').classList.remove('hidden');
+    const t0 = performance.now();
+    clearInterval(state.timerHandle);
+    state.timerHandle = setInterval(() => {
+      $('progressTimer').textContent = ((performance.now() - t0) / 1000).toFixed(1) + 's';
+    }, 100);
+    $('btnUpload').disabled = true;
+  } else {
+    clearInterval(state.timerHandle);
+    $('progressBanner').classList.add('hidden');
+    $('btnUpload').disabled = false;
+  }
+}
+
+async function fetchStatus() {
+  try {
+    const r = await fetch('/api/status');
+    const j = await r.json();
+    const pill = $('statusPill');
+    pill.textContent = j.warm
+      ? `● ${j.gpu} · 模型已热加载`
+      : `○ ${j.gpu} · 首次识别时加载`;
+    pill.classList.toggle('warm', !!j.warm);
+  } catch {
+    $('statusPill').textContent = '后端未连接';
+  }
+}
+
+async function fetchDemos(shuffle = true) {
+  try {
+    const r = await fetch(`/api/demos?shuffle=${shuffle ? 1 : 0}&n=6`);
+    const list = await r.json();
+    state.demos = list;
+    const grid = $('demoGrid');
+    grid.innerHTML = '';
+    const sel = $('selQuickDemo');
+    sel.innerHTML = '<option value="">随机测试谱…</option>';
+    list.forEach((d, idx) => {
+      const el = document.createElement('div');
+      el.className = 'demo-item';
+      const ridTag = d.ref_id ? `#${escapeHtml(d.ref_id)}` : escapeHtml(d.name);
+      el.innerHTML = `<div class="d-title">${escapeHtml(d.label)}</div><div class="d-sub" style="color:#8fa6ff;font-family:ui-monospace,monospace;">${ridTag}</div>`;
+      el.onclick = () => runDemo(d);
+      grid.appendChild(el);
+      const opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = `[#${d.ref_id || d.name}] ${d.label}`;
+      sel.appendChild(opt);
+    });
+  } catch {}
+}
+$('btnShuffleEmpty').onclick = () => fetchDemos(true);
+$('btnShuffleTop').onclick = () => fetchDemos(true);
+$('selQuickDemo').onchange = e => {
+  const idx = Number(e.target.value);
+  if (!Number.isNaN(idx) && state.demos && state.demos[idx]) {
+    runDemo(state.demos[idx]);
+  }
+  e.target.value = '';
+};
+
+async function fetchHistory() {
+  try {
+    const r = await fetch('/api/history');
+    const list = await r.json();
+    const sel = $('selHistory');
+    sel.innerHTML = '<option value="">历史记录 (' + list.length + ')…</option>';
+    for (const item of list) {
+      const opt = document.createElement('option');
+      opt.value = item.id;
+      opt.textContent = `${item.filename} · ${item.notes_count}音符 · ${item.elapsed_s}s`;
+      sel.appendChild(opt);
+    }
+  } catch {}
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function uploadFile(file) {
+  if (!file) return;
+  $('errorBanner').classList.add('hidden');
+  stopAudio();
+  setBusy(true, `正在识别「${file.name}」…`);
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('dpi', $('selDpi').value);
+  fd.append('max_pages', $('selMaxPages').value);
+  fd.append('stage2_imgsz', $('selImgsz').value);
+  fd.append('engine', $('selEngine').value);
+  try {
+    const r = await fetch('/api/recognize', { method: 'POST', body: fd });
+    const j = await r.json();
+    if (!r.ok || j.error) { showError(j.error || '识别失败'); return; }
+    applyResult(j);
+    fetchStatus();
+    fetchHistory();
+  } catch (e) {
+    showError('请求失败: ' + e);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function runDemo(d) {
+  $('errorBanner').classList.add('hidden');
+  stopAudio();
+  const label = d.ref_id ? `#${d.ref_id} ${d.label}` : (d.label || d.name);
+  setBusy(true, `正在运行测试谱「${label}」…`);
+  try {
+    const r = await fetch('/api/demo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: d.source || 'clean120',
+        name: d.name,
+        piece_id: d.piece_id,
+        page: d.page || 1,
+        ref_id: d.ref_id,
+        stage2_imgsz: Number($('selImgsz').value),
+        engine: $('selEngine').value,
+      }),
+    });
+    const j = await r.json();
+    if (!r.ok || j.error) { showError(j.error || '示例运行失败'); return; }
+    applyResult(j);
+    fetchStatus();
+    fetchHistory();
+  } catch (e) {
+    showError('示例请求失败: ' + e);
+  } finally {
+    setBusy(false);
+  }
+}
+
+function applyResult(res) {
+  state.result = res;
+  state.origPage = 1;
+  state.scorePage = 1;
+  state.detsCache = {};
+  state.xmlText = null;
+  state.annotations = [];
+  closeAnnotPopover();
+  renderAllAnnotations();
+  $('emptyState').classList.add('hidden');
+  $('workspace').classList.remove('hidden');
+
+  const isVec = res.vector_pages > 0;
+  const engLabel = res.engine === 'hybrid_v25_beam' ? 'Hybrid v2.5 + Beam-OBB'
+    : (res.engine === 'hybrid_v25' ? 'Hybrid v2.5'
+    : (res.engine === 'v2' ? 'v2-Pro-Robust 序列'
+    : (res.engine === 'v1' ? 'v1 几何检测' : 'Hybrid (v1+v2-Pro)')));
+  const copyTag = res.ref_id ? `#${res.ref_id} (run ${res.id})` : `${res.filename} (run ${res.id})`;
+  $('metricsStrip').classList.remove('hidden');
+  $('metricsStrip').innerHTML = `
+    <span class="badge ${isVec ? 'vec' : ''}">${isVec ? '矢量 PDF 双通道' : '图像两级 ' + res.stage2_imgsz + 'px'}</span>
+    <span class="badge vec">${engLabel}</span>
+    ${res.ref_id ? `<span class="badge" style="font-family:ui-monospace,monospace;">#${escapeHtml(res.ref_id)}</span>` : ''}
+    <span class="metric">文件 <b>${escapeHtml(res.filename)}</b></span>
+    <span class="metric">耗时 <b>${res.elapsed_s}s</b></span>
+    <span class="metric">原谱页 <b>${res.input_pages}</b>${res.total_pdf_pages && res.total_pdf_pages > res.input_pages ? ` / ${res.total_pdf_pages}` : ''}</span>
+    <span class="metric">数字化页 <b>${res.svg_pages}</b></span>
+    <span class="metric">检出符号 <b>${res.total_dets}</b></span>
+    <span class="metric">音符 <b>${res.notes_count}</b></span>
+    <span class="metric">小节 <b>${res.measures}</b></span>
+    <span class="metric">声部 <b>${res.parts}</b></span>
+    <span class="metric">力度记号 <b>${res.dynamics}</b></span>
+    <button id="btnCopyRef" style="padding:2px 8px;font-size:11px;">复制编号</button>
+  `;
+  const btnCopyRef = $('btnCopyRef');
+  if (btnCopyRef) {
+    btnCopyRef.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(copyTag);
+        btnCopyRef.textContent = '已复制 ✓';
+        setTimeout(() => btnCopyRef.textContent = '复制编号', 1400);
+      } catch {}
+    };
+  }
+
+  // Export links
+  const mxlA = $('dlMxl'); mxlA.href = res.urls.mxl; mxlA.classList.remove('hidden');
+  const svgA = $('dlSvg'); svgA.classList.remove('hidden');
+  const midA = $('dlMidi');
+  if (res.has_midi) { midA.href = res.urls.midi; midA.classList.remove('hidden'); } else { midA.classList.add('hidden'); }
+  const manA = $('dlManifest');
+  if (res.has_manifest) { manA.href = res.urls.manifest; manA.classList.remove('hidden'); } else { manA.classList.add('hidden'); }
+
+  // Notes table & player
+  const notes = res.notes || [];
+  $('btnPlay').disabled = notes.length === 0;
+  $('btnStop').disabled = notes.length === 0;
+  $('playInfo').textContent = notes.length ? `${notes.length} 个音符可试听` : '无音符';
+  renderNotesTable(notes);
+
+  loadOrigPage(1);
+  loadScorePage(1);
+  requestAnimationFrame(fitZoom);
+}
+
+async function loadOrigPage(p) {
+  const res = state.result;
+  if (!res) return;
+  p = Math.max(1, Math.min(res.input_pages, p));
+  state.origPage = p;
+  $('origPageInfo').textContent = `${p} / ${res.input_pages}`;
+  $('origImg').src = `/api/file/${res.id}/orig/${p}`;
+  let data = state.detsCache[p];
+  if (!data) {
+    const r = await fetch(`/api/file/${res.id}/dets/${p}`);
+    data = await r.json();
+    state.detsCache[p] = data;
+  }
+  renderDetOverlay(data);
+  renderPaneAnnotations('orig');
+}
+
+function renderDetOverlay(data) {
+  const svg = $('detSvg');
+  if (!data || !state.showBoxes) {
+    svg.innerHTML = '';
+    return;
+  }
+  svg.setAttribute('viewBox', `0 0 ${data.width} ${data.height}`);
+  const parts = [];
+  if (data.is_vector && state.cats.has('staff')) {
+    for (const s of (data.vector_staves || [])) {
+      const y1 = s.y1 ?? (s[0] || 0);
+      const x1 = s.x1 ?? 0;
+      const x2 = s.x2 ?? data.width;
+      const y2 = s.y2 ?? (y1 + 40);
+      parts.push(`<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${Math.max(2, y2 - y1)}" fill="none" stroke="#10b981" stroke-dasharray="6,4" stroke-width="1.5" opacity=".7"/>`);
+    }
+  }
+  for (const d of (data.dets || [])) {
+    const cat = classifyBox(d.cls);
+    if (!state.cats.has(cat)) continue;
+    const col = CAT_COLORS[cat] || '#64748b';
+    const w = Math.max(1, d.x2 - d.x1);
+    const h = Math.max(1, d.y2 - d.y1);
+    const pct = Math.round((d.conf || 0) * 100);
+    parts.push(`<rect class="det-rect" x="${d.x1}" y="${d.y1}" width="${w}" height="${h}" stroke="${col}" fill="${col}" data-label="${escapeHtml(d.cls)} · ${pct}%"/>`);
+  }
+  if (state.cats.has('beam')) {
+    for (const bp of (data.beam_polys || [])) {
+      const col = bp.cls === 'beam_full' ? '#10b981' : '#f97316';
+      const ht = Math.max(1.5, 0.5 * (bp.thickness || 4));
+      const pts = `${bp.x1},${bp.y1 - ht} ${bp.x2},${bp.y2 - ht} ${bp.x2},${bp.y2 + ht} ${bp.x1},${bp.y1 + ht}`;
+      const pct = Math.round((bp.conf || 0) * 100);
+      parts.push(`<polygon class="det-rect" points="${pts}" stroke="${col}" fill="${col}" style="fill-opacity:.22;stroke-width:2;" data-label="${escapeHtml(bp.cls || 'beam')} · ${pct}%"/>`);
+    }
+  }
+  svg.innerHTML = parts.join('');
+}
+
+// Tooltip for detection boxes
+$('detSvg').addEventListener('mousemove', e => {
+  const t = e.target;
+  if (t && t.dataset && t.dataset.label) {
+    const tip = $('tooltip');
+    tip.textContent = t.dataset.label;
+    tip.style.left = (e.clientX + 12) + 'px';
+    tip.style.top = (e.clientY + 12) + 'px';
+    tip.classList.remove('hidden');
+  } else {
+    $('tooltip').classList.add('hidden');
+  }
+});
+$('detSvg').addEventListener('mouseleave', () => $('tooltip').classList.add('hidden'));
+
+async function loadScorePage(p) {
+  const res = state.result;
+  if (!res || !res.svg_pages) {
+    $('svgInner').innerHTML = '<div style="padding:24px;color:#555">未能生成 Verovio 五线谱预览，请切换到 MusicXML 源码查看。</div>';
+    $('scorePageInfo').textContent = '0 / 0';
+    renderPaneAnnotations('score');
+    return;
+  }
+  p = Math.max(1, Math.min(res.svg_pages, p));
+  state.scorePage = p;
+  $('scorePageInfo').textContent = `${p} / ${res.svg_pages}`;
+  $('dlSvg').href = `/api/file/${res.id}/svg/${p}`;
+  const r = await fetch(`/api/file/${res.id}/svg/${p}`);
+  $('svgInner').innerHTML = await r.text();
+  applyZoom();
+  renderPaneAnnotations('score');
+}
+
+function applyZoom() {
+  const pct = Math.round(state.zoom * 100);
+  $('zoomInfo').textContent = pct + '%';
+  const baseW = Math.max(300, Math.min(1100, ($('origScroll').clientWidth || 680) - 40));
+  const w = Math.round(baseW * state.zoom);
+  $('origFrame').style.width = w + 'px';
+  $('viewSvg').style.width = w + 'px';
+}
+
+function fitZoom() {
+  state.zoom = 1.0;
+  applyZoom();
+}
+
+function renderNotesTable(notes) {
+  const tb = $('notesTbody');
+  if (!notes.length) {
+    tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">无音符</td></tr>';
+    return;
+  }
+  const rows = [];
+  const cap = Math.min(notes.length, 800);
+  for (let i = 0; i < cap; i++) {
+    const n = notes[i];
+    rows.push(`<tr><td class="mono">${i + 1}</td><td>${escapeHtml(n.part)}</td><td class="mono">${n.measure}</td><td><b>${escapeHtml(n.name)}</b></td><td class="mono">${n.midi}</td><td class="mono">${n.onset}</td><td class="mono">${n.dur}</td></tr>`);
+  }
+  if (notes.length > cap) {
+    rows.push(`<tr><td colspan="7" style="color:var(--muted)">仅显示前 ${cap} / ${notes.length} 个音符（完整内容请下载 MusicXML）</td></tr>`);
+  }
+  tb.innerHTML = rows.join('');
+}
+
+async function ensureXmlLoaded() {
+  if (!state.result) return;
+  if (state.xmlText !== null) return;
+  $('xmlPre').textContent = '加载 MusicXML…';
+  const r = await fetch(state.result.urls.mxl);
+  state.xmlText = await r.text();
+  $('xmlMeta').textContent = `MusicXML (${(state.xmlText.length / 1024).toFixed(1)} KB)`;
+  $('xmlPre').textContent = state.xmlText.length > 250000
+    ? state.xmlText.slice(0, 250000) + '\n\n... (已截断显示，完整文件请点击右上角 MusicXML 下载)'
+    : state.xmlText;
+}
+
+$('btnCopyXml').onclick = async () => {
+  await ensureXmlLoaded();
+  if (state.xmlText) {
+    await navigator.clipboard.writeText(state.xmlText);
+    $('btnCopyXml').textContent = '已复制 ✓';
+    setTimeout(() => $('btnCopyXml').textContent = '复制源码', 1500);
+  }
+};
+
+// Tabs
+function setRightTab(tab) {
+  $('tabSvg').classList.toggle('btn-active', tab === 'svg');
+  $('tabXml').classList.toggle('btn-active', tab === 'xml');
+  $('tabNotes').classList.toggle('btn-active', tab === 'notes');
+  $('viewSvg').classList.toggle('hidden', tab !== 'svg');
+  $('viewXml').classList.toggle('hidden', tab !== 'xml');
+  $('viewNotes').classList.toggle('hidden', tab !== 'notes');
+  if (tab === 'xml') ensureXmlLoaded();
+}
+$('tabSvg').onclick = () => setRightTab('svg');
+$('tabXml').onclick = () => setRightTab('xml');
+$('tabNotes').onclick = () => setRightTab('notes');
+
+// Layout view toggle
+function setLayout(mode) {
+  $('btnViewSplit').classList.toggle('btn-active', mode === 'split');
+  $('btnViewOrig').classList.toggle('btn-active', mode === 'orig');
+  $('btnViewScore').classList.toggle('btn-active', mode === 'score');
+  $('paneOrig').classList.toggle('hidden', mode === 'score');
+  $('paneScore').classList.toggle('hidden', mode === 'orig');
+  $('resizer').classList.toggle('hidden', mode !== 'split');
+  requestAnimationFrame(applyZoom);
+}
+$('btnViewSplit').onclick = () => setLayout('split');
+$('btnViewOrig').onclick = () => setLayout('orig');
+$('btnViewScore').onclick = () => setLayout('score');
+
+// Paging
+$('origPrev').onclick = () => {
+  const p = state.origPage - 1;
+  loadOrigPage(p);
+  if (state.syncPage) loadScorePage(p);
+};
+$('origNext').onclick = () => {
+  const p = state.origPage + 1;
+  loadOrigPage(p);
+  if (state.syncPage) loadScorePage(p);
+};
+$('scorePrev').onclick = () => {
+  const p = state.scorePage - 1;
+  loadScorePage(p);
+  if (state.syncPage) loadOrigPage(p);
+};
+$('scoreNext').onclick = () => {
+  const p = state.scorePage + 1;
+  loadScorePage(p);
+  if (state.syncPage) loadOrigPage(p);
+};
+
+// Zoom
+$('zoomIn').onclick = () => { state.zoom = Math.min(2.6, state.zoom + 0.15); applyZoom(); };
+$('zoomOut').onclick = () => { state.zoom = Math.max(0.5, state.zoom - 0.15); applyZoom(); };
+$('zoomFit').onclick = fitZoom;
+window.addEventListener('resize', () => { if (state.result) applyZoom(); });
+
+// Detection box toggles
+$('chkShowBoxes').onchange = e => {
+  state.showBoxes = e.target.checked;
+  renderDetOverlay(state.detsCache[state.origPage]);
+};
+$('chkSyncPage').onchange = e => { state.syncPage = e.target.checked; };
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.onclick = () => {
+    const cat = chip.dataset.cat;
+    if (state.cats.has(cat)) state.cats.delete(cat); else state.cats.add(cat);
+    chip.classList.toggle('on', state.cats.has(cat));
+    renderDetOverlay(state.detsCache[state.origPage]);
+  };
+});
+
+// Upload & Drag/Drop
+$('btnUpload').onclick = () => $('fileInput').click();
+$('btnEmptyPick').onclick = () => $('fileInput').click();
+$('fileInput').onchange = e => {
+  const f = e.target.files[0];
+  if (f) uploadFile(f);
+  e.target.value = '';
+};
+
+let dragDepth = 0;
+window.addEventListener('dragenter', e => {
+  e.preventDefault();
+  dragDepth++;
+  $('dropOverlay').classList.remove('hidden');
+  $('dropCard').classList.add('dragover');
+});
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('dragleave', e => {
+  e.preventDefault();
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (dragDepth === 0) {
+    $('dropOverlay').classList.add('hidden');
+    $('dropCard').classList.remove('dragover');
+  }
+});
+window.addEventListener('drop', e => {
+  e.preventDefault();
+  dragDepth = 0;
+  $('dropOverlay').classList.add('hidden');
+  $('dropCard').classList.remove('dragover');
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) uploadFile(f);
+});
+
+// History select
+$('selHistory').onchange = async e => {
+  const rid = e.target.value;
+  if (!rid) return;
+  stopAudio();
+  const r = await fetch(`/api/result/${rid}`);
+  if (r.ok) applyResult(await r.json());
+};
+
+// Resizer
+(function initResizer() {
+  const resizer = $('resizer');
+  let dragging = false;
+  resizer.addEventListener('mousedown', () => { dragging = true; document.body.style.cursor = 'col-resize'; });
+  window.addEventListener('mouseup', () => { if (dragging) { dragging = false; document.body.style.cursor = ''; applyZoom(); } });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = $('workspace').getBoundingClientRect();
+    const frac = Math.max(0.25, Math.min(0.75, (e.clientX - rect.left) / rect.width));
+    $('paneOrig').style.flex = String(frac);
+    $('paneScore').style.flex = String(1 - frac);
+  });
+})();
+
+// Built-in Web Audio Piano Preview
+$('rngBpm').oninput = e => { $('bpmVal').textContent = e.target.value; };
+
+function midiToFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+function stopAudio() {
+  state.playing = false;
+  cancelAnimationFrame(state.playRaf);
+  for (const node of state.playNodes) {
+    try { node.stop(); } catch {}
+  }
+  state.playNodes = [];
+  $('btnPlay').textContent = '▶ 试听';
+  $('playFill').style.width = '0%';
+}
+
+function playAudio() {
+  if (state.playing) { stopAudio(); return; }
+  const notes = (state.result && state.result.notes) || [];
+  if (!notes.length) return;
+  if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const ctx = state.audioCtx;
+  if (ctx.state === 'suspended') ctx.resume();
+
+  const bpm = Number($('rngBpm').value) || 96;
+  const secPerBeat = 60 / bpm;
+  const t0 = ctx.currentTime + 0.08;
+  let maxEnd = 0;
+
+  for (const n of notes) {
+    const start = t0 + n.onset * secPerBeat;
+    const dur = Math.max(0.08, Math.min(4.0, n.dur * secPerBeat));
+    const end = start + dur;
+    if (end - t0 > maxEnd) maxEnd = end - t0;
+
+    const osc = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const freq = midiToFreq(n.midi);
+    osc.type = 'triangle';
+    osc.frequency.value = freq;
+    osc2.type = 'sine';
+    osc2.frequency.value = freq * 2;
+    const g2 = ctx.createGain();
+    g2.gain.value = 0.12;
+
+    const vel = Math.max(0.08, Math.min(0.95, (n.vel || 72) / 127)) * 0.085;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(vel, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, vel * 0.25), start + Math.min(dur, 0.35));
+    gain.gain.exponentialRampToValueAtTime(0.0001, end + 0.04);
+
+    osc.connect(gain);
+    osc2.connect(g2);
+    g2.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(start);
+    osc2.start(start);
+    osc.stop(end + 0.06);
+    osc2.stop(end + 0.06);
+    state.playNodes.push(osc, osc2);
+  }
+
+  state.playing = true;
+  state.playStartCtx = t0;
+  state.playTotalSec = Math.max(0.5, maxEnd);
+  $('btnPlay').textContent = '⏸ 停止';
+
+  const tick = () => {
+    if (!state.playing) return;
+    const elapsed = ctx.currentTime - state.playStartCtx;
+    const pct = Math.max(0, Math.min(100, (elapsed / state.playTotalSec) * 100));
+    $('playFill').style.width = pct.toFixed(1) + '%';
+    $('playInfo').textContent = `试听 ${Math.max(0, elapsed).toFixed(1)}s / ${state.playTotalSec.toFixed(1)}s`;
+    if (elapsed >= state.playTotalSec + 0.1) {
+      stopAudio();
+      $('playInfo').textContent = `${notes.length} 个音符可试听`;
+      return;
+    }
+    state.playRaf = requestAnimationFrame(tick);
+  };
+  state.playRaf = requestAnimationFrame(tick);
+}
+
+$('btnPlay').onclick = playAudio;
+$('btnStop').onclick = () => {
+  stopAudio();
+  const n = (state.result && state.result.notes) ? state.result.notes.length : 0;
+  $('playInfo').textContent = n ? `${n} 个音符可试听` : '未加载音符';
+};
+
+// Keyboard shortcuts
+window.addEventListener('keydown', e => {
+  if (!state.result) return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowLeft') { $('origPrev').click(); }
+  if (e.key === 'ArrowRight') { $('origNext').click(); }
+  if (e.key === ' ') { e.preventDefault(); playAudio(); }
+  if (e.key === 'Escape' && state.annotMode) { toggleAnnotMode(false); }
+});
+
+// ================= Interactive Paired Box-Annotation Feedback =================
+function toggleAnnotMode(force) {
+  state.annotMode = typeof force === 'boolean' ? force : !state.annotMode;
+  const label = state.annotMode ? '✓ 退出对照框选' : '✏️ 框选对照报错';
+  for (const id of ['btnAnnotate', 'btnAnnotateScore']) {
+    const el = $(id);
+    if (!el) continue;
+    el.classList.toggle('btn-annot-active', state.annotMode);
+    el.textContent = label;
+  }
+  $('origAnnotLayer').classList.toggle('drawing', state.annotMode);
+  $('scoreAnnotLayer').classList.toggle('drawing', state.annotMode);
+  if (!state.annotMode) {
+    state.pendingPair = { orig_box: null, score_box: null };
+    closeAnnotPopover();
+    renderAllAnnotations();
+  } else {
+    updateFeedbackDock();
+  }
+}
+const _onAnnotBtnClick = () => {
+  if (!state.result) { showToast('请先识别或打开一首乐谱'); return; }
+  toggleAnnotMode();
+};
+$('btnAnnotate').onclick = _onAnnotBtnClick;
+$('btnAnnotateScore').onclick = _onAnnotBtnClick;
+
+function setAnnotSubMode(mode) {
+  state.annotSubMode = mode;
+  state.pendingPair = { orig_box: null, score_box: null };
+  closeAnnotPopover();
+  $('btnModePaired').classList.toggle('on', mode === 'paired');
+  $('btnModeSingle').classList.toggle('on', mode === 'single');
+  renderAllAnnotations();
+}
+$('btnModePaired').onclick = () => setAnnotSubMode('paired');
+$('btnModeSingle').onclick = () => setAnnotSubMode('single');
+
+function renderAnnotCatChips() {
+  const wrap = $('annotCats');
+  wrap.innerHTML = '';
+  for (const cat of ANNOT_CATS) {
+    const c = document.createElement('span');
+    c.className = 'annot-cat-chip' + (state.annotCat === cat ? ' on' : '');
+    c.textContent = cat;
+    c.onclick = () => { state.annotCat = cat; renderAnnotCatChips(); };
+    wrap.appendChild(c);
+  }
+}
+
+function closeAnnotPopover(keepPendingPair = false) {
+  state.pendingAnnot = null;
+  if (!keepPendingPair) {
+    state.pendingPair = { orig_box: null, score_box: null };
+    document.querySelectorAll('.annot-draft').forEach(el => el.remove());
+  }
+  $('annotPopover').classList.add('hidden');
+  $('annotPreviewRow').classList.add('hidden');
+  $('annotPreviewRow').innerHTML = '';
+  updateFeedbackDock();
+}
+
+function makeOrigCropCanvas(origBox) {
+  const img = $('origImg');
+  if (!img || !img.complete || !img.naturalWidth) return null;
+  const [nx1, ny1, nx2, ny2] = origBox.bbox_norm;
+  const W = img.naturalWidth, H = img.naturalHeight;
+  const sx = Math.max(0, Math.round(nx1 * W));
+  const sy = Math.max(0, Math.round(ny1 * H));
+  const sw = Math.max(8, Math.round((nx2 - nx1) * W));
+  const sh = Math.max(8, Math.round((ny2 - ny1) * H));
+  const cv = document.createElement('canvas');
+  const maxW = 160, maxH = 72;
+  const scale = Math.min(maxW / sw, maxH / sh, 1.5);
+  cv.width = Math.max(20, Math.round(sw * scale));
+  cv.height = Math.max(20, Math.round(sh * scale));
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fffdf8';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+  return cv;
+}
+
+function makeScorePreviewHtml(scoreBox) {
+  const ms = scoreBox.svg_measures && scoreBox.svg_measures.length ? `M${scoreBox.svg_measures.join(', M')}` : '局部区域';
+  return `<div style="text-align:center;"><b>P${scoreBox.page} · ${escapeHtml(ms)}</b><div style="font-size:9px;color:#64748b;">导出时自动渲染红框对照图</div></div>`;
+}
+
+function openAnnotPopover(pairObj, anchorRect) {
+  state.pendingAnnot = { orig_box: pairObj.orig_box || null, score_box: pairObj.score_box || null };
+  const tags = [];
+  if (pairObj.orig_box) tags.push(`原谱 P${pairObj.orig_box.page}`);
+  if (pairObj.score_box) {
+    const ms = pairObj.score_box.svg_measures && pairObj.score_box.svg_measures.length
+      ? ` M${pairObj.score_box.svg_measures.join(',M')}` : '';
+    tags.push(`渲染 P${pairObj.score_box.page}${ms}`);
+  }
+  $('annotPopTitle').textContent = (pairObj.orig_box && pairObj.score_box) ? '🔗 成对对照标注' : '📦 单框标注';
+  $('annotPopMeta').textContent = tags.join(' ↔ ');
+
+  const prevRow = $('annotPreviewRow');
+  prevRow.innerHTML = '';
+  if (pairObj.orig_box || pairObj.score_box) {
+    prevRow.classList.remove('hidden');
+    if (pairObj.orig_box) {
+      const cell = document.createElement('div');
+      cell.className = 'annot-preview-cell orig';
+      cell.innerHTML = '<div class="annot-preview-hdr">原谱样式 (绿框)</div><div class="annot-preview-body"></div>';
+      const body = cell.querySelector('.annot-preview-body');
+      const cv = makeOrigCropCanvas(pairObj.orig_box);
+      if (cv) body.appendChild(cv); else body.textContent = `原谱 P${pairObj.orig_box.page}`;
+      prevRow.appendChild(cell);
+    }
+    if (pairObj.score_box) {
+      const cell = document.createElement('div');
+      cell.className = 'annot-preview-cell score';
+      cell.innerHTML = `<div class="annot-preview-hdr">渲染错误 (红框)</div><div class="annot-preview-body">${makeScorePreviewHtml(pairObj.score_box)}</div>`;
+      prevRow.appendChild(cell);
+    }
+  } else {
+    prevRow.classList.add('hidden');
+  }
+
+  $('annotNoteInput').value = '';
+  renderAnnotCatChips();
+  const pop = $('annotPopover');
+  pop.classList.remove('hidden');
+  const pw = 350, ph = 290;
+  const left = Math.min(window.innerWidth - pw - 12, Math.max(12, anchorRect.left + (anchorRect.right - anchorRect.left) * 0.5 - pw * 0.5));
+  const top = Math.min(window.innerHeight - ph - 12, Math.max(12, anchorRect.bottom + 10));
+  pop.style.left = left + 'px';
+  pop.style.top = top + 'px';
+  setTimeout(() => $('annotNoteInput').focus(), 20);
+}
+
+$('btnSaveSingleHalf').onclick = () => {
+  if (!state.pendingPair.orig_box && !state.pendingPair.score_box) return;
+  const rect = { left: window.innerWidth * 0.5 - 120, right: window.innerWidth * 0.5 + 120, top: 140, bottom: 200 };
+  openAnnotPopover(state.pendingPair, rect);
+};
+
+function hitTestSvgMeasures(absRect) {
+  const svg = $('svgInner').querySelector('svg');
+  if (!svg) return { measures: [], ids: [] };
+  const ms = Array.from(svg.querySelectorAll('g.measure'));
+  const hitM = [];
+  const hitIds = [];
+  ms.forEach((m, idx) => {
+    const r = m.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return;
+    const interX = Math.max(0, Math.min(absRect.right, r.right) - Math.max(absRect.left, r.left));
+    const interY = Math.max(0, Math.min(absRect.bottom, r.bottom) - Math.max(absRect.top, r.top));
+    if (interX > 4 && interY > 4) {
+      const mnum = m.getAttribute('data-n') || m.getAttribute('n') || String(idx + 1);
+      if (!hitM.includes(mnum)) hitM.push(mnum);
+      if (m.id) hitIds.push(m.id);
+    }
+  });
+  return { measures: hitM, ids: hitIds.slice(0, 20) };
+}
+
+function renderDraftBox(pane, boxObj) {
+  const layer = $(pane === 'orig' ? 'origAnnotLayer' : 'scoreAnnotLayer');
+  layer.querySelectorAll('.annot-draft').forEach(el => el.remove());
+  if (!boxObj) return;
+  const [x1, y1, x2, y2] = boxObj.bbox_norm;
+  const d = document.createElement('div');
+  d.className = `annot-draft ${pane}`;
+  d.style.left = (x1 * 100) + '%';
+  d.style.top = (y1 * 100) + '%';
+  d.style.width = ((x2 - x1) * 100) + '%';
+  d.style.height = ((y2 - y1) * 100) + '%';
+  layer.appendChild(d);
+}
+
+function initAnnotLayer(layerId, pane) {
+  const layer = $(layerId);
+  let drag = null;
+  layer.addEventListener('mousedown', e => {
+    if (!state.annotMode || e.button !== 0) return;
+    if (e.target.closest('.annot-badge') || e.target.closest('.x-btn')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    // Clear any open popover; in paired mode preserve the other side's draft!
+    if (state.pendingAnnot) closeAnnotPopover(state.annotSubMode === 'paired');
+    layer.querySelectorAll('.annot-draft').forEach(el => el.remove());
+    const rect = layer.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    const draft = document.createElement('div');
+    draft.className = `annot-draft ${pane}`;
+    layer.appendChild(draft);
+    drag = { rect, sx, sy, draft };
+  });
+  window.addEventListener('mousemove', e => {
+    if (!drag) return;
+    const cx = Math.max(0, Math.min(drag.rect.width, e.clientX - drag.rect.left));
+    const cy = Math.max(0, Math.min(drag.rect.height, e.clientY - drag.rect.top));
+    const x1 = Math.min(drag.sx, cx), y1 = Math.min(drag.sy, cy);
+    const w = Math.abs(cx - drag.sx), h = Math.abs(cy - drag.sy);
+    drag.draft.style.left = (x1 / drag.rect.width * 100) + '%';
+    drag.draft.style.top = (y1 / drag.rect.height * 100) + '%';
+    drag.draft.style.width = (w / drag.rect.width * 100) + '%';
+    drag.draft.style.height = (h / drag.rect.height * 100) + '%';
+  });
+  window.addEventListener('mouseup', e => {
+    if (!drag) return;
+    const { rect, sx, sy, draft } = drag;
+    drag = null;
+    const cx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+    const cy = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+    const x1 = Math.min(sx, cx), y1 = Math.min(sy, cy);
+    const x2 = Math.max(sx, cx), y2 = Math.max(sy, cy);
+    if (x2 - x1 < 8 || y2 - y1 < 8) { draft.remove(); return; }
+    const norm = [x1 / rect.width, y1 / rect.height, x2 / rect.width, y2 / rect.height];
+    const absRect = { left: rect.left + x1, top: rect.top + y1, right: rect.left + x2, bottom: rect.top + y2 };
+    const hit = pane === 'score' ? hitTestSvgMeasures(absRect) : { measures: [], ids: [] };
+    const page = pane === 'orig' ? state.origPage : state.scorePage;
+    const boxObj = pane === 'score'
+      ? { page, bbox_norm: norm, svg_measures: hit.measures, svg_ids: hit.ids }
+      : { page, bbox_norm: norm };
+
+    if (state.annotSubMode === 'single') {
+      const pair = pane === 'orig' ? { orig_box: boxObj, score_box: null } : { orig_box: null, score_box: boxObj };
+      openAnnotPopover(pair, absRect);
+    } else {
+      if (pane === 'orig') state.pendingPair.orig_box = boxObj;
+      else state.pendingPair.score_box = boxObj;
+      renderDraftBox(pane, boxObj);
+      updateFeedbackDock();
+      if (state.pendingPair.orig_box && state.pendingPair.score_box) {
+        openAnnotPopover(state.pendingPair, absRect);
+      } else {
+        showToast(pane === 'score'
+          ? '已框出「渲染错误(红)」，请继续在左侧原谱框出「原本样式(绿)」配对'
+          : '已框出「原谱样式(绿)」，请继续在右侧渲染谱框出「渲染错误(红)」配对', 2600);
+      }
+    }
+  });
+}
+initAnnotLayer('origAnnotLayer', 'orig');
+initAnnotLayer('scoreAnnotLayer', 'score');
+
+function savePendingAnnot() {
+  if (!state.pendingAnnot) return;
+  const note = $('annotNoteInput').value.trim();
+  state.annotations.push({
+    orig_box: state.pendingAnnot.orig_box,
+    score_box: state.pendingAnnot.score_box,
+    category: state.annotCat,
+    note: note || '（见对照框区域）',
+  });
+  closeAnnotPopover(false);
+  renderAllAnnotations();
+  const last = state.annotations[state.annotations.length - 1];
+  showToast(last.orig_box && last.score_box
+    ? `已添加第 #${state.annotations.length} 组对照标注（原谱↔渲染）`
+    : `已添加第 #${state.annotations.length} 处单框标注`, 1800);
+}
+$('btnAnnotSave').onclick = savePendingAnnot;
+$('btnAnnotCancel').onclick = () => closeAnnotPopover(false);
+$('annotNoteInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); savePendingAnnot(); }
+  if (e.key === 'Escape') { closeAnnotPopover(false); }
+});
+
+function setPairHighlight(idx, on) {
+  document.querySelectorAll(`.annot-box[data-idx="${idx}"]`).forEach(el => {
+    el.classList.toggle('hl', on);
+  });
+}
+
+function renderPaneAnnotations(pane) {
+  const layer = $(pane === 'orig' ? 'origAnnotLayer' : 'scoreAnnotLayer');
+  const curPage = pane === 'orig' ? state.origPage : state.scorePage;
+  layer.querySelectorAll('.annot-box').forEach(el => el.remove());
+  state.annotations.forEach((a, idx) => {
+    const bObj = pane === 'orig' ? a.orig_box : a.score_box;
+    if (!bObj || bObj.page !== curPage) return;
+    const [x1, y1, x2, y2] = bObj.bbox_norm;
+    const box = document.createElement('div');
+    box.className = `annot-box ${pane}`;
+    box.dataset.idx = String(idx);
+    box.style.left = (x1 * 100) + '%';
+    box.style.top = (y1 * 100) + '%';
+    box.style.width = ((x2 - x1) * 100) + '%';
+    box.style.height = ((y2 - y1) * 100) + '%';
+    box.title = `#${idx + 1} [${a.category}] ${a.note}`;
+    box.addEventListener('mouseenter', () => setPairHighlight(idx, true));
+    box.addEventListener('mouseleave', () => setPairHighlight(idx, false));
+    const roleLbl = pane === 'orig' ? '原样' : '错误';
+    const badge = document.createElement('div');
+    badge.className = 'annot-badge';
+    badge.innerHTML = `#${idx + 1} ${roleLbl} <span class="x-btn" title="删除">×</span>`;
+    badge.querySelector('.x-btn').onclick = ev => {
+      ev.stopPropagation();
+      state.annotations.splice(idx, 1);
+      renderAllAnnotations();
+    };
+    box.appendChild(badge);
+    layer.appendChild(box);
+  });
+  // Keep active pending half-pair draft visible when paging back
+  const pend = pane === 'orig' ? state.pendingPair.orig_box : state.pendingPair.score_box;
+  if (pend && pend.page === curPage) {
+    renderDraftBox(pane, pend);
+  }
+}
+
+function updateFeedbackDock() {
+  const n = state.annotations.length;
+  const hasHalfOrig = !!state.pendingPair.orig_box;
+  const hasHalfScore = !!state.pendingPair.score_box;
+  const hasHalf = (hasHalfOrig !== hasHalfScore);
+  const openBtn = $('btnOpenFeedback');
+  openBtn.textContent = `📋 反馈 (${n})`;
+  openBtn.classList.toggle('hidden', n === 0);
+  $('feedbackDock').classList.toggle('hidden', !state.annotMode && n === 0);
+  $('btnExportFb').disabled = n === 0;
+  $('btnClearFb').disabled = n === 0 && !hasHalf;
+  $('btnSaveSingleHalf').classList.toggle('hidden', !hasHalf);
+
+  let guide;
+  if (state.annotSubMode === 'paired') {
+    if (hasHalfScore && !hasHalfOrig) {
+      guide = '第 2 步：请在【左侧原谱】拖框圈出「原本的样式(绿)」完成配对';
+    } else if (hasHalfOrig && !hasHalfScore) {
+      guide = '第 2 步：请在【右侧渲染谱】拖框圈出对应的「渲染错误(红)」完成配对';
+    } else if (n > 0) {
+      guide = `已标注 ${n} 组（可继续拖框）`;
+    } else {
+      guide = '第 1 步：在【右侧渲染谱】拖框圈出错误（或先框左侧原谱也行）';
+    }
+  } else {
+    guide = n > 0 ? `已标注 ${n} 处：` : '单框模式：在任一侧拖框标注';
+  }
+  $('fbDockTitle').textContent = guide;
+
+  const chips = $('fbChips');
+  chips.innerHTML = '';
+  state.annotations.forEach((a, idx) => {
+    const c = document.createElement('div');
+    c.className = 'fb-item-chip';
+    const pts = [];
+    if (a.orig_box) pts.push(`原P${a.orig_box.page}`);
+    if (a.score_box) pts.push(`谱P${a.score_box.page}${a.score_box.svg_measures && a.score_box.svg_measures.length ? ' M' + a.score_box.svg_measures.join(',') : ''}`);
+    const tag = pts.join('↔');
+    c.innerHTML = `<span class="txt">#${idx + 1} [${tag} · ${escapeHtml(a.category)}] ${escapeHtml(a.note)}</span><span class="rm" title="删除">×</span>`;
+    c.addEventListener('mouseenter', () => setPairHighlight(idx, true));
+    c.addEventListener('mouseleave', () => setPairHighlight(idx, false));
+    c.onclick = () => {
+      if (a.orig_box) loadOrigPage(a.orig_box.page);
+      if (a.score_box) { setRightTab('svg'); loadScorePage(a.score_box.page); }
+    };
+    c.querySelector('.rm').onclick = ev => {
+      ev.stopPropagation();
+      state.annotations.splice(idx, 1);
+      renderAllAnnotations();
+    };
+    chips.appendChild(c);
+  });
+}
+
+function renderAllAnnotations() {
+  renderPaneAnnotations('orig');
+  renderPaneAnnotations('score');
+  updateFeedbackDock();
+}
+
+async function exportFeedbackBundle() {
+  if (!state.result || !state.annotations.length) return;
+  $('btnExportFb').disabled = true;
+  $('btnExportFb').textContent = '生成对照图中…';
+  try {
+    const r = await fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ run_id: state.result.id, items: state.annotations }),
+    });
+    const j = await r.json();
+    if (!r.ok || j.error) { showError(j.error || '导出反馈包失败'); return; }
+    let copied = false;
+    try { await navigator.clipboard.writeText(j.copy_prompt); copied = true; } catch {}
+    $('fbModalText').value = j.copy_prompt;
+    $('fbModalPath').textContent = j.context_md;
+    const gal = $('fbCompareGallery');
+    gal.innerHTML = '';
+    const urls = j.compare_urls || [];
+    if (urls.length) {
+      gal.classList.remove('hidden');
+      urls.forEach(u => {
+        const card = document.createElement('div');
+        card.className = 'fb-compare-card';
+        card.innerHTML = `<div class="lbl">${escapeHtml(u.label || '')}</div><img src="${escapeHtml(u.url)}" alt="compare">`;
+        gal.appendChild(card);
+      });
+    } else {
+      gal.classList.add('hidden');
+    }
+    $('fbModal').classList.remove('hidden');
+    showToast(copied ? '对照反馈包已生成并复制到剪贴板，去聊天框 Ctrl+V 即可！' : '对照反馈包已生成，请点击「复制全部」');
+  } catch (e) {
+    showError('导出反馈包失败: ' + e);
+  } finally {
+    $('btnExportFb').textContent = '💾 生成对照反馈包并复制';
+    updateFeedbackDock();
+  }
+}
+$('btnExportFb').onclick = exportFeedbackBundle;
+$('btnOpenFeedback').onclick = exportFeedbackBundle;
+$('btnClearFb').onclick = () => {
+  state.annotations = [];
+  closeAnnotPopover(false);
+  renderAllAnnotations();
+};
+$('btnCloseFbModal').onclick = () => $('fbModal').classList.add('hidden');
+$('btnCopyFbModal').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('fbModalText').value);
+    showToast('已复制到剪贴板 ✓');
+  } catch {
+    $('fbModalText').select();
+    document.execCommand('copy');
+    showToast('已复制到剪贴板 ✓');
+  }
+};
+
+// Init
+fetchStatus();
+fetchDemos();
+fetchHistory();
+</script>
+</body>
+</html>

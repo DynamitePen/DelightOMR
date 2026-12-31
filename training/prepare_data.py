@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from training.registry import register_dataset, get_dataset  # noqa: E402
+from omr.paths import DATA_ROOT  # noqa: E402
 
 PY = ROOT / ".venv" / "Scripts" / "python.exe"
 
@@ -30,7 +31,7 @@ def main():
                     help="输出目录(默认 D:/omr_data/<name>)")
     args = ap.parse_args()
 
-    out = Path(args.out_dir or f"D:/omr_data/{args.name}")
+    out = Path(args.out_dir or str(DATA_ROOT / args.name))
     tmp = out.parent / (args.name + "_fullres")
 
     # 1) 转换(XML 标注 → YOLO)

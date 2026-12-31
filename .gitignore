@@ -20,8 +20,13 @@ tools/
 *.pt
 *.pth
 *.onnx
+*.bin
 # 编辑器/系统
 .idea/
 .vscode/
 .DS_Store
 Thumbs.db
+# 备份与权重文件
+*.bak*
+*.safetensors
+scripts/_archived/

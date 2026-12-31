@@ -101,12 +101,10 @@ def main():
             try:
                 mxl = sorted((work / "mxl" / png.stem / "mxl").glob("*.mxl"))
                 if mxl:
+                    from omr.expression import render_expressive
                     midi_path = work / "midi" / f"{png.stem}.mid"
                     midi_path.parent.mkdir(parents=True, exist_ok=True)
-                    subprocess.run([str(PYTHON), str(ROOT / "scripts" / "expressive_midi.py"),
-                                    "--input", str(mxl[0]), "--out", str(midi_path)],
-                                   check=False, stdout=subprocess.DEVNULL,
-                                   stderr=subprocess.DEVNULL, timeout=600)
+                    render_expressive(mxl[0], midi_path)
                     if not midi_path.is_file():
                         midi_path = None
             except Exception as e:
@@ -129,11 +127,9 @@ def main():
                     row["hairpin_hyp_boost"] = bm["hairpin_hyp"]
                     row["velocity_mae_expressive_boost"] = bm["velocity_mae_expressive"]
                     # 补检版 MIDI
+                    from omr.expression import render_expressive
                     bmidi = work / "boost" / f"{png.stem}.mid"
-                    subprocess.run([str(PYTHON), str(ROOT / "scripts" / "expressive_midi.py"),
-                                    "--input", str(boosted_mxl), "--out", str(bmidi)],
-                                   check=False, stdout=subprocess.DEVNULL,
-                                   stderr=subprocess.DEVNULL, timeout=600)
+                    render_expressive(boosted_mxl, bmidi)
                     row["midi_boost"] = str(bmidi) if bmidi.is_file() else ""
                     print(f"    [boost] 补检注入 {r['n_added_dyn']} 力度/{r['n_added_hairpin']} hairpin,"
                           f" dyn_f1 {m.get('dyn_f1')}→{bm['dyn_f1']},"

@@ -1149,8 +1149,9 @@ def extract_annotations(
     return yolo_boxes, dyn_truth
 
 
-def load_classes159(path: str | Path = r"D:\omr_data\classes159.txt") -> list[str]:
-    return Path(path).read_text(encoding="utf-8").strip().splitlines()
+def load_classes159(path: str | Path | None = None) -> list[str]:
+    from omr.paths import DATA_ROOT
+    return Path(path or str(DATA_ROOT / "classes159.txt")).read_text(encoding="utf-8").strip().splitlines()
 
 
 def extract_yolo159(

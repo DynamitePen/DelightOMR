@@ -50,7 +50,15 @@
 
 ## 模型权重分发
 
-核心模型权重**不进 Git**（共约 625 MB），通过 **Hugging Face Hub / GitHub Releases** 分发，配下载脚本与校验和。下载后放到 `OMR_WEIGHTS`（默认 `D:/omr_data/weights`）指定目录。
+核心模型权重**不进 Git**（共约 625 MB），统一通过 **HuggingFace Hub** 分发。
+
+```bash
+# 下载(设置 OMR_WEIGHTS_REPO 为你的仓库 id;国内可设 HF_ENDPOINT=https://hf-mirror.com)
+python scripts/download_weights.py
+
+# 上传(作者用:huggingface-cli login 后执行)
+python scripts/upload_weights.py
+```
 
 | 权重 | 大小 | 用途 |
 |---|---|---|

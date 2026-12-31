@@ -14,3 +14,22 @@ from pathlib import Path
 PROJECT_ROOT = Path(os.environ.get("OMR_HOME", Path(__file__).resolve().parent.parent))
 DATA_ROOT = Path(os.environ.get("OMR_DATA", "D:/omr_data"))
 WEIGHTS_ROOT = Path(os.environ.get("OMR_WEIGHTS", str(DATA_ROOT / "weights")))
+
+# 7 个核心权重:(HuggingFace 仓库内文件名, 本地目标路径) — 供 download/upload 脚本共享
+# 约 625 MB,不进 Git,统一走 HF Hub 分发。
+WEIGHT_FILES = [
+    ("YOLOv8x_Symbols.pt",
+     PROJECT_ROOT / "tools" / "models" / "YOLOv8x_Symbols.pt"),
+    ("visuallisten_full159_best.pt",
+     PROJECT_ROOT / "data" / "runs" / "visuallisten_full159_best.pt"),
+    ("PRAIG__smt-grandstaff.safetensors",
+     DATA_ROOT / "smt_weights" / "PRAIG__smt-grandstaff" / "model.safetensors"),
+    ("delightomr_v3_next2d_best.pt",
+     PROJECT_ROOT / "data" / "runs" / "delightomr_v3_next2d_best.pt"),
+    ("delightomr_v25_grand_best.pt",
+     PROJECT_ROOT / "data" / "runs" / "delightomr_v25_grand_best.pt"),
+    ("delightomr_v25_mega_best.pt",
+     PROJECT_ROOT / "data" / "runs" / "delightomr_v25_mega_best.pt"),
+    ("delightomr_v2_pro_best.pt",
+     PROJECT_ROOT / "data" / "runs" / "delightomr_v2_pro_best.pt"),
+]

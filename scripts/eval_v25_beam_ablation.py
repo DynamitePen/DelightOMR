@@ -85,9 +85,9 @@ def _summarize(rows: list[dict], mode: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description="19-page locked Strict v2 ablation for v2.5 + Beam-OBB + soft-beat modes.")
     ap.add_argument("--v2-ckpt", type=str, default=str(ROOT / "data" / "runs" / "delightomr_v2_pro_robust_best.pt"))
-    ap.add_argument("--v2-vocab", type=str, default=rstr(DATA_ROOT / r"delightomr_v2\vocab.json"))
+    ap.add_argument("--v2-vocab", type=str, default=str(DATA_ROOT / r"delightomr_v2\vocab.json"))
     ap.add_argument("--v25-ckpt", type=str, default=str(ROOT / "data" / "runs" / "delightomr_v25_grand_best.pt"))
-    ap.add_argument("--v25-vocab", type=str, default=rstr(DATA_ROOT / r"delightomr_v25_grand\vocab.json"))
+    ap.add_argument("--v25-vocab", type=str, default=str(DATA_ROOT / r"delightomr_v25_grand\vocab.json"))
     ap.add_argument("--beam-obb-ckpt", type=str, default=str(ROOT / "data" / "runs" / "delightomr_beam_obb_best.pt"))
     ap.add_argument("--skip-beam-obb", action="store_true")
     ap.add_argument("--beam-obb-imgsz", type=int, default=1024)
@@ -95,7 +95,7 @@ def main() -> None:
     ap.add_argument("--n-pieces", type=int, default=10)
     ap.add_argument("--max-pages", type=int, default=2)
     ap.add_argument("--modes", type=str, default="", help="Comma-separated subset of modes; empty runs all available.")
-    ap.add_argument("--out", type=str, default=rstr(DATA_ROOT / r"delightomr_v25_grand\ablation_19p_strict_v2.json"))
+    ap.add_argument("--out", type=str, default=str(DATA_ROOT / r"delightomr_v25_grand\ablation_19p_strict_v2.json"))
     args = ap.parse_args()
 
     from music21 import converter

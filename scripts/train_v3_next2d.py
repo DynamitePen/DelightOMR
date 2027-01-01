@@ -245,7 +245,7 @@ def evaluate_v3(
     max_len: int = 280,
 ) -> dict:
     model.eval()
-    skip_ctx = V3_PROMPT_LEN - 1  # 4
+    skip_ctx = 0  # R-结构: 让模型自预测谱首(谱号/调号/拍号),端到端化
     loader = DataLoader(
         val_ds, batch_size=batch_size, shuffle=False, num_workers=0,
         collate_fn=_V3Collate(vocab.pad_id, model.horiz_stride),
@@ -284,7 +284,7 @@ def evaluate_v3(
     for imgs, mem_pad, seqs, raw_toks in dloader:
         imgs = imgs.to(device)
         mem_pad = mem_pad.to(device)
-        prompt = seqs[:, :V3_PROMPT_LEN].to(device)
+        prompt = seqs[:, :1].to(device)  # R-结构: 只给 <BOS>,谱首由模型生成
         ts_list = [_ts_tok_to_beats(t[4]) if len(t) > 4 else None for t in raw_toks]
         gen_cpu = model.generate(
             imgs, prompt, max_len=max_len, eos_id=vocab.eos_id, mem_pad_mask=mem_pad,
@@ -419,7 +419,7 @@ def main() -> None:
     sched = torch.optim.lr_scheduler.LambdaLR(opt, _lr_lambda)
     crit = nn.CrossEntropyLoss(ignore_index=vocab.pad_id, label_smoothing=float(args.label_smoothing))
     scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
-    skip_ctx = V3_PROMPT_LEN - 1  # 4
+    skip_ctx = 0  # R-结构: 训练损失覆盖谱首预测
     special_ids = (vocab.pad_id, vocab.bos_id, vocab.eos_id, vocab.unk_id)
 
     out_ckpt = Path(args.ckpt_out)

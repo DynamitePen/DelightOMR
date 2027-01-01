@@ -33,7 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default="data/corpus/OpenScore-Lieder/scores")
     ap.add_argument("--n", type=int, default=2000)
-    ap.add_argument("--out", default=rstr(DATA_ROOT / "domain_det_fast"))
+    ap.add_argument("--out", default=str(DATA_ROOT / "domain_det_fast"))
     args = ap.parse_args()
 
     out = Path(args.out)

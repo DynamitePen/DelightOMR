@@ -36,7 +36,7 @@ from scripts.audit_lock import HARD_EXCLUDED_SUBSTRINGS  # noqa: E402
 from scripts.build_v2_measures import _collect_active_pieces, _sample_stratified  # noqa: E402
 from scripts.cycle_manager import CYCLES_DIR, _load_state  # noqa: E402
 
-OUT_ROOT = Path(rstr(DATA_ROOT / "beam_obb_v1"))
+OUT_ROOT = Path(str(DATA_ROOT / "beam_obb_v1"))
 _PATH_LINE_RE = re.compile(r"M\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*L\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)")
 _TRANS_RE = re.compile(r"translate\(\s*(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)\s*\)")
 _PT_RE = re.compile(r"(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)")

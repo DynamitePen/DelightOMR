@@ -19,7 +19,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--total", type=int, default=2000)
     ap.add_argument("--chunk", type=int, default=300)
-    ap.add_argument("--out", default=rstr(DATA_ROOT / "domain_det_full"))
+    ap.add_argument("--out", default=str(DATA_ROOT / "domain_det_full"))
     ap.add_argument("--start", type=int, default=0)
     args = ap.parse_args()
 

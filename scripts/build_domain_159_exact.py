@@ -244,9 +244,9 @@ def _is_excluded(p: Path, excl: set[str], match_key: str | None = None) -> bool:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=rstr(DATA_ROOT / "domain_full_159"))
+    ap.add_argument("--out", default=str(DATA_ROOT / "domain_full_159"))
     ap.add_argument("--dataset-name", default="domain_full_159")
-    ap.add_argument("--asap-dir", default=rstr(DATA_ROOT / "asap-dataset-main"))
+    ap.add_argument("--asap-dir", default=str(DATA_ROOT / "asap-dataset-main"))
     ap.add_argument("--n-asap", type=int, default=0)
     ap.add_argument("--n-openscore", type=int, default=1000)
     ap.add_argument("--n-enrich", type=int, default=320)
@@ -254,7 +254,7 @@ def main():
     ap.add_argument("--max-pages", type=int, default=2)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--classes-file", default=rstr(DATA_ROOT / "classes159.txt"))
+    ap.add_argument("--classes-file", default=str(DATA_ROOT / "classes159.txt"))
     args = ap.parse_args()
 
     t0 = time.time()

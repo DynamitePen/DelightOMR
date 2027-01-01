@@ -37,8 +37,8 @@ from scripts.audit_lock import HARD_EXCLUDED_SUBSTRINGS, LOCK_PATH  # noqa: E402
 from scripts.build_v2_measures import _collect_active_pieces, _parse_svg_measure_staff_boxes  # noqa: E402
 from scripts.cycle_manager import CYCLES_DIR, _load_state  # noqa: E402
 
-SRC_V25 = Path(rstr(DATA_ROOT / "delightomr_v25_grand"))
-OUT_ROOT = Path(rstr(DATA_ROOT / "delightomr_v25_pro"))
+SRC_V25 = Path(str(DATA_ROOT / "delightomr_v25_grand"))
+OUT_ROOT = Path(str(DATA_ROOT / "delightomr_v25_pro"))
 
 
 def _norm_key(s: str) -> str:

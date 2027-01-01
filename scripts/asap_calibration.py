@@ -103,7 +103,7 @@ def perf_velocity_at(align_rows, beat):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--asap", default=rstr(DATA_ROOT / "asap-dataset-master"))
+    ap.add_argument("--asap", default=str(DATA_ROOT / "asap-dataset-master"))
     ap.add_argument("--composers", default="Chopin,Bach")
     ap.add_argument("--out", default="data/asap_calibration")
     ap.add_argument("--max-pieces", type=int, default=0)

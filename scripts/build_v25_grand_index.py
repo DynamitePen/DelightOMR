@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT))
 
 from omr.v25_grand import build_grand_vocab, encode_grand_tokens  # noqa: E402
 
-SRC_ROOT = Path(rstr(DATA_ROOT / "delightomr_v2"))
-OUT_ROOT = Path(rstr(DATA_ROOT / "delightomr_v25_grand"))
+SRC_ROOT = Path(str(DATA_ROOT / "delightomr_v2"))
+OUT_ROOT = Path(str(DATA_ROOT / "delightomr_v25_grand"))
 MAX_W = 640
 MAX_TOKS = 224
 

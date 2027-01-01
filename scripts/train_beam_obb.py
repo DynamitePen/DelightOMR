@@ -19,9 +19,9 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_YAML = Path(rstr(DATA_ROOT / r"beam_obb_v1\data.yaml"))
+DATA_YAML = Path(str(DATA_ROOT / r"beam_obb_v1\data.yaml"))
 OUT_CKPT = ROOT / "data" / "runs" / "delightomr_beam_obb_best.pt"
-OUT_REPORT = Path(rstr(DATA_ROOT / r"beam_obb_v1\train_report.json"))
+OUT_REPORT = Path(str(DATA_ROOT / r"beam_obb_v1\train_report.json"))
 
 
 def _script_is_running(needle: str) -> bool:

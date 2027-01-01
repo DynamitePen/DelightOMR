@@ -34,11 +34,11 @@ from omr.v25_grand import encode_grand_tokens  # noqa: E402
 from scripts.audit_lock import HARD_EXCLUDED_SUBSTRINGS, LOCK_PATH  # noqa: E402
 from scripts.build_v2_measures import _parse_svg_measure_staff_boxes  # noqa: E402
 
-SRC_V25 = Path(rstr(DATA_ROOT / "delightomr_v25_grand"))
-SRC_PRO = Path(rstr(DATA_ROOT / "delightomr_v25_pro"))
-MANIFEST_MASTER = Path(rstr(DATA_ROOT / r"dataset_v3\manifest_master.jsonl"))
-CLEAN_ROOT = Path(rstr(DATA_ROOT / "clean"))
-OUT_ROOT = Path(rstr(DATA_ROOT / "delightomr_v25_mega"))
+SRC_V25 = Path(str(DATA_ROOT / "delightomr_v25_grand"))
+SRC_PRO = Path(str(DATA_ROOT / "delightomr_v25_pro"))
+MANIFEST_MASTER = Path(str(DATA_ROOT / r"dataset_v3\manifest_master.jsonl"))
+CLEAN_ROOT = Path(str(DATA_ROOT / "clean"))
+OUT_ROOT = Path(str(DATA_ROOT / "delightomr_v25_mega"))
 
 EXPLICIT_OPUS_BLOCKLIST = (
     "001-1", "028-1", "028_", "050-", "051-", "052-",

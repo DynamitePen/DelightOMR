@@ -319,5 +319,21 @@
     "pdf_mazurka52_p2_note_f1": 0.9665,
     "tilted_scan_mazurka52_p1_note_f1": 0.9908,
     "audit_lock": "PASS"
+  },
+  "r1_v3_baseline": {
+    "registered": "2027-01-01T08:41:24",
+    "type": "R1基线(v3-NeXt2D 18ep)",
+    "avg_joint_f1": 0.9048,
+    "leipzig_j": 0.9329,
+    "multifont_j": 0.8767,
+    "note": "R1完成:Leipzig J=0.9329(RH0.9355/LH0.9295/exact0.6560/beat0.8920),多字体 J=0.8767"
+  },
+  "r_struct_e2e_header": {
+    "registered": "2027-01-01T11:27:39",
+    "type": "R-结构(谱首端到端,skip_ctx=0)",
+    "avg_joint_f1": 0.7308,
+    "leipzig_exact": 0.216,
+    "leipzig_beat": 0.88,
+    "note": "负结果:谱首由模型自预测后 exact 0.656→0.216、joint 0.933→0.733;20M 模型预测谱号/调号/拍号不可靠。结论:端到端边界=音符体可以、谱首不行,正确混合=规则管谱首+端到端管音符(或给谱首单独分类头)。R1 的 0.9048 checkpoint 被覆盖,需重跑恢复"
   }
 }

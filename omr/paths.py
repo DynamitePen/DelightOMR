@@ -32,4 +32,11 @@ WEIGHT_FILES = [
      PROJECT_ROOT / "data" / "runs" / "delightomr_v25_mega_best.pt"),
     ("delightomr_v2_pro_best.pt",
      PROJECT_ROOT / "data" / "runs" / "delightomr_v2_pro_best.pt"),
+    # 推理必需的配套小文件(vocab/stats,否则权重下载了也跑不起来)
+    ("v3_next2d/vocab.json", DATA_ROOT / "delightomr_v3_next2d" / "vocab.json"),
+    ("v3_next2d/stats.json", DATA_ROOT / "delightomr_v3_next2d" / "stats.json"),
+    ("v25_grand/vocab.json", DATA_ROOT / "delightomr_v25_grand" / "vocab.json"),
+    ("v25_grand/stats.json", DATA_ROOT / "delightomr_v25_grand" / "stats.json"),
+    ("v25_mega/vocab.json", DATA_ROOT / "delightomr_v25_mega" / "vocab.json"),
+    ("v25_mega/stats.json", DATA_ROOT / "delightomr_v25_mega" / "stats.json"),
 ]

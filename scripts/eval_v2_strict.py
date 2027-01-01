@@ -34,11 +34,11 @@ def _summarize(rows: list[dict], label: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=str, default=str(ROOT / "data" / "runs" / "delightomr_v2_pro_best.pt"))
-    ap.add_argument("--vocab", type=str, default=rstr(DATA_ROOT / r"delightomr_v2\vocab.json"))
+    ap.add_argument("--vocab", type=str, default=str(DATA_ROOT / r"delightomr_v2\vocab.json"))
     ap.add_argument("--beam", type=int, default=3)
     ap.add_argument("--n-pieces", type=int, default=10)
     ap.add_argument("--max-pages", type=int, default=2)
-    ap.add_argument("--out", type=str, default=rstr(DATA_ROOT / r"delightomr_v2\eval_pool_v2_comparison.json"))
+    ap.add_argument("--out", type=str, default=str(DATA_ROOT / r"delightomr_v2\eval_pool_v2_comparison.json"))
     args = ap.parse_args()
 
     from music21 import converter

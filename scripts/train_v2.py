@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT))
 from omr.v2_model import MeasureSeqNet  # noqa: E402
 from omr.v2_tokenizer import Vocab, decode_measure, quantize_ql  # noqa: E402
 
-DATA_ROOT = Path(rstr(DATA_ROOT / "delightomr_v2"))
+DATA_ROOT = Path(str(DATA_ROOT / "delightomr_v2"))
 OUT_CKPT = ROOT / "data" / "runs" / "delightomr_v2_mvp_best.pt"
 OUT_REPORT = DATA_ROOT / "mvp_eval_report.json"
 

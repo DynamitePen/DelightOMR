@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.cycle_manager import CYCLES_DIR, DS_ROOT, _load_state  # noqa: E402
 
-OUT_ROOT = Path(rstr(DATA_ROOT / "delightomr_v2"))
+OUT_ROOT = Path(str(DATA_ROOT / "delightomr_v2"))
 RELIABLE_PREFIXES = ("asap", "os", "dm")
 _PATH_LINE_RE = re.compile(r"M\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s*L\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)")
 _TRANS_RE = re.compile(r"translate\(\s*(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)\s*\)")

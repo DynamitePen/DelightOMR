@@ -37,7 +37,7 @@ from omr.v25_grand import (  # noqa: E402
     split_grand_tokens,
 )
 
-DATA_ROOT = Path(rstr(DATA_ROOT / "delightomr_v25_grand"))
+DATA_ROOT = Path(str(DATA_ROOT / "delightomr_v25_grand"))
 OUT_CKPT = ROOT / "data" / "runs" / "delightomr_v25_grand_best.pt"
 OUT_REPORT = DATA_ROOT / "grand_eval_report.json"
 

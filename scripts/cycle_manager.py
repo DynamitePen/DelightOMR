@@ -27,7 +27,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DS_ROOT = Path(rstr(DATA_ROOT / "dataset_v3"))
+DS_ROOT = Path(str(DATA_ROOT / "dataset_v3"))
 CYCLES_DIR = DS_ROOT / "cycles"
 STATE_PATH = CYCLES_DIR / "state.json"
 MANIFEST_PATH = DS_ROOT / "manifest_master.jsonl"

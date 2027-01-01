@@ -46,9 +46,9 @@ from scripts.build_v25_mega_dataset import (  # noqa: E402
     _safe_pid,
 )
 
-SRC_MEGA = Path(rstr(DATA_ROOT / "delightomr_v25_mega"))
-SRC_PRO = Path(rstr(DATA_ROOT / "delightomr_v25_pro"))
-OUT_ROOT = Path(rstr(DATA_ROOT / "delightomr_v3_next2d"))
+SRC_MEGA = Path(str(DATA_ROOT / "delightomr_v25_mega"))
+SRC_PRO = Path(str(DATA_ROOT / "delightomr_v25_pro"))
+OUT_ROOT = Path(str(DATA_ROOT / "delightomr_v3_next2d"))
 
 NON_LEIPZIG_FONT_WEIGHTS: list[tuple[str, float]] = [
     ("Leland", 0.24),

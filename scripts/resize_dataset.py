@@ -31,8 +31,8 @@ def resize_one(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=rstr(DATA_ROOT / "doremi_yolo_exp"))
-    ap.add_argument("--dst", default=rstr(DATA_ROOT / "doremi_yolo_640"))
+    ap.add_argument("--src", default=str(DATA_ROOT / "doremi_yolo_exp"))
+    ap.add_argument("--dst", default=str(DATA_ROOT / "doremi_yolo_640"))
     ap.add_argument("--max-side", type=int, default=1280)
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()

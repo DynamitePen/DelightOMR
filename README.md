@@ -70,6 +70,16 @@ python scripts/upload_weights.py
 | `delightomr_v25_mega_best.pt` | 68.9 MB | v2.5-Mega |
 | `delightomr_v2_pro_best.pt` | 67.3 MB | v2-Pro |
 
+## 许可证
+
+本项目本体采用 **Apache-2.0**（见 [LICENSE](LICENSE)）。
+
+> ⚠️ **AGPL 依赖声明**：本项目**依赖**（但不修改、不打包）以下 AGPL-3.0 组件——
+> [ultralytics / YOLO](https://github.com/ultralytics/ultralytics) 与
+> [Audiveris](https://github.com/Audiveris/audiveris)。它们仅作为**外部运行时依赖**被调用，
+> 其代码与权重不随本仓库分发（权重经 HuggingFace 单独获取）。
+> 使用本项目时，请一并遵守这些上游组件的 AGPL-3.0 许可。
+
 ## 上游许可致谢
 
 本项目复用了以下开源成果，特此致谢（具体许可见各上游仓库）：
@@ -77,7 +87,7 @@ python scripts/upload_weights.py
 - **PRAIG SMT / ConvNeXt 权重**（Sheet Music Transformer 检测骨干）—— MIT；
 - **SMuFL 开源音乐字体**（Bravura / Leland 等）—— OFL / MIT；
 - **Verovio**（谱面渲染引擎）—— LGPL；
-- 另依赖 **Audiveris**（AGPL，仅作为可选基线）、**ultralytics / YOLO**（AGPL）、**music21**、**OpenCV** 等（见各自许可）。
+- 另依赖 **music21**、**OpenCV** 等（见各自许可）。
 
 ## 文档索引
 

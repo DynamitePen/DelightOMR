@@ -37,7 +37,7 @@ RUNS.mkdir(parents=True, exist_ok=True)
 FEEDBACK_DIR = ROOT / "data" / "web_feedback"
 FEEDBACK_DIR.mkdir(parents=True, exist_ok=True)
 DEMO_DIR = ROOT / "data" / "eval_set" / "clean120"
-MANIFEST_V3 = Path(rstr(DATA_ROOT / r"dataset_v3\manifest_master.jsonl"))
+MANIFEST_V3 = Path(str(DATA_ROOT / r"dataset_v3\manifest_master.jsonl"))
 
 _FT_CACHE: list[dict] | None = None
 _FT_BY_ID: dict[str, dict] = {}
@@ -47,9 +47,9 @@ _ALLOWED_EXTS = {".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}
 _MAX_NOTES = 2000
 
 DEFAULT_V2_PT = ROOT / "data" / "runs" / "delightomr_v2_pro_robust_best.pt"
-DEFAULT_V2_VOCAB = Path(rstr(DATA_ROOT / r"delightomr_v2\vocab.json"))
+DEFAULT_V2_VOCAB = Path(str(DATA_ROOT / r"delightomr_v2\vocab.json"))
 DEFAULT_V25_PT = ROOT / "data" / "runs" / "delightomr_v25_grand_best.pt"
-DEFAULT_V25_VOCAB = Path(rstr(DATA_ROOT / r"delightomr_v25_grand\vocab.json"))
+DEFAULT_V25_VOCAB = Path(str(DATA_ROOT / r"delightomr_v25_grand\vocab.json"))
 DEFAULT_BEAM_OBB_PT = ROOT / "data" / "runs" / "delightomr_beam_obb_best.pt"
 
 _MODEL_LOCK = threading.Lock()
